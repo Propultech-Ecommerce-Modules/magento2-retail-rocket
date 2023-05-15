@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<!--
+  ~ Copyright (c) Linets 2023.
+  ~ @author Jhonny Negrin <jnegrin@linets.cl>
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+	<default>
+		<linets_retailrocket>
+			<general>
+				<enabled/>
+			</general>
+		</linets_retailrocket>
+	</default>
+</config>

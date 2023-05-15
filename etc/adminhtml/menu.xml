@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<!--
+  ~ Copyright (c) Linets 2023.
+  ~ @author Jhonny Negrin <jnegrin@linets.cl>
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Linets::linets_retailrocket_settings_link" module="Linets_RetailRocket" sortOrder="10"
+             resource="Linets_RetailRocket::config_linets_retailrocket" title="Retail Rocket Configuration"
+             translate="title" action="adminhtml/system_config/edit/section/linets_retailrocket"
+             parent="Linets::linets_settings"/>
+
+    </menu>
+</config>

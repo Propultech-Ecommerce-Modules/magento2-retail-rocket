@@ -1,0 +1,154 @@
+<?xml version="1.0" ?>
+<!--
+  ~ Copyright (c) Linets 2023.
+  ~ @author Jhonny Negrin <jnegrin@linets.cl>
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="linets_retailrocket" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1"
+                 translate="label">
+            <label>Retail Rocket</label>
+            <tab>linets</tab>
+            <resource>Linets_RetailRocket::config_linets_retailrocket</resource>
+            <group id="general" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                <label>General</label>
+                <field id="enabled" type="select" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1"
+                       translate="label">
+                    <label>Enable Retail Rocket Addon</label>
+                    <comment/>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <group id="config" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1"
+                       translate="label">
+                    <label>Global Configuration</label>
+                    <field id="partner_id" translate="label" type="text" sortOrder="10" showInDefault="1"
+                           showInWebsite="1" showInStore="1">
+                        <label>Partner ID</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                        <comment>Partner ID. This ID is provided by Retail Rocket Company</comment>
+                    </field>
+                    <field id="categories_black_list" translate="label" type="text" sortOrder="20" showInDefault="1"
+                           showInWebsite="1" showInStore="1">
+                        <label>Categories Black List</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="image_resize_enabled" translate="label comment" type="select" sortOrder="30"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Image Resize Enable</label>
+                        <comment>If enabled, a directory pub/media/retailrocket will be created to saves products
+                            resized images.
+                        </comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="success_page_urls" translate="label comment" type="textarea" sortOrder="30"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Success Page Urls</label>
+                        <comment>Enter 1 url per line</comment>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="email_track_forms_urls" translate="label comment" type="textarea" sortOrder="30"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Email Track Forms Urls</label>
+                        <comment>Enter 1 url per line</comment>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="email_track_forms_fields" translate="label comment" type="textarea" sortOrder="30"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Email Track Forms Fields</label>
+                        <comment>Enter 1 field selector per line</comment>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                    </field>
+                    <depends>
+                        <field id="linets_retailrocket/general/enabled">1</field>
+                    </depends>
+                </group>
+                <group id="blocks" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Blocks Configuration</label>
+                    <field id="exit_intent_bar" translate="label" type="text" sortOrder="20"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Block ID Exit Intent Bar Pages</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                    </field>
+                    <field id="category" translate="label" type="text" sortOrder="30"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Block ID Category Page</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                    </field>
+                    <field id="similar_products" translate="label" type="text" sortOrder="40"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Block ID Similar Products In Product View Page</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                    </field>
+                    <field id="related_products" translate="label" type="text" sortOrder="50"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Block ID Related Products In Product View Page</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                    </field>
+                    <field id="related_products_cart" translate="label" type="text"
+                           sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Block ID Related Products In Cart Page</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                    </field>
+                    <field id="empty_cart" translate="label" type="text" sortOrder="70"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Block ID Empty Cart Page</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                    </field>
+                    <field id="search" translate="label" type="text" sortOrder="80"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Block ID Search Page</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                    </field>
+                    <field id="empty_search" translate="label" type="text" sortOrder="90"
+                           showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Block ID Empty Search Page</label>
+                        <depends>
+                            <field id="linets_retailrocket/general/enabled">1</field>
+                        </depends>
+                        <validate>required no-whitespace</validate>
+                    </field>
+                    <depends>
+                        <field id="linets_retailrocket/general/enabled">1</field>
+                    </depends>
+                </group>
+            </group>
+        </section>
+    </system>
+</config>
