@@ -32,9 +32,10 @@
                         <validate>required no-whitespace</validate>
                         <comment>Partner ID. This ID is provided by Retail Rocket Company</comment>
                     </field>
-                    <field id="categories_black_list" translate="label" type="text" sortOrder="20" showInDefault="1"
+                    <field id="categories_black_list" translate="label" type="multiselect" sortOrder="20" showInDefault="1"
                            showInWebsite="1" showInStore="1">
                         <label>Categories Black List</label>
+                        <source_model>Linets\RetailRocket\Model\Config\Source\Categories</source_model>
                         <depends>
                             <field id="linets_retailrocket/general/enabled">1</field>
                         </depends>
