@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace ViewModel;
+namespace Linets\RetailRocket\ViewModel;
 
 use Magento\Framework\DataObject;
 use Magento\Framework\View\Element\Block\ArgumentInterface;

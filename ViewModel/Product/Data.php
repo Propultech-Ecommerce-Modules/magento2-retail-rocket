@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\ViewModel\Product;
 
-use ViewModel\AbstractDataLayerViewModel;
+use Linets\RetailRocket\ViewModel\AbstractDataLayerViewModel;
 
 class Data extends AbstractDataLayerViewModel
 {
