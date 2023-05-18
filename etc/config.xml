@@ -8,7 +8,25 @@
 	<default>
 		<linets_retailrocket>
 			<general>
-				<enabled/>
+                <enabled>1</enabled>
+                <configuration>
+                    <partner_id>111111111111111111111111</partner_id>
+                    <categories_black_list/>
+                    <image_resize_enabled>0</image_resize_enabled>
+                    <success_page_urls>checkout/onepage/success</success_page_urls>
+                    <email_track_forms_urls>customer/account/create</email_track_forms_urls>
+                    <email_track_forms_fields>#email</email_track_forms_fields>
+                </configuration>
+                <blocks>
+                    <exit_intent_bar/>
+                    <category/>
+                    <similar_products/>
+                    <related_products/>
+                    <related_products_cart/>
+                    <empty_cart/>
+                    <search/>
+                    <empty_search/>
+                </blocks>
 			</general>
 		</linets_retailrocket>
 	</default>
