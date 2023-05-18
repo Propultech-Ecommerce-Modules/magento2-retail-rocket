@@ -20,7 +20,7 @@
                     <comment/>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <group id="config" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1"
+                <group id="configuration" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1"
                        translate="label">
                     <label>Global Configuration</label>
                     <field id="partner_id" translate="label" type="text" sortOrder="10" showInDefault="1"

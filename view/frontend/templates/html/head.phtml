@@ -1,0 +1,36 @@
+<?php
+/*
+ * Copyright (c) Linets 2023.
+ * @author Jhonny Negrin <jnegrin@linets.cl>
+ */
+
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Linets\RetailRocket\ViewModel\Configuration $config
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ */
+
+$config = $block->getConfiguration();
+?>
+
+<?php $scriptString = <<<script
+    var rrPartnerId = "{$escaper->escapeJs($config->getPartnerId())}";
+    var rrApi = {};
+    var rrApiOnReady = rrApiOnReady || [];
+
+    rrApi.addToBasket = rrApi.order = rrApi.categoryView = rrApi.view =
+        rrApi.recomMouseDown = rrApi.recomAddToCart = () => {};
+    (function(d) {
+        let ref = d.getElementsByTagName('script')[0];
+        let apiJs, apiJsId = 'rrApi-jssdk';
+        if (d.getElementById(apiJsId)) return;
+        apiJs = d.createElement('script');
+        apiJs.id = apiJsId;
+        apiJs.async = true;
+        apiJs.src = "//mcdn.retailrocket.net/content/javascript/trackingm.js";
+        ref.parentNode.insertBefore(apiJs, ref);
+    }(document));
+script; ?>
+
+<?= $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $scriptString, false); ?>
