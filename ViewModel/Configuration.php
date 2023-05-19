@@ -61,4 +61,69 @@ class Configuration implements ArgumentInterface
             $this->config->getSuccessPageUrls()
         );
     }
+
+    /**
+     * @return string
+     */
+    public function getCategoryPage(): string
+    {
+        return $this->serializer->serialize(
+            $this->config->getCategoryPageBlockId()
+        );
+    }
+
+    /**
+     * @return string
+     */
+    public function getSimilarProducts(): string
+    {
+        return $this->serializer->serialize(
+            $this->config->getSimilarProductsBlockId()
+        );
+    }
+
+    /**
+     * @return string
+     */
+    public function getRelatedProducts(): string
+    {
+        return $this->serializer->serialize(
+            $this->config->getRelatedProductsBlockId()
+        );
+    }
+
+    /**
+     * @return string
+     */
+    public function getCrossSellProducts() {
+        return $this->serializer->serialize(
+            $this->config->getCrossSellProductsBlockId()
+        );
+    }
+
+    /**
+     * @return string
+     */
+    public function getEmptyCart() {
+        return $this->serializer->serialize(
+            $this->config->getEmptyCartBlockId()
+        );
+    }
+
+    /**
+     * @return string
+     */
+    public function getSearchWithResults() {
+        return $this->serializer->serialize(
+            $this->config->getSearchWithResultsBlockId()
+        );
+    }
+    /**
+     * @return string
+     */
+    public function getSearchWithNoResults() {
+        return $this->serializer->serialize(
+            $this->config->getSearchWithNoResultsBlockId()
+        );
+    }
 }
