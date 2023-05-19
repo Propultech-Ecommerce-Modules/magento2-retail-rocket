@@ -1,0 +1,44 @@
+<?php
+declare(strict_types=1);
+
+namespace Linets\RetailRocket\Model\Config\Source;
+
+use Magento\Catalog\Model\ResourceModel\Product\Attribute\CollectionFactory;
+use Magento\Framework\Data\OptionSourceInterface;
+
+class ProductAttributes implements OptionSourceInterface {
+
+    /**
+     * @var CollectionFactory
+     */
+    private $collectionFactory;
+
+
+    /**
+     * ProductAttributes constructor.
+     * @param CollectionFactory $collectionFactory
+     */
+    public function __construct(
+        CollectionFactory $collectionFactory
+    ) {
+        $this->collectionFactory = $collectionFactory;
+    }
+
+    /**
+     * @return array
+     */
+    public function toOptionArray() {
+        $options = [];
+        $attributes = $this->collectionFactory->create()
+            ->addVisibleFilter()
+            ->addFieldToFilter('is_user_defined', 1);
+        foreach ($attributes ?? [] as $attribute) {
+            $options[] = [
+                'value' => $attribute->getAttributeId(),
+                'label' => $attribute->getDefaultFrontendLabel()
+            ];
+        }
+        return $options;
+    }
+
+}
