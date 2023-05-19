@@ -1,0 +1,54 @@
+<?php
+
+
+namespace Linets\RetailRocket\Model\Config\Source;
+
+use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
+use Magento\Catalog\Model\Product\TypeFactory;
+
+class ProductTypes extends AbstractSource {
+
+    /**
+     * @var TypeFactory
+     */
+    private $productTypeFactory;
+
+
+    /**
+     * ProductTypes constructor.
+     * @param TypeFactory $productTypeFactory
+     */
+    public function __construct(
+        TypeFactory $productTypeFactory
+    ) {
+        $this->productTypeFactory = $productTypeFactory;
+    }
+
+    /**
+     * @return array
+     */
+    public function getAllOptions() {
+        return $this->_options = $this->ProductTypesToOptions();
+    }
+
+    /**
+     * @return array
+     */
+    private function ProductTypesToOptions() {
+        $productTypeCollection = $this->productTypeFactory->create();
+        $values = $productTypeCollection->getOptionArray();
+
+        $options = [];
+        foreach ($values as $key => $value) {
+            $options[] = ['label' => (string)$value, 'value' => $key];
+        }
+        if (count($options) > 0) {
+            array_unshift(
+                $options,
+                ['title' => '', 'value' => '', 'label' => __('-- Please select a product type --')]
+            );
+        }
+        return $options;
+    }
+
+}
