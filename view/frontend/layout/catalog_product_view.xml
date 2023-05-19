@@ -11,5 +11,14 @@
 				<argument name="view_model" xsi:type="object">Linets\RetailRocket\ViewModel\Product\Data</argument>
 			</arguments>
 		</referenceBlock>
+
+        <referenceContainer name="main">
+            <block ifconfig="linets_retailrocket/general/enabled" name="product.similar.retail.rocket" after="-"
+                   template="Linets_RetailRocket::html/product.phtml">
+                <arguments>
+                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
 	</body>
 </page>

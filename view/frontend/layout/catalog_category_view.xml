@@ -4,12 +4,22 @@
   ~ @author Jhonny Negrin <jnegrin@linets.cl>
   -->
 
-<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
 	<body>
 		<referenceBlock name="retailrocket.layer">
 			<arguments>
 				<argument name="view_model" xsi:type="object">Linets\RetailRocket\ViewModel\Category\Data</argument>
 			</arguments>
 		</referenceBlock>
+
+        <referenceContainer name="main">
+            <block ifconfig="linets_retailrocket/general/enabled" name="category.retail.rocket" after="-"
+                   template="Linets_RetailRocket::html/category.phtml">
+                <arguments>
+                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
 	</body>
 </page>
