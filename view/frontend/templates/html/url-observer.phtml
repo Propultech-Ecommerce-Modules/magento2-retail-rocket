@@ -1,0 +1,26 @@
+<?php
+/*
+ * Copyright (c) Linets 2023.
+ * @author Jhonny Negrin <jnegrin@linets.cl>
+ */
+
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Linets\RetailRocket\ViewModel\Configuration $config
+ */
+
+$config = $block->getConfiguration();
+?>
+<script type="text/x-magento-init">
+    {
+        "*" : {
+            "Linets_RetailRocket/js/url-observer":{
+                "serviceUrl": "<?= $block->getUrl('rest') . 'V1/linets-retailrocket/transactiondata' ?>",
+                "successPageUrls": <?= $config->getSuccessPageUrls() ?>,
+                "formUrls": <?= $config->getSuccessPageUrls() ?>,
+                "formFields": <?= $config->getSuccessPageUrls() ?>
+            }
+        }
+    }
+</script>

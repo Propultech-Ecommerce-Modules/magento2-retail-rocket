@@ -91,7 +91,7 @@ class Config implements ConfigInterface
         $categories = $this->getConfig(
             ConfigInterface::XML_CONFIG_PATH_GROUP_CONFIG
             . ConfigInterface::XML_CONFIG_PATH_CATEGORIES_BLACKLIST
-        );
+        ) ?? '';
         return explode(',', $categories);
     }
 
