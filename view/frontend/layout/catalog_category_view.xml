@@ -7,19 +7,23 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
 	<body>
-		<referenceBlock name="retailrocket.layer">
-			<arguments>
-				<argument name="view_model" xsi:type="object">Linets\RetailRocket\ViewModel\Category\Data</argument>
-			</arguments>
-		</referenceBlock>
-
-        <referenceContainer name="main">
+        <referenceContainer name="category.view.container">
             <block ifconfig="linets_retailrocket/general/enabled" name="category.retail.rocket" after="-"
-                   template="Linets_RetailRocket::html/category.phtml">
+                   template="Linets_RetailRocket::block/category.phtml">
                 <arguments>
                     <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                    <argument name="category" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Category</argument>
                 </arguments>
             </block>
         </referenceContainer>
+         <referenceContainer name="before.body.end">
+             <block ifconfig="linets_retailrocket/general/enabled" name="tracker.category.retail.rocket" after="-"
+                   template="Linets_RetailRocket::html/category-tracker.phtml">
+                <arguments>
+                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                    <argument name="category" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Category</argument>
+                </arguments>
+            </block>
+         </referenceContainer>
 	</body>
 </page>

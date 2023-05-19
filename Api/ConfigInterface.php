@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Api;
 
+use Magento\Store\Api\Data\StoreInterface;
+
 interface ConfigInterface
 {
     const XML_CONFIG_PATH_SECTION = 'linets_retailrocket/';
@@ -110,5 +112,10 @@ interface ConfigInterface
      * @return string
      */
     public function getSearchWithNoResultsBlockId(): string;
+
+    /**
+     * @return \Magento\Store\Api\Data\StoreInterface
+     */
+    public function getStore(): StoreInterface;
 
 }

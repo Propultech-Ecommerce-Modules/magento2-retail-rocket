@@ -10,6 +10,7 @@ namespace Linets\RetailRocket\Model;
 
 use Linets\RetailRocket\Api\ConfigInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
 
@@ -50,7 +51,7 @@ class Config implements ConfigInterface
         return $this->scopeConfig->$method(
             ConfigInterface::XML_CONFIG_PATH_SECTION . $path,
             ScopeInterface::SCOPE_STORES,
-            $this->storeManager->getStore()->getId()
+            $this->getStore()->getId()
         );
     }
 
@@ -236,5 +237,14 @@ class Config implements ConfigInterface
             ConfigInterface::XML_CONFIG_PATH_GROUP_BLOCKS
             . ConfigInterface::XML_CONFIG_PATH_EMPTY_SEARCH
         ) ?? '';
+    }
+
+    /**
+     * @return \Magento\Store\Api\Data\StoreInterface
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     */
+    public function getStore(): StoreInterface
+    {
+        return $this->storeManager->getStore();
     }
 }

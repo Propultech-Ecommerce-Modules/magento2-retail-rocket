@@ -37,6 +37,23 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * @return int
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     */
+    public function getRootCategoryId(): int
+    {
+        return (int)$this->config->getStore()->getRootCategoryId();
+    }
+
+    /**
+     * @return int
+     */
+    public function getStoreId(): int
+    {
+        return (int)$this->config->getStore()->getId();
+    }
+
+    /**
      * @return string
      */
     public function getExitIntentBar(): string
@@ -63,13 +80,19 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * @return array
+     */
+    public function getCategoryBlackList(): array
+    {
+        return $this->config->getCategoriesBlackListIds();
+    }
+
+    /**
      * @return string
      */
     public function getCategoryPage(): string
     {
-        return $this->serializer->serialize(
-            $this->config->getCategoryPageBlockId()
-        );
+        return $this->config->getCategoryPageBlockId();
     }
 
     /**
@@ -77,9 +100,7 @@ class Configuration implements ArgumentInterface
      */
     public function getSimilarProducts(): string
     {
-        return $this->serializer->serialize(
-            $this->config->getSimilarProductsBlockId()
-        );
+        return $this->config->getSimilarProductsBlockId();
     }
 
     /**
@@ -87,24 +108,22 @@ class Configuration implements ArgumentInterface
      */
     public function getRelatedProducts(): string
     {
-        return $this->serializer->serialize(
-            $this->config->getRelatedProductsBlockId()
-        );
+        return $this->config->getRelatedProductsBlockId();
     }
 
     /**
      * @return string
      */
-    public function getCrossSellProducts() {
-        return $this->serializer->serialize(
-            $this->config->getCrossSellProductsBlockId()
-        );
+    public function getCrossSellProducts()
+    {
+        return $this->config->getCrossSellProductsBlockId();
     }
 
     /**
      * @return string
      */
-    public function getEmptyCart() {
+    public function getEmptyCart()
+    {
         return $this->serializer->serialize(
             $this->config->getEmptyCartBlockId()
         );
@@ -113,17 +132,16 @@ class Configuration implements ArgumentInterface
     /**
      * @return string
      */
-    public function getSearchWithResults() {
-        return $this->serializer->serialize(
-            $this->config->getSearchWithResultsBlockId()
-        );
+    public function getSearchWithResults()
+    {
+        return $this->config->getSearchWithResultsBlockId();
     }
+
     /**
      * @return string
      */
-    public function getSearchWithNoResults() {
-        return $this->serializer->serialize(
-            $this->config->getSearchWithNoResultsBlockId()
-        );
+    public function getSearchWithNoResults()
+    {
+        return $this->config->getSearchWithNoResultsBlockId();
     }
 }

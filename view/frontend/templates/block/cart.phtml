@@ -1,15 +1,20 @@
 <?php
+/*
+ * Copyright (c) Linets 2023.
+ * @author Jhonny Negrin <jnegrin@linets.cl>
+ */
+
 /**
  * @var \Magento\Framework\Escaper $escaper
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Linets\RetailRocket\ViewModel\Configuration $config
+ * @var \Linets\RetailRocket\ViewModel\DataLayer\Cart $cart
  */
 
 $config = $block->getConfiguration();
-$idString = '';
+$cart = $block->getCart();
 ?>
 <div class="rr-wrapper">
-    <h2><?=__('Cart Title')?></h2>
     <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($config->getCrossSellProducts()) ?>"
-         data-product-ids="<?= $block->escapeHtml($idString) ?>"></div>
+         data-product-ids="<?= $block->escapeHtmlAttr($cart->getProductsInCart()) ?>"></div>
 </div>
