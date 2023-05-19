@@ -7,4 +7,10 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <preference for="Linets\RetailRocket\Api\ConfigInterface" type="Linets\RetailRocket\Model\Config"/>
+    <preference for="Linets\RetailRocket\Api\TransactionDataManagementInterface"
+                type="Linets\RetailRocket\Model\TransactionDataManagement"/>
+    <preference for="Linets\RetailRocket\Api\Data\TransactionResultInterface"
+                type="Linets\RetailRocket\Model\Transaction\TransactionResult"/>
+    <preference for="Linets\RetailRocket\Api\Data\ItemInterface"
+                type="Linets\RetailRocket\Model\Transaction\Item"/>
 </config>

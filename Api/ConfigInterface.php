@@ -18,9 +18,9 @@ interface ConfigInterface
     const XML_CONFIG_PATH_PARTNER_ID = 'partner_id';
     const XML_CONFIG_PATH_CATEGORIES_BLACKLIST = 'categories_black_list';
     const XML_CONFIG_PATH_IMAGE_RESIZE_ENABLED = 'image_resize_enabled';
-    const XML_CONFIG_PATH_SUCCESS_PAGES_URLS = 'image_resize_enabled';
-    const XML_CONFIG_PATH_EMAIL_TRACK_FORMS_URLS = 'image_resize_enabled';
-    const XML_CONFIG_PATH_EMAIL_TRACK_FORMS_FIELDS = 'image_resize_enabled';
+    const XML_CONFIG_PATH_SUCCESS_PAGES_URLS = 'success_page_urls';
+    const XML_CONFIG_PATH_EMAIL_TRACK_FORMS_URLS = 'email_track_forms_urls';
+    const XML_CONFIG_PATH_EMAIL_TRACK_FORMS_FIELDS = 'email_track_forms_fields';
     const XML_CONFIG_PATH_EXIT_INTENT_BAR = 'exit_intent_bar';
     const XML_CONFIG_PATH_CATEGORY = 'category';
     const XML_CONFIG_PATH_SIMILAR_PRODUCTS = 'similar_products';

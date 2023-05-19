@@ -6,13 +6,19 @@
 var config = {
     config: {
         map: {
-            '*':{
-                'rr-add-to-cart-listener':'Linets_RetailRocket/js/rr-add-to-cart-listener'
+            '*': {
+                'rrUrlObserver': 'Linets_RetailRocket/js/url-observer'
             }
         },
         mixins: {
             'Magento_Catalog/js/catalog-add-to-cart': {
                 'Linets_RetailRocket/js/catalog-add-to-cart-mixin': true,
+            },
+            'Magento_Checkout/js/view/payment/default.js': {
+                'Linets_RetailRocket/js/model/after-place-order-mixin': true,
+            },
+            'Magento_Checkout/js/action/place-order': {
+                'Linets_RetailRocket/js/model/place-order-mixin': true,
             }
         }
     }
