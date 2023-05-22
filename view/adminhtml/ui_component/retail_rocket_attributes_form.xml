@@ -147,7 +147,7 @@
                     </item>
                 </argument>
             </field>
-            <htmlContent name="block_promo_catalog_edit_tab_conditions">
+            <!--<htmlContent name="block_promo_catalog_edit_tab_conditions">
                 <argument name="data" xsi:type="array">
                     <item name="wrapper" xsi:type="array">
                         <item name="label" xsi:type="string" translate="true">Conditions</item>
@@ -162,7 +162,7 @@
                     </wrapper>
                 </settings>
                 <block class="Linets\RetailRocket\Block\Adminhtml\Conditions" name="promo_catalog_edit_tab"/>
-            </htmlContent>
+            </htmlContent>-->
         </fieldset>
     </fieldset>
 </form>
