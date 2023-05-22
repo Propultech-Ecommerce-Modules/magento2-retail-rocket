@@ -112,8 +112,8 @@ class ProductSimpleBuilder implements BuilderInterface {
             );
         }
 
-        //TODO $storeList implementation
-        $rocketAttributes = $this->rocketProductAttributes->getAllAttributesByStore([0]);
+        $storeId = $this->storeManager->getStore()->getId() ?? [0];
+        $rocketAttributes = $this->rocketProductAttributes->getAllAttributesByStore([$storeId]);
         $simplePrices = $this->getSimplePrice();
         $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL] = [
             "id" => $this->product->getEntityId(),
