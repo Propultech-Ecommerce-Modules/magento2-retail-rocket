@@ -76,19 +76,19 @@ class ProductRequestBuilder implements BuilderInterface {
     private function BuildByProductType(): array {
         $currentProductType = $this->product->getTypeId();
         switch ($currentProductType) {
-            case EnumProductType::simple()->__toString() === $currentProductType :
+            case EnumProductType::SIMPLE === $currentProductType :
                 return $this->productSimpleBuilder->setProduct($this->product)->build();
-            case EnumProductType::virtual()->__toString() === $currentProductType :
+            case EnumProductType::VIRTUAL === $currentProductType :
                 break;
-            case EnumProductType::bundle()->__toString() === $currentProductType :
+            case EnumProductType::BUNDLE === $currentProductType :
                 break;
-            case EnumProductType::configurable()->__toString() === $currentProductType :
+            case EnumProductType::CONFIGURABLE === $currentProductType :
                 return $this->productConfigurableBuilder->setProduct($this->product)->build();
-            case EnumProductType::downloadable()->__toString() === $currentProductType :
+            case EnumProductType::DOWNLOADABLE === $currentProductType :
                 break;
-            case EnumProductType::giftcard()->__toString() === $currentProductType :
+            case EnumProductType::GIFTCARD === $currentProductType :
                 break;
-            case EnumProductType::grouped()->__toString() === $currentProductType :
+            case EnumProductType::GROUPED === $currentProductType :
                 break;
             default:
                 return [];

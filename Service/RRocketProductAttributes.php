@@ -147,7 +147,7 @@ class RRocketProductAttributes {
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::configurable()->__toString() && $item->getProductJsonBody() === ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL) {
+                if ($item->getProductType() === EnumProductType::CONFIGURABLE && $item->getProductJsonBody() === ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
@@ -203,7 +203,7 @@ class RRocketProductAttributes {
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::configurable()->__toString() && $item->getProductJsonBody() === ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL) {
+                if ($item->getProductType() === EnumProductType::CONFIGURABLE && $item->getProductJsonBody() === ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
@@ -240,7 +240,7 @@ class RRocketProductAttributes {
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::simple()->__toString() && $item->getProductJsonBody() === SimpleJsonBody::SIMPLE_PRODUCT_DETAIL) {
+                if ($item->getProductType() === EnumProductType::SIMPLE && $item->getProductJsonBody() === SimpleJsonBody::SIMPLE_PRODUCT_DETAIL) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
@@ -291,7 +291,7 @@ class RRocketProductAttributes {
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::simple()->__toString() && $item->getProductJsonBody() === SimpleJsonBody::SIMPLE_PRODUCT_PARAMS) {
+                if ($item->getProductType() === EnumProductType::SIMPLE && $item->getProductJsonBody() === SimpleJsonBody::SIMPLE_PRODUCT_PARAMS) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
