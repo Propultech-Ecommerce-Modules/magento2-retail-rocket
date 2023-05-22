@@ -128,6 +128,18 @@ class RRocketProductAttributes {
             )->create();
         $dataArray = $this->repository->getList($searchCriteria)
             ->getItems();
+        if (empty($dataArray)) {
+            $filterStore = $this->filterBuilder->setField(ProductConfigAttributesInterface::STORE_ID_LIST)
+                ->setConditionType('in')
+                ->setValue(Store::DEFAULT_STORE_ID)
+                ->create();
+            $searchCriteria = $this->searchCriteriaBuilder->addFilters([$filterStore])
+                ->setSortOrders(
+                    [$sortOrder]
+                )->create();
+            $dataArray = $this->repository->getList($searchCriteria)
+                ->getItems();
+        }
 
         return $dataArray;
     }
