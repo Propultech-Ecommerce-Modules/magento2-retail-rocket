@@ -20,8 +20,6 @@
             <block ifconfig="linets_retailrocket/general/enabled" name="cart.retail.rocket" after="-"
                    template="Linets_RetailRocket::block/cart.phtml">
                 <arguments>
-                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration
-                    </argument>
                     <argument name="cart" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Cart</argument>
                 </arguments>
             </block>

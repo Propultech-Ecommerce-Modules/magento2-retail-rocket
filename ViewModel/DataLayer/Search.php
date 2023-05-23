@@ -10,18 +10,12 @@ namespace Linets\RetailRocket\ViewModel\DataLayer;
 
 use Linets\RetailRocket\Api\ConfigInterface;
 use Linets\RetailRocket\ViewModel\Configuration;
-use Magento\Catalog\Model\Layer\Resolver;
 use Magento\Framework\Serialize\SerializerInterface;
-use Magento\Search\Model\Query;
 use Magento\Search\Model\QueryFactory;
 use Magento\Search\Model\QueryInterface;
 
 class Search extends Configuration
 {
-    /**
-     * @var \Magento\Catalog\Model\Layer\Resolver
-     */
-    private Resolver $layerResolver;
 
     /**
      * @var \Magento\Search\Model\QueryFactory
@@ -32,16 +26,13 @@ class Search extends Configuration
      * @param \Linets\RetailRocket\Api\ConfigInterface $config
      * @param \Magento\Framework\Serialize\SerializerInterface $serializer
      * @param \Magento\Search\Model\QueryFactory $queryFactory
-     * @param \Magento\Catalog\Model\Layer\Resolver $layerResolver
      */
     public function __construct(
         ConfigInterface     $config,
         SerializerInterface $serializer,
-        QueryFactory        $queryFactory,
-        Resolver            $layerResolver
+        QueryFactory        $queryFactory
     )
     {
-        $this->layerResolver = $layerResolver;
         $this->queryFactory = $queryFactory;
         parent::__construct($config, $serializer);
     }
