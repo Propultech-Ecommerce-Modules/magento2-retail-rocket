@@ -29,7 +29,7 @@ class ProductConfigurableBuilder implements BuilderInterface {
     private const PRODUCT_IMAGE_ID_FALLBACK = "medium_image_url";
 
     /**
-     * @var \Magento\Catalog\Model\Product
+     * @var null|ProductInterface
      */
     private ?ProductInterface $product = null;
     /**
@@ -83,7 +83,7 @@ class ProductConfigurableBuilder implements BuilderInterface {
     /**
      * @var ImageBuilder
      */
-    private $imageBuilder;
+    private ImageBuilder $imageBuilder;
     /**
      * @var Images
      */
@@ -157,7 +157,7 @@ class ProductConfigurableBuilder implements BuilderInterface {
         $configurablePrices = $this->getConfigurablePrice();
         $childrenProducts = $this->setChildren($rocketAttributes);
         $request[ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL] = [
-            "group_id" => $this->product->getEntityId(),
+            "groupId" => $this->product->getEntityId(),
             "name" => html_entity_decode($this->product->getName()),
             "price" => $configurablePrices["withDiscount"] ? $configurablePrices["finalPrice"] : $configurablePrices["price"],
             "pictureUrl" => $this->getMediaBaseUrl($this->product),
