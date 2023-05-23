@@ -2,16 +2,14 @@
 /**
  * @var \Magento\Framework\Escaper $escaper
  * @var \Magento\Framework\View\Element\Template $block
- * @var \Linets\RetailRocket\ViewModel\Configuration $config
  * @var \Linets\RetailRocket\ViewModel\DataLayer\Category $category
  */
 
-$config = $block->getConfiguration();
 $category = $block->getCategory();
 ?>
 <?php if (!$category->isBlackListed()): ?>
     <div class="rr-wrapper">
-        <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($config->getCategoryPage()) ?>"
+        <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($category->getCategoryPage()) ?>"
              data-category-name="<?= $escaper->escapeHtmlAttr($category->getCategoryPath()) ?>"></div>
     </div>
 <?php endif; ?>

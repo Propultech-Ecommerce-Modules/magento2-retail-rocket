@@ -7,14 +7,12 @@
 /**
  * @var \Magento\Framework\Escaper $escaper
  * @var \Magento\Framework\View\Element\Template $block
- * @var \Linets\RetailRocket\ViewModel\Configuration $config
  * @var \Linets\RetailRocket\ViewModel\DataLayer\Cart $cart
  */
 
-$config = $block->getConfiguration();
 $cart = $block->getCart();
 ?>
 <div class="rr-wrapper">
-    <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($config->getCrossSellProducts()) ?>"
-         data-product-ids="<?= $block->escapeHtmlAttr($cart->getProductsInCart()) ?>"></div>
+    <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($cart->getCrossSellProducts()) ?>"
+         data-product-ids="<?= $escaper->escapeHtmlAttr($cart->getProductsInCart()) ?>"></div>
 </div>

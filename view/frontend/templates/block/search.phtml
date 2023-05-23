@@ -7,20 +7,17 @@
 /**
  * @var \Magento\Framework\Escaper $escaper
  * @var \Magento\Framework\View\Element\Template $block
- * @var \Linets\RetailRocket\ViewModel\Configuration $config
  * @var \Linets\RetailRocket\ViewModel\DataLayer\Search $search
  */
 
-$config = $block->getConfiguration();
 $search = $block->getSearch();
-$idString = '';
 ?>
 <div class="rr-wrapper">
     <?php if ($search->hasResults()): ?>
-        <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($config->getSearchWithResults()) ?>"
-             data-search-phrase="<?= $block->escapeHtmlAttr($search->getPhrase()) ?>"></div>
+        <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithResults()) ?>"
+             data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
     <?php else: ?>
-        <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($config->getSearchWithNoResults()) ?>"
-             data-search-phrase="<?= $block->escapeHtmlAttr($search->getPhrase()) ?>"></div>
+        <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithNoResults()) ?>"
+             data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
     <?php endif; ?>
 </div>

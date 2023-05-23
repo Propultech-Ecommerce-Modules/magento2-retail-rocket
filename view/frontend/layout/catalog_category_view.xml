@@ -11,7 +11,6 @@
             <block ifconfig="linets_retailrocket/general/enabled" name="category.retail.rocket" after="-"
                    template="Linets_RetailRocket::block/category.phtml">
                 <arguments>
-                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
                     <argument name="category" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Category</argument>
                 </arguments>
             </block>
@@ -20,7 +19,6 @@
              <block ifconfig="linets_retailrocket/general/enabled" name="tracker.category.retail.rocket" after="-"
                    template="Linets_RetailRocket::html/category-tracker.phtml">
                 <arguments>
-                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
                     <argument name="category" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Category</argument>
                 </arguments>
             </block>
