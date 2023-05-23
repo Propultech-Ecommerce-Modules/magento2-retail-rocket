@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Builder\Request\Configurable;
@@ -23,7 +24,8 @@ use Linets\RetailRocket\Api\Enum\ConfigurableJsonBody;
 use Magento\Catalog\Block\Product\ImageBuilder;
 use Linets\RetailRocket\Model\Builder\Images;
 
-class ProductConfigurableBuilder implements BuilderInterface {
+class ProductConfigurableBuilder implements BuilderInterface
+{
 
     private const PRODUCT_IMAGE_ID = "product_page_main_image_default";
     private const PRODUCT_IMAGE_ID_FALLBACK = "medium_image_url";
@@ -143,7 +145,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @throws Exception
      * @throws NoSuchEntityException
      */
-    public function build(): array {
+    public function build(): array
+    {
         $request = [];
 
         if (empty($this->product)) {
@@ -186,7 +189,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $product
      * @return string
      */
-    public function getMediaBaseUrl($product): string {
+    public function getMediaBaseUrl($product): string
+    {
         //$smallImageUrlNew = $this->getImageUrl($product, self::PRODUCT_IMAGE_ID);
         /*$imageData = $this->getOldImageUrl($product,self::PRODUCT_IMAGE_ID);
         $smallImageUrlNew = !empty($imageData) ? $imageData->getImageUrl() : "";*/
@@ -221,7 +225,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @return array
      * @throws NoSuchEntityException
      */
-    private function getCategoryMainPath(): array {
+    private function getCategoryMainPath(): array
+    {
         $result = [];
         $categoryMain = $this->getCategoriesFullPathName($this->product);
         foreach ($categoryMain as $category) {
@@ -236,7 +241,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $categories
      * @return array
      */
-    private function additionalFilter($categories): array {
+    private function additionalFilter($categories): array
+    {
         if (!empty($categories) && count($categories) > 1) {
             $paths = [];
             $categoriesUpper = [];
@@ -280,7 +286,7 @@ class ProductConfigurableBuilder implements BuilderInterface {
             $finalResult = [];
             if (!empty($removeIndex)) {
                 foreach ($categories as $keyMain => $catPath) {
-                    if (!in_array($keyMain, $removeIndex) ) {
+                    if (!in_array($keyMain, $removeIndex)) {
                         $finalResult[] = $catPath;
                     }
                 }
@@ -291,7 +297,6 @@ class ProductConfigurableBuilder implements BuilderInterface {
         } else {
             return $categories;
         }
-
     }
 
     /**
@@ -299,7 +304,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @return mixed
      * @throws NoSuchEntityException
      */
-    private function getCategoriesFullPathName($product): array {
+    private function getCategoriesFullPathName($product): array
+    {
         $tcategoryIds = $product->getCategoryIds();
         $storeId = $this->storeManager->getStore()->getStoreId();
         $rootCategoryId = $this->storeManager->getStore($storeId)->getRootCategoryId();
@@ -307,22 +313,22 @@ class ProductConfigurableBuilder implements BuilderInterface {
         $cats = [];
         $listBlack = $this->config->getCategoriesBlackListIds();
         $categoryIds = [];
-        foreach($tcategoryIds as $item){
+        foreach ($tcategoryIds as $item) {
             if (!in_array($item, $listBlack)) {
                 $category = $this->getCategory($item);
                 $path = !empty($category) ? $category->getPath() : null;
-                if(isset($path) && $path!=null){
-                    $apath = explode('/',$path);
+                if (isset($path) && $path!=null) {
+                    $apath = explode('/', $path);
                     $sw = false;
-                    foreach($apath as $itemlist){
+                    foreach ($apath as $itemlist) {
                         if (in_array($itemlist, $listBlack)) {
                             $sw = true;
                         }
                     }
-                    if(!$sw){
+                    if (!$sw) {
                         $categoryIds[] = $item;
                     }
-                }else{
+                } else {
                     $categoryIds[] = $item;
                 }
             }
@@ -372,13 +378,14 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $cats
      * @return array
      */
-    private function getCleanCategories($cats): array {
+    private function getCleanCategories($cats): array
+    {
         $cats2 = [];
         if (is_array($cats)) {
             $arrayReverse = array_reverse($cats);
             $count = count($cats);
             foreach ($arrayReverse as $key => $item) {
-                if( !empty($item) ){
+                if (!empty($item)) {
                     for ($i=$count-1; $i>=0; $i--) {
                         if ($cats[$i] !== $item) {
                             $pos = strpos($cats[$i], $item);
@@ -402,7 +409,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $categoryId
      * @return \Magento\Catalog\Api\Data\CategoryInterface|null
      */
-    private function getCategory($categoryId) {
+    private function getCategory($categoryId)
+    {
         try {
             $category = $this->categoryRepository->get($categoryId);
         } catch (NoSuchEntityException $e) {
@@ -415,7 +423,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
     /**
      * @return string
      */
-    private function getUrlProductParent(): string {
+    private function getUrlProductParent(): string
+    {
         $productId = $this->product->getId();
         $parent = $this->parent->getParentIdsByChild($productId);
 
@@ -440,7 +449,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $imageId
      * @return string
      */
-    private function getImageUrl($product, $imageId): string {
+    private function getImageUrl($product, $imageId): string
+    {
         $imageHelper = $this->imageHelper->init($product, $imageId);
         return !empty($imageHelper) ? $imageHelper->getUrl() : "";
     }
@@ -449,7 +459,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $product
      * @return string
      */
-    private function getCatalogViewImages($product): string {
+    private function getCatalogViewImages($product): string
+    {
         $image = $this->images->setProduct($product)->getImage();
         return $image->getData('url') ?? "";
     }
@@ -460,7 +471,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param array $attributes
      * @return \Magento\Catalog\Block\Product\Image
      */
-    private function getOldImageUrl($product, $imageId, $attributes = []): \Magento\Catalog\Block\Product\Image {
+    private function getOldImageUrl($product, $imageId, $attributes = []): \Magento\Catalog\Block\Product\Image
+    {
         return $this->imageBuilder->setProduct($product)
             ->setImageId($imageId)
             ->setAttributes($attributes)
@@ -470,7 +482,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
     /**
      * @return array
      */
-    private function getConfigurablePrice(): array {
+    private function getConfigurablePrice(): array
+    {
         $priceData = [
             "price" => 0,
             "finalPrice" => 0,
@@ -505,7 +518,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $rocketAttributes
      * @return array
      */
-    private function setChildren($rocketAttributes): array {
+    private function setChildren($rocketAttributes): array
+    {
         $keys = [];
         $childrenProducts = [];
         $childrenConfigurableAttributes = [];
@@ -581,7 +595,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $childConfigAttributeOption
      * @return int|string
      */
-    private function filterCustomRocketAtrributes(array $customRocketAttributes, string $childConfigAttributeOption): string {
+    private function filterCustomRocketAtrributes(array $customRocketAttributes, string $childConfigAttributeOption): string
+    {
         $childConfigOptionData = "";
         foreach ($customRocketAttributes as $customAttributeKey => $value) {
             if (in_array($childConfigAttributeOption, $value)) {
@@ -597,7 +612,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $allProducts
      * @return array
      */
-    private function getConfigurableAttributeSwatchData($allProducts): array {
+    private function getConfigurableAttributeSwatchData($allProducts): array
+    {
         if ($this->product && $allProducts) {
             $options = $this->getCustomOptions($allProducts);
             $attributeOptionsData = [];
@@ -626,7 +642,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $allowedProducts
      * @return array
      */
-    private function getCustomOptions($allowedProducts): array {
+    private function getCustomOptions($allowedProducts): array
+    {
         $options = [];
         $allowAttributes = $this->configurableHelper->getAllowAttributes($this->product);
         foreach ($allowedProducts as $product) {
@@ -647,7 +664,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $product
      * @return bool
      */
-    private function checkStockStatus($product): bool {
+    private function checkStockStatus($product): bool
+    {
         $stock = $this->stockData->execute($product->getSku());
         /** @var \Magento\Inventory\Model\SourceItem $stockInformation */
         $stockInformation = array_shift($stock);
@@ -662,7 +680,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
     /**
      * @return ProductInterface
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -670,9 +689,9 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param ProductInterface $product
      * @return ProductConfigurableBuilder
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
-
 }

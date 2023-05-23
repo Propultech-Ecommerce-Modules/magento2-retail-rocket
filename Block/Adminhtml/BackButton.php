@@ -6,12 +6,14 @@ namespace Linets\RetailRocket\Block\Adminhtml;
 use Linets\RetailRocket\Block\Adminhtml\GenericButton;
 use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
 
-class BackButton extends GenericButton implements ButtonProviderInterface {
+class BackButton extends GenericButton implements ButtonProviderInterface
+{
 
     /**
      * @return array
      */
-    public function getButtonData() {
+    public function getButtonData()
+    {
         return [
             'label' => __('Back'),
             'on_click' => sprintf("location.href = '%s';", $this->getBackUrl()),
@@ -23,8 +25,8 @@ class BackButton extends GenericButton implements ButtonProviderInterface {
     /**
      * @return string
      */
-    public function getBackUrl() {
+    public function getBackUrl()
+    {
         return $this->getUrl('*/*/');
     }
-
 }

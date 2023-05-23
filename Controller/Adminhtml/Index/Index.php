@@ -8,7 +8,8 @@ use Magento\Framework\App\ResponseInterface;
 use Magento\Framework\View\Result\PageFactory;
 use Magento\Backend\App\Action;
 
-class Index extends Action {
+class Index extends Action
+{
 
     /**
      * @var PageFactory
@@ -28,11 +29,11 @@ class Index extends Action {
         parent::__construct($context);
     }
 
-    public function execute() {
+    public function execute()
+    {
         $resultPage = $this->resultPageFactory->create();
         $resultPage->setActiveMenu('Linets_RetailRocket::linets_rrocket');
         $resultPage->getConfig()->getTitle()->prepend(__('Configuring product attributes on Retail Rocket.'));
         return $resultPage;
     }
-
 }

@@ -7,7 +7,8 @@ use Magento\Backend\Block\Widget\Context;
 use Magento\Framework\Registry;
 use Magento\Framework\UrlInterface;
 
-abstract class GenericButton {
+abstract class GenericButton
+{
 
     /**
      * @var Registry
@@ -34,7 +35,8 @@ abstract class GenericButton {
     /**
      * @return |null
      */
-    public function getId() {
+    public function getId()
+    {
         $tabs = $this->registry->registry('linets_retail_rocket_attributes');
         return $tabs ? $tabs->getRocketAttributeId() : null;
     }
@@ -44,8 +46,8 @@ abstract class GenericButton {
      * @param array $params
      * @return string
      */
-    public function getUrl($route = '', $params = []) {
+    public function getUrl($route = '', $params = [])
+    {
         return $this->urlBuilder->getUrl($route, $params);
     }
-
 }

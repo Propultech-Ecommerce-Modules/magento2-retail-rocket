@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Api\Enum;
 
-
-interface ProductType {
+interface ProductType
+{
 
     public const SIMPLE = 'simple';
     public const SIMPLE_LABEL = 'Simple Product';
@@ -20,5 +20,4 @@ interface ProductType {
     public const GIFTCARD_LABEL = 'Gift Card';
     public const GROUPED = 'grouped';
     public const GROUPED_LABEL = 'Grouped Product';
-
 }

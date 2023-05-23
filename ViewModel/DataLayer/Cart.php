@@ -20,7 +20,6 @@ class Cart extends Configuration
      */
     private Session $checkoutSession;
 
-
     /**
      * @param \Linets\RetailRocket\Api\ConfigInterface $config
      * @param \Magento\Framework\Serialize\SerializerInterface $serializer
@@ -30,13 +29,14 @@ class Cart extends Configuration
         ConfigInterface     $config,
         SerializerInterface $serializer,
         Session             $checkoutSession
-    )
-    {
+    ) {
         $this->checkoutSession = $checkoutSession;
         parent::__construct($config, $serializer);
     }
 
     /**
+     * Retrieves products in cart
+     *
      * @return string
      * @throws \Magento\Framework\Exception\LocalizedException
      * @throws \Magento\Framework\Exception\NoSuchEntityException
@@ -54,5 +54,4 @@ class Cart extends Configuration
 
         return implode(',', $productIds);
     }
-
 }

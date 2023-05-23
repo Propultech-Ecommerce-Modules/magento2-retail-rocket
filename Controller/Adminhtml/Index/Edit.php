@@ -13,7 +13,8 @@ use Magento\Backend\App\Action;
 use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
 use Magento\Framework\Serialize\SerializerInterface;
 
-class Edit extends Action {
+class Edit extends Action
+{
 
     /**
      * @var Registry
@@ -73,7 +74,8 @@ class Edit extends Action {
      * @throws \Magento\Framework\Exception\LocalizedException
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
-    public function execute() {
+    public function execute()
+    {
         $resultPage = $this->resultPageFactory->create();
         $id = $this->getRequest()->getParam('id');
 
@@ -116,11 +118,11 @@ class Edit extends Action {
      * @param $resultPage
      * @return mixed
      */
-    protected function initPage($resultPage) {
+    protected function initPage($resultPage)
+    {
         $resultPage->setActiveMenu('Linets_RetailRocket::linets_rrocket')
             ->addBreadcrumb(__('Retail Rocket'), __('Attribute'));
 
         return $resultPage;
     }
-
 }

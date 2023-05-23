@@ -8,7 +8,8 @@ use Magento\Framework\App\ResponseInterface;
 use Magento\Backend\App\Action\Context;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
 
-class Delete extends Action {
+class Delete extends Action
+{
 
     /**
      * @var ProductConfigAttributesRepositoryInterface
@@ -28,7 +29,8 @@ class Delete extends Action {
         parent::__construct($context);
     }
 
-    public function execute() {
+    public function execute()
+    {
         $id = $this->getRequest()->getParam('id');
         $resultRedirect = $this->resultRedirectFactory->create();
         if ($id) {
@@ -44,5 +46,4 @@ class Delete extends Action {
         $this->messageManager->addErrorMessage(__('We can\'t find Product Attribute row to delete.'));
         return $resultRedirect->setPath('*/*/');
     }
-
 }

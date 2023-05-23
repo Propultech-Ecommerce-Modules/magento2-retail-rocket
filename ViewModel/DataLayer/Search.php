@@ -31,13 +31,14 @@ class Search extends Configuration
         ConfigInterface     $config,
         SerializerInterface $serializer,
         QueryFactory        $queryFactory
-    )
-    {
+    ) {
         $this->queryFactory = $queryFactory;
         parent::__construct($config, $serializer);
     }
 
     /**
+     * Retrieves search query text
+     *
      * @return string
      */
     public function getPhrase(): string
@@ -46,6 +47,8 @@ class Search extends Configuration
     }
 
     /**
+     * Retrieves if search has results or not
+     *
      * @return bool
      */
     public function hasResults(): bool
@@ -54,6 +57,8 @@ class Search extends Configuration
     }
 
     /**
+     * Retrieves current Search Query
+     *
      * @return \Magento\Search\Model\QueryInterface
      */
     public function getQuery(): QueryInterface
@@ -63,5 +68,4 @@ class Search extends Configuration
         $query->setStoreId($storeId);
         return $query;
     }
-
 }

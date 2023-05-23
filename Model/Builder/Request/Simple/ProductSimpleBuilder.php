@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Builder\Request\Simple;
@@ -18,7 +19,8 @@ use Linets\RetailRocket\Model\Config;
 use Linets\RetailRocket\Api\Enum\SimpleJsonBody;
 use Magento\Catalog\Api\CategoryRepositoryInterface;
 
-class ProductSimpleBuilder implements BuilderInterface {
+class ProductSimpleBuilder implements BuilderInterface
+{
 
     private const PRODUCT_IMAGE_ID = "product_page_main_image_default";
     private const PRODUCT_IMAGE_ID_FALLBACK = "medium_image_url";
@@ -103,7 +105,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @throws Exception
      * @throws NoSuchEntityException
      */
-    public function build(): array {
+    public function build(): array
+    {
         $request = [];
 
         if (empty($this->product)) {
@@ -149,7 +152,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @return array
      * @throws Exception
      */
-    private function setSimpleParamsAttributes($rocketAttributes): array {
+    private function setSimpleParamsAttributes($rocketAttributes): array
+    {
         $rocketCustomAttributes = [];
         $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleParamsAttributes($this->product, $rocketAttributes);
         if (!empty($arrayCustomAttributes)) {
@@ -167,7 +171,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @return array
      * @throws Exception
      */
-    private function setCustomSimpleAttributes($rocketAttributes): array {
+    private function setCustomSimpleAttributes($rocketAttributes): array
+    {
         $rocketCustomAttributes = [];
         $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleAttributes($this->product, $rocketAttributes);
         if (!empty($arrayCustomAttributes)) {
@@ -184,7 +189,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param $product
      * @return string
      */
-    private function getMediaBaseUrl($product): string {
+    private function getMediaBaseUrl($product): string
+    {
         $smallImageUrlNew = $this->getCatalogViewImages($product);
         if (!empty($smallImageUrlNew) && $smallImageUrlNew !== "") {
             return $smallImageUrlNew;
@@ -215,7 +221,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param $product
      * @return string
      */
-    private function getCatalogViewImages($product): string {
+    private function getCatalogViewImages($product): string
+    {
         $image = $this->images->setProduct($product)->getImage();
         return $image->getData('url') ?? "";
     }
@@ -224,7 +231,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param $product
      * @return bool
      */
-    private function checkStockStatus($product): bool {
+    private function checkStockStatus($product): bool
+    {
         $stock = $this->stockData->execute($product->getSku());
         /** @var \Magento\Inventory\Model\SourceItem $stockInformation */
         $stockInformation = array_shift($stock);
@@ -239,7 +247,8 @@ class ProductSimpleBuilder implements BuilderInterface {
     /**
      * @return array
      */
-    private function getSimplePrice(): array {
+    private function getSimplePrice(): array
+    {
         $priceData = [
             "price" => 0,
             "finalPrice" => 0,
@@ -274,7 +283,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @return array
      * @throws NoSuchEntityException
      */
-    private function getCategoryMainPath(): array {
+    private function getCategoryMainPath(): array
+    {
         $result = [];
         $categoryMain = $this->getCategoriesFullPathName($this->product);
         foreach ($categoryMain as $category) {
@@ -289,7 +299,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param $categories
      * @return array
      */
-    private function additionalFilter($categories): array {
+    private function additionalFilter($categories): array
+    {
         if (!empty($categories) && count($categories) > 1) {
             $paths = [];
             $categoriesUpper = [];
@@ -333,7 +344,7 @@ class ProductSimpleBuilder implements BuilderInterface {
             $finalResult = [];
             if (!empty($removeIndex)) {
                 foreach ($categories as $keyMain => $catPath) {
-                    if (!in_array($keyMain, $removeIndex) ) {
+                    if (!in_array($keyMain, $removeIndex)) {
                         $finalResult[] = $catPath;
                     }
                 }
@@ -344,7 +355,6 @@ class ProductSimpleBuilder implements BuilderInterface {
         } else {
             return $categories;
         }
-
     }
 
     /**
@@ -352,7 +362,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @return array
      * @throws NoSuchEntityException
      */
-    private function getCategoriesFullPathName($product): array {
+    private function getCategoriesFullPathName($product): array
+    {
         $tcategoryIds = $product->getCategoryIds();
         $storeId = $this->storeManager->getStore()->getStoreId();
         $rootCategoryId = $this->storeManager->getStore($storeId)->getRootCategoryId();
@@ -360,22 +371,22 @@ class ProductSimpleBuilder implements BuilderInterface {
         $cats = [];
         $listBlack = $this->config->getCategoriesBlackListIds();
         $categoryIds = [];
-        foreach($tcategoryIds as $item){
+        foreach ($tcategoryIds as $item) {
             if (!in_array($item, $listBlack)) {
                 $category = $this->getCategory($item);
                 $path = !empty($category) ? $category->getPath() : null;
-                if(isset($path) && $path!=null){
-                    $apath = explode('/',$path);
+                if (isset($path) && $path!=null) {
+                    $apath = explode('/', $path);
                     $sw = false;
-                    foreach($apath as $itemlist){
+                    foreach ($apath as $itemlist) {
                         if (in_array($itemlist, $listBlack)) {
                             $sw = true;
                         }
                     }
-                    if(!$sw){
+                    if (!$sw) {
                         $categoryIds[] = $item;
                     }
-                }else{
+                } else {
                     $categoryIds[] = $item;
                 }
             }
@@ -425,13 +436,14 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param $cats
      * @return array
      */
-    private function getCleanCategories($cats): array {
+    private function getCleanCategories($cats): array
+    {
         $cats2 = [];
         if (is_array($cats)) {
             $arrayReverse = array_reverse($cats);
             $count = count($cats);
             foreach ($arrayReverse as $key => $item) {
-                if( !empty($item) ){
+                if (!empty($item)) {
                     for ($i=$count-1; $i>=0; $i--) {
                         if ($cats[$i] !== $item) {
                             $pos = strpos($cats[$i], $item);
@@ -455,7 +467,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param $categoryId
      * @return \Magento\Catalog\Api\Data\CategoryInterface|null
      */
-    private function getCategory($categoryId) {
+    private function getCategory($categoryId)
+    {
         try {
             $category = $this->categoryRepository->get($categoryId);
         } catch (NoSuchEntityException $e) {
@@ -468,7 +481,8 @@ class ProductSimpleBuilder implements BuilderInterface {
     /**
      * @return \Magento\Catalog\Model\Product
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -476,9 +490,9 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param \Magento\Catalog\Model\Product $product
      * @return ProductSimpleBuilder
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
-
 }

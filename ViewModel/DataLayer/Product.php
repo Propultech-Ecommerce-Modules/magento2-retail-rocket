@@ -22,14 +22,20 @@ class Product extends Configuration
      * @var \Linets\RetailRocket\Model\Builder\Request\ProductRequestBuilder
      */
     private ProductRequestBuilder $builder;
+
     /**
      * @var \Magento\Framework\Registry
      */
     private Registry $registry;
+
     /**
      * @var \Magento\Framework\Serialize\SerializerInterface
      */
     private SerializerInterface $serializer;
+
+    /**
+     * @var array
+     */
     private array $product = [];
 
     /**
@@ -43,8 +49,7 @@ class Product extends Configuration
         SerializerInterface   $serializer,
         ProductRequestBuilder $builder,
         Registry              $registry
-    )
-    {
+    ) {
         $this->builder = $builder;
         $this->registry = $registry;
         $this->serializer = $serializer;
@@ -52,6 +57,8 @@ class Product extends Configuration
     }
 
     /**
+     * Retrieves json for product detail
+     *
      * @return string
      * @throws \Magento\Framework\Exception\LocalizedException
      */
@@ -62,6 +69,8 @@ class Product extends Configuration
     }
 
     /**
+     * Retrieves current product id
+     *
      * @return int
      */
     public function getProductId(): int
@@ -71,6 +80,8 @@ class Product extends Configuration
     }
 
     /**
+     * Retrieves json for configurable product children
+     *
      * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function getProductChildren()
@@ -80,6 +91,8 @@ class Product extends Configuration
     }
 
     /**
+     * Retrieves built product array
+     *
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
@@ -94,6 +107,8 @@ class Product extends Configuration
     }
 
     /**
+     * Retrieves current product type id
+     *
      * @return string|null
      */
     public function getProductType(): ?string
@@ -102,5 +117,4 @@ class Product extends Configuration
         $product = $this->registry->registry('product');
         return $product->getTypeId();
     }
-
 }

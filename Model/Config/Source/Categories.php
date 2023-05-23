@@ -4,6 +4,8 @@
  * @author Jhonny Negrin <jnegrin@linets.cl>
  */
 
+declare(strict_types=1);
+
 namespace Linets\RetailRocket\Model\Config\Source;
 
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory;
@@ -11,8 +13,8 @@ use Magento\Framework\Data\OptionSourceInterface;
 
 class Categories implements OptionSourceInterface
 {
-    const SYSTEM_CATEGORY_ID = 1;
-    const ROOT_LEVEL = 1;
+    public const SYSTEM_CATEGORY_ID = 1;
+    public const ROOT_LEVEL = 1;
 
     /**
      * @var CollectionFactory
@@ -24,8 +26,7 @@ class Categories implements OptionSourceInterface
      */
     public function __construct(
         CollectionFactory $collectionFactory
-    )
-    {
+    ) {
         $this->collectionFactory = $collectionFactory;
     }
 
@@ -60,12 +61,14 @@ class Categories implements OptionSourceInterface
     }
 
     /**
-     * @param $parentCategoryId
-     * @param $level
+     * Children categories getter
+     *
+     * @param int $parentCategoryId
+     * @param int $level
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    private function getChildren($parentCategoryId, $level): array
+    private function getChildren(int $parentCategoryId, int $level): array
     {
         $options = [];
         $collection = $this->collectionFactory->create();
@@ -81,7 +84,10 @@ class Categories implements OptionSourceInterface
                     str_repeat(". ", max(0, ($category->getLevel() - 1) * 3)) . $category->getName();
             }
             if ($category->hasChildren()) {
-                $options = array_replace($options, $this->getChildren($category->getId(), $category->getLevel() + 1));
+                $options = array_replace(
+                    $options,
+                    $this->getChildren((int)$category->getId(), (int)$category->getLevel() + 1)
+                );
             }
         }
 

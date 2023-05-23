@@ -8,7 +8,8 @@ use Magento\Backend\Block\Widget\Form\Renderer\Fieldset;
 use Magento\Ui\Component\Layout\Tabs\TabInterface;
 use Magento\Rule\Model\Condition\AbstractCondition;
 
-class Conditions extends Generic implements TabInterface {
+class Conditions extends Generic implements TabInterface
+{
 
     /**
      * @var Fieldset
@@ -203,5 +204,4 @@ class Conditions extends Generic implements TabInterface {
             }
         }
     }
-
 }

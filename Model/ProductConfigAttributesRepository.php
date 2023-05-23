@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model;
 
@@ -18,7 +19,8 @@ use Magento\Framework\Api\SortOrder;
 /**
  * Class ProductConfigAttributesRepository
  */
-class ProductConfigAttributesRepository implements ProductConfigAttributesRepositoryInterface {
+class ProductConfigAttributesRepository implements ProductConfigAttributesRepositoryInterface
+{
 
     /**
      * @var \Linets\RetailRocket\Model\ProductConfigAttributesFactory
@@ -62,7 +64,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
      *
      * @throws CouldNotSaveException
      */
-    public function save(ProductConfigAttributesInterface $object) {
+    public function save(ProductConfigAttributesInterface $object)
+    {
         try {
             $this->objectResourceModel->save($object);
         } catch (\Exception $e) {
@@ -75,7 +78,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function getById($id) {
+    public function getById($id)
+    {
         $object = $this->objectFactory->create();
         $this->objectResourceModel->load($object, $id);
         if (!$object->getId()) {
@@ -88,7 +92,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function getList(SearchCriteriaInterface $criteria) {
+    public function getList(SearchCriteriaInterface $criteria)
+    {
         $searchResults = $this->searchResultsFactory->create();
         $searchResults->setSearchCriteria($criteria);
         $collection = $this->collectionFactory->create();
@@ -128,7 +133,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function delete(ProductConfigAttributesInterface $object) {
+    public function delete(ProductConfigAttributesInterface $object)
+    {
         try {
             $this->objectResourceModel->delete($object);
         } catch (\Exception $exception) {
@@ -141,8 +147,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function deleteById($id) {
+    public function deleteById($id)
+    {
         return $this->delete($this->getById($id));
     }
-
 }

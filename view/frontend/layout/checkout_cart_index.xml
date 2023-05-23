@@ -11,7 +11,9 @@
             <block ifconfig="linets_retailrocket/general/enabled" name="empty.cart.retail.rocket" after="-"
                    template="Linets_RetailRocket::block/cartnoitems.phtml">
                 <arguments>
-                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                    <argument name="configuration"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\Configuration
+                    </argument>
                 </arguments>
             </block>
         </referenceContainer>

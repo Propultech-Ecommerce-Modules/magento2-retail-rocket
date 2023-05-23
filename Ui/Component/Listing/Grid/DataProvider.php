@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Ui\Component\Listing\Grid;
 
@@ -8,7 +9,8 @@ use Magento\Framework\App\RequestInterface;
 use Magento\Ui\DataProvider\AbstractDataProvider;
 use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
 
-class DataProvider extends AbstractDataProvider {
+class DataProvider extends AbstractDataProvider
+{
 
     /**
      * @var RequestInterface $request,
@@ -42,7 +44,8 @@ class DataProvider extends AbstractDataProvider {
     /**
      * @return array
      */
-    public function getData(): array {
+    public function getData(): array
+    {
         $collection = $this->getCollection();
         $data['items'] = [];
 
@@ -50,5 +53,4 @@ class DataProvider extends AbstractDataProvider {
 
         return $data;
     }
-
 }

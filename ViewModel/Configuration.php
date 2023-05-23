@@ -30,13 +30,14 @@ class Configuration implements ArgumentInterface
     public function __construct(
         ConfigInterface     $config,
         SerializerInterface $serializer
-    )
-    {
+    ) {
         $this->config = $config;
         $this->serializer = $serializer;
     }
 
     /**
+     * Get Root Category ID for current store
+     *
      * @return int
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
@@ -46,7 +47,10 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get current Store ID
+     *
      * @return int
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getStoreId(): int
     {
@@ -54,7 +58,10 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get Exit Intent Bar Block ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getExitIntentBar(): string
     {
@@ -62,7 +69,10 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get Partner ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getPartnerId(): string
     {
@@ -70,7 +80,10 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get Success pages urls
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getSuccessPageUrls(): string
     {
@@ -80,7 +93,10 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get categories black list
+     *
      * @return array
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getCategoryBlackList(): array
     {
@@ -88,7 +104,10 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get category page block ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getCategoryPage(): string
     {
@@ -96,7 +115,10 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get similar products block ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getSimilarProducts(): string
     {
@@ -104,7 +126,10 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get related products block ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getRelatedProducts(): string
     {
@@ -112,17 +137,23 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get cross-sell products block ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
-    public function getCrossSellProducts()
+    public function getCrossSellProducts(): string
     {
         return $this->config->getCrossSellProductsBlockId();
     }
 
     /**
+     * Get empty block ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
-    public function getEmptyCart()
+    public function getEmptyCart(): string
     {
         return $this->serializer->serialize(
             $this->config->getEmptyCartBlockId()
@@ -130,15 +161,21 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get search with results block ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
-    public function getSearchWithResults()
+    public function getSearchWithResults(): string
     {
         return $this->config->getSearchWithResultsBlockId();
     }
 
     /**
+     * Get search without results block ID
+     *
      * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getSearchWithNoResults()
     {

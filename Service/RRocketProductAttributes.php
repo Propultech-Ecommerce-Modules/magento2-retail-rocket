@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Service;
@@ -19,7 +20,8 @@ use Magento\Eav\Model\Entity\Attribute\Source\Table;
 use Magento\Eav\Model\Entity\Attribute\Source\SpecificSourceInterface;
 use Linets\RetailRocket\Api\Enum\SimpleJsonBody;
 
-class RRocketProductAttributes {
+class RRocketProductAttributes
+{
 
     /**
      * @var ProductConfigAttributesRepositoryInterface
@@ -77,7 +79,8 @@ class RRocketProductAttributes {
      * @param array $storeList
      * @return array|mixed|string
      */
-    public function getAttributeByStore(string $field, mixed $value, array $storeList = [Store::DEFAULT_STORE_ID]) {
+    public function getAttributeByStore(string $field, mixed $value, array $storeList = [Store::DEFAULT_STORE_ID])
+    {
         if (!empty($field) && !empty($value)) {
             $sortOrder = $this->sortOrderBuilder->setField(ProductConfigAttributesInterface::ROCKET_ATTRIBUTE_ID)
                 ->setDirection(SortOrder::SORT_DESC)
@@ -114,7 +117,8 @@ class RRocketProductAttributes {
      * @param array $storeList
      * @return array|mixed
      */
-    public function getAllAttributesByStore(array $storeList = [Store::DEFAULT_STORE_ID]) {
+    public function getAllAttributesByStore(array $storeList = [Store::DEFAULT_STORE_ID])
+    {
         $sortOrder = $this->sortOrderBuilder->setField(ProductConfigAttributesInterface::ROCKET_ATTRIBUTE_ID)
             ->setDirection(SortOrder::SORT_DESC)
             ->create();
@@ -151,7 +155,8 @@ class RRocketProductAttributes {
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function getConfigurableAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]):array {
+    public function getConfigurableAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]):array
+    {
         //TODO $storeList implementation
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
@@ -206,7 +211,8 @@ class RRocketProductAttributes {
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function getConfigurableChildAttributes($child, array $data, array $storeList = [Store::DEFAULT_STORE_ID]):array {
+    public function getConfigurableChildAttributes($child, array $data, array $storeList = [Store::DEFAULT_STORE_ID]):array
+    {
         //TODO $storeList implementation
         if ($child->getId() && !empty($data)) {
             $attributeObjectList = [];
@@ -244,7 +250,8 @@ class RRocketProductAttributes {
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function getSimpleAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]):array {
+    public function getSimpleAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]):array
+    {
         //TODO $storeList implementation
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
@@ -295,7 +302,8 @@ class RRocketProductAttributes {
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function getSimpleParamsAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]):array {
+    public function getSimpleParamsAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]):array
+    {
         //TODO $storeList implementationgetSimpleParamsAttributes
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
@@ -338,5 +346,4 @@ class RRocketProductAttributes {
 
         return [];
     }
-
 }

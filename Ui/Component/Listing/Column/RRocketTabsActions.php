@@ -9,7 +9,8 @@ use Magento\Framework\View\Element\UiComponent\ContextInterface;
 use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Ui\Component\Listing\Columns\Column;
 
-class RRocketTabsActions extends Column {
+class RRocketTabsActions extends Column
+{
 
     const URL_PATH_EDIT = 'retailrocket/index/edit';
     const URL_PATH_DELETE = 'retailrocket/index/delete';
@@ -37,7 +38,8 @@ class RRocketTabsActions extends Column {
         parent::__construct($context, $uiComponentFactory, $components, $data);
     }
 
-    public function prepareDataSource(array $dataSource) {
+    public function prepareDataSource(array $dataSource)
+    {
         if (isset($dataSource['data']['items'])) {
             foreach ($dataSource['data']['items'] as & $item) {
                 if (isset($item['rocket_attribute_id'])) {
@@ -71,5 +73,4 @@ class RRocketTabsActions extends Column {
 
         return $dataSource;
     }
-
 }

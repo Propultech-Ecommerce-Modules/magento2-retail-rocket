@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model;
 
@@ -23,7 +24,8 @@ use Magento\Rule\Model\AbstractModel;
  */
 class ProductConfigAttributes extends AbstractModel implements
     \Linets\RetailRocket\Api\Data\ProductConfigAttributesInterface,
-    \Magento\Framework\DataObject\IdentityInterface {
+    \Magento\Framework\DataObject\IdentityInterface
+{
 
     const CACHE_TAG = 'linets_retail_rocket_attributes';
 
@@ -70,21 +72,24 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $formName
      * @return string
      */
-    public function getConditionsFieldSetId($formName = '') {
+    public function getConditionsFieldSetId($formName = '')
+    {
         return $formName . 'rule_conditions_fieldset_' . $this->getId();
     }
 
     /**
      * @inheritDoc
      */
-    public function getIdentities() {
+    public function getIdentities()
+    {
         return [self::CACHE_TAG . '_' . $this->getId()];
     }
 
     /**
      * @return int|mixed|null
      */
-    public function getRocketAttributeId() {
+    public function getRocketAttributeId()
+    {
         return $this->getData(self::ROCKET_ATTRIBUTE_ID);
     }
 
@@ -92,7 +97,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param int $rocketAttributeId
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setRocketAttributeId($rocketAttributeId) {
+    public function setRocketAttributeId($rocketAttributeId)
+    {
         $this->setData(self::ROCKET_ATTRIBUTE_ID, $rocketAttributeId);
         return $this;
     }
@@ -100,7 +106,8 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return mixed|string
      */
-    public function getStoreIdList() {
+    public function getStoreIdList()
+    {
         return $this->getData(self::STORE_ID_LIST);
     }
 
@@ -108,7 +115,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $storeIdList
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setStoreIdList($storeIdList) {
+    public function setStoreIdList($storeIdList)
+    {
         $this->setData(self::STORE_ID_LIST, $storeIdList);
         return $this;
     }
@@ -116,7 +124,8 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return mixed|string
      */
-    public function getAttributeIdList() {
+    public function getAttributeIdList()
+    {
         return $this->getData(self::ATTRIBUTE_ID_LIST);
     }
 
@@ -124,7 +133,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $attributeIdList
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setAttributeIdList($attributeIdList) {
+    public function setAttributeIdList($attributeIdList)
+    {
         $this->setData(self::ATTRIBUTE_ID_LIST, $attributeIdList);
         return $this;
     }
@@ -132,7 +142,8 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return mixed|string
      */
-    public function getCustomAttributeCode() {
+    public function getCustomAttributeCode()
+    {
         return $this->getData(self::CUSTOM_ATTRIBUTE_CODE);
     }
 
@@ -140,7 +151,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $customAttributeCode
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setCustomAttributeCode($customAttributeCode) {
+    public function setCustomAttributeCode($customAttributeCode)
+    {
         $this->setData(self::CUSTOM_ATTRIBUTE_CODE, $customAttributeCode);
         return $this;
     }
@@ -148,7 +160,8 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return mixed|string
      */
-    public function getProductType() {
+    public function getProductType()
+    {
         return $this->getData(self::PRODUCT_TYPE);
     }
 
@@ -156,7 +169,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $productType
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setProductType($productType) {
+    public function setProductType($productType)
+    {
         $this->setData(self::PRODUCT_TYPE, $productType);
         return $this;
     }
@@ -164,7 +178,8 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return mixed|string
      */
-    public function getProductJsonBody() {
+    public function getProductJsonBody()
+    {
         return $this->getData(self::PRODUCT_JSON_BODY);
     }
 
@@ -172,7 +187,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $productJsonBody
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setProductJsonBody($productJsonBody){
+    public function setProductJsonBody($productJsonBody)
+    {
         $this->setData(self::PRODUCT_JSON_BODY, $productJsonBody);
         return $this;
     }
@@ -180,7 +196,8 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return mixed|string
      */
-    public function getConditionsSerialized() {
+    public function getConditionsSerialized()
+    {
         return $this->getData(self::CONDITIONS_SERIALIZED);
     }
 
@@ -188,7 +205,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $conditionsSerialized
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setConditionsSerialized($conditionsSerialized) {
+    public function setConditionsSerialized($conditionsSerialized)
+    {
         $this->setData(self::CONDITIONS_SERIALIZED, $conditionsSerialized);
         return $this;
     }
@@ -196,7 +214,8 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return mixed|string
      */
-    public function getCreatedAt() {
+    public function getCreatedAt()
+    {
         return $this->getData(self::CREATED_AT);
     }
 
@@ -204,7 +223,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $createdAt
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setCreatedAt($createdAt) {
+    public function setCreatedAt($createdAt)
+    {
         $this->setData(self::CREATED_AT, $createdAt);
         return $this;
     }
@@ -212,7 +232,8 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return mixed|string
      */
-    public function getUpdatedAt() {
+    public function getUpdatedAt()
+    {
         return $this->getData(self::UPDATED_AT);
     }
 
@@ -220,7 +241,8 @@ class ProductConfigAttributes extends AbstractModel implements
      * @param string $updatedAt
      * @return $this|ProductConfigAttributesInterface
      */
-    public function setUpdatedAt($updatedAt) {
+    public function setUpdatedAt($updatedAt)
+    {
         $this->setData(self::UPDATED_AT, $updatedAt);
         return $this;
     }
@@ -230,7 +252,8 @@ class ProductConfigAttributes extends AbstractModel implements
      *
      * @return \Magento\Rule\Model\Condition\Combine
      */
-    public function getConditionsInstance() {
+    public function getConditionsInstance()
+    {
         return $this->condCombineFactory->create();
     }
 
@@ -239,8 +262,8 @@ class ProductConfigAttributes extends AbstractModel implements
      *
      * @return \Magento\Rule\Model\Action\Collection
      */
-    public function getActionsInstance() {
+    public function getActionsInstance()
+    {
         return $this->condProdCombineF->create();
     }
-
 }

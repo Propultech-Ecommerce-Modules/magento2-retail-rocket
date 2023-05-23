@@ -11,7 +11,8 @@ use Magento\Framework\Api\SearchCriteriaInterface;
  *
  * @api
  */
-interface ProductConfigAttributesRepositoryInterface {
+interface ProductConfigAttributesRepositoryInterface
+{
 
     /**
      * Create or update a ProductConfigAttributes.
@@ -57,5 +58,4 @@ interface ProductConfigAttributesRepositoryInterface {
      * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function deleteById($id);
-
 }

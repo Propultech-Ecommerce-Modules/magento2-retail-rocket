@@ -12,21 +12,24 @@ use Linets\RetailRocket\Api\Data\ItemInterface;
 
 class Item implements ItemInterface
 {
+
     /**
      * @var int
      */
     protected int $id;
+
     /**
      * @var int
      */
     protected int $qnt;
+
     /**
      * @var float
      */
     protected float $price;
 
     /**
-     * @return int
+     * @inheritdoc
      */
     public function getId(): int
     {
@@ -34,7 +37,7 @@ class Item implements ItemInterface
     }
 
     /**
-     * @return int
+     * @inheritdoc
      */
     public function getQnt(): int
     {
@@ -42,7 +45,7 @@ class Item implements ItemInterface
     }
 
     /**
-     * @return float
+     * @inheritdoc
      */
     public function getPrice(): float
     {
@@ -50,8 +53,7 @@ class Item implements ItemInterface
     }
 
     /**
-     * @param int $id
-     * @return void
+     * @inheritdoc
      */
     public function setId(int $id)
     {
@@ -59,8 +61,7 @@ class Item implements ItemInterface
     }
 
     /**
-     * @param int $qnt
-     * @return void
+     * @inheritdoc
      */
     public function setQnt(int $qnt)
     {
@@ -68,8 +69,7 @@ class Item implements ItemInterface
     }
 
     /**
-     * @param float $price
-     * @return void
+     * @inheritdoc
      */
     public function setPrice(float $price)
     {

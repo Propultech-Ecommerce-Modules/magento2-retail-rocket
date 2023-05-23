@@ -6,12 +6,13 @@
 
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
-	<body>
+    <body>
         <referenceContainer name="category.view.container">
             <block ifconfig="linets_retailrocket/general/enabled" name="category.retail.rocket" after="-"
                    template="Linets_RetailRocket::block/category.phtml">
                 <arguments>
-                    <argument name="category" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Category</argument>
+                    <argument name="category"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Category</argument>
                 </arguments>
             </block>
         </referenceContainer>
@@ -19,9 +20,10 @@
              <block ifconfig="linets_retailrocket/general/enabled" name="tracker.category.retail.rocket" after="-"
                    template="Linets_RetailRocket::html/category-tracker.phtml">
                 <arguments>
-                    <argument name="category" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Category</argument>
+                    <argument name="category"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Category</argument>
                 </arguments>
             </block>
          </referenceContainer>
-	</body>
+    </body>
 </page>

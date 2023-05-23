@@ -13,12 +13,12 @@
 $product = $block->getProductData();
 ?>
 <div class="rr-wrapper">
-    <?php if ($product->getSimilarProducts()) : ?>
+    <?php if ($product->getSimilarProducts()): ?>
         <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($product->getSimilarProducts()) ?>"
              data-product-id="<?= $block->escapeHtml($product->getSimilarProductsIds()) ?>"></div>
     <?php endif; ?>
 
-    <?php if ($product->getRelatedProducts()) : ?>
+    <?php if ($product->getRelatedProducts()): ?>
         <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($product->getRelatedProducts()) ?>"
              data-product-id="<?= $block->escapeHtml($product->getRelatedProductsIds()) ?>"></div>
     <?php endif; ?>

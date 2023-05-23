@@ -1,21 +1,23 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Config\Source;
 
-use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
 use Magento\Catalog\Model\Product\TypeFactory;
+use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
 
-class ProductTypes extends AbstractSource {
+class ProductTypes extends AbstractSource
+{
 
     /**
      * @var TypeFactory
      */
-    private $productTypeFactory;
-
+    private TypeFactory $productTypeFactory;
 
     /**
      * ProductTypes constructor.
+     *
      * @param TypeFactory $productTypeFactory
      */
     public function __construct(
@@ -25,16 +27,20 @@ class ProductTypes extends AbstractSource {
     }
 
     /**
+     *
      * @return array
      */
-    public function getAllOptions() {
-        return $this->_options = $this->ProductTypesToOptions();
+    public function getAllOptions()
+    {
+        return $this->_options = $this->productTypesToOptions();
     }
 
     /**
+     *
      * @return array
      */
-    private function ProductTypesToOptions() {
+    private function productTypesToOptions(): array
+    {
         $productTypeCollection = $this->productTypeFactory->create();
         $values = $productTypeCollection->getOptionArray();
 
@@ -50,5 +56,4 @@ class ProductTypes extends AbstractSource {
         }
         return $options;
     }
-
 }

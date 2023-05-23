@@ -8,7 +8,8 @@ use Magento\Backend\Model\View\Result\ForwardFactory;
 use Magento\Backend\App\Action;
 use Magento\Framework\App\ResponseInterface;
 
-class NewAction extends Action {
+class NewAction extends Action
+{
 
     /**
      * @var ForwardFactory
@@ -28,9 +29,9 @@ class NewAction extends Action {
         parent::__construct($context);
     }
 
-    public function execute() {
+    public function execute()
+    {
         $resultForward = $this->resultForwardFactory->create();
         return $resultForward->forward('edit');
     }
-
 }

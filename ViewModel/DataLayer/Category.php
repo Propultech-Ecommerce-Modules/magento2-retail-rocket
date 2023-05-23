@@ -37,14 +37,15 @@ class Category extends Configuration
         SerializerInterface         $serializer,
         CategoryRepositoryInterface $categoryRepository,
         Resolver                    $layerResolver
-    )
-    {
+    ) {
         $this->layerResolver = $layerResolver;
         $this->categoryRepository = $categoryRepository;
         parent::__construct($config, $serializer);
     }
 
     /**
+     * Get string path for current category if not blacklisted
+     *
      * @return string
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
@@ -61,6 +62,8 @@ class Category extends Configuration
     }
 
     /**
+     * Get string path for current category
+     *
      * @param array $pathIds
      * @return string
      * @throws \Magento\Framework\Exception\NoSuchEntityException
@@ -81,6 +84,8 @@ class Category extends Configuration
     }
 
     /**
+     * Retrieves if current category is blacklisted
+     *
      * @return bool
      */
     public function isBlackListed(): bool
@@ -90,5 +95,4 @@ class Category extends Configuration
         $pathIds = $currentCategory->getPathIds();
         return count(array_intersect($pathIds, $blackList)) > 0;
     }
-
 }

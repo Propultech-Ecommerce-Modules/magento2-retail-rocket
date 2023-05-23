@@ -13,7 +13,8 @@ use Magento\Backend\App\Action;
 use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
 
-class MassDelete extends Action {
+class MassDelete extends Action
+{
 
     /**
      * @var Filter
@@ -51,7 +52,8 @@ class MassDelete extends Action {
      * @return ResponseInterface|\Magento\Framework\Controller\ResultInterface
      * @throws LocalizedException
      */
-    public function execute() {
+    public function execute()
+    {
         $collection = $this->filter->getCollection($this->collectionFactory->create());
         $collectionSize = $collection->getSize();
         $recordDeleted = 0;
@@ -72,5 +74,4 @@ class MassDelete extends Action {
         $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
         return $resultRedirect->setPath('*/*/');
     }
-
 }

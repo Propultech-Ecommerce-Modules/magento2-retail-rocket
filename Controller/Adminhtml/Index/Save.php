@@ -12,7 +12,8 @@ use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Exception\LocalizedException;
 
-class Save extends Action {
+class Save extends Action
+{
 
     /**
      * @var SerializerInterface
@@ -50,7 +51,8 @@ class Save extends Action {
     /**
      * @return ResponseInterface|\Magento\Framework\Controller\Result\Redirect|\Magento\Framework\Controller\ResultInterface
      */
-    public function execute() {
+    public function execute()
+    {
         $data = $this->getRequest()->getPostValue();
         $data = $this->prepareData($data);
         $resultRedirect = $this->resultRedirectFactory->create();
@@ -113,7 +115,8 @@ class Save extends Action {
         return $resultRedirect->setPath('*/*/');
     }
 
-    protected function prepareData($data) {
+    protected function prepareData($data)
+    {
         if (isset($data['rule']['conditions'])) {
             $data['conditions'] = $data['rule']['conditions'];
         }

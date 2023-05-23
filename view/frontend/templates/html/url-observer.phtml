@@ -11,15 +11,16 @@
  */
 
 $config = $block->getConfiguration();
+$url = $block->getUrl('rest') . 'V1/linets-retailrocket/transactiondata';
 ?>
 <script type="text/x-magento-init">
     {
         "*" : {
             "Linets_RetailRocket/js/url-observer":{
-                "serviceUrl": "<?= $block->getUrl('rest') . 'V1/linets-retailrocket/transactiondata' ?>",
-                "successPageUrls": <?= $config->getSuccessPageUrls() ?>,
-                "formUrls": <?= $config->getSuccessPageUrls() ?>,
-                "formFields": <?= $config->getSuccessPageUrls() ?>
+                "serviceUrl": "<?= /** @noEscape */  $url ?>",
+                "successPageUrls": <?= /** @noEscape */ $config->getSuccessPageUrls() ?>,
+                "formUrls": <?= /** @noEscape */ $config->getSuccessPageUrls() ?>,
+                "formFields": <?= /** @noEscape */ $config->getSuccessPageUrls() ?>
             }
         }
     }

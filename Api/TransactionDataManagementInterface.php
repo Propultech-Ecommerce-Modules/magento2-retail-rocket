@@ -15,6 +15,7 @@ interface TransactionDataManagementInterface
 
     /**
      * GET for TransactionData api
+     *
      * @param int $orderId
      * @param int $quoteId
      * @return \Linets\RetailRocket\Api\Data\TransactionResultInterface
