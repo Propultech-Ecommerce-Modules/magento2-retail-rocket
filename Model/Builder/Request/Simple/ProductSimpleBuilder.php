@@ -134,7 +134,10 @@ class ProductSimpleBuilder implements BuilderInterface {
         $secondPart = array_slice($request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL], $insertAfterPosition);
         $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL] = array_merge($firstPart, $arrayCustomAttributes, $secondPart);
 
-        $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL][SimpleJsonBody::SIMPLE_PRODUCT_PARAMS] = $this->setSimpleParamsAttributes($rocketAttributes);
+        $customParams = $this->setSimpleParamsAttributes($rocketAttributes);
+        if (count($customParams) > 0) {
+            $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL][SimpleJsonBody::SIMPLE_PRODUCT_PARAMS] = $this->setSimpleParamsAttributes($rocketAttributes);
+        }
 
         $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL_CHILDREN] = (int)$this->product->getEntityId();
 
