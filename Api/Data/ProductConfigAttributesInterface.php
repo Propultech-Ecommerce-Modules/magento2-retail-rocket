@@ -29,7 +29,7 @@ interface ProductConfigAttributesInterface
      *
      * @return int|null
      */
-    public function getRocketAttributeId(): ?int;
+    public function getRocketAttributeId(): ?string;
 
     /**
      * Set id of the rocket attribute.

@@ -34,9 +34,9 @@ abstract class GenericButton
     }
 
     /**
-     * @return int|null
+     * @return string|null
      */
-    public function getId(): ?int
+    public function getId(): ?string
     {
         $tabs = $this->registry->registry('linets_retail_rocket_attributes');
         return $tabs ? $tabs->getRocketAttributeId() : null;
