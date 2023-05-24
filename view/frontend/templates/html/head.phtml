@@ -33,4 +33,4 @@ $config = $block->getConfiguration();
     }(document));
 script; ?>
 
-<?= $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $scriptString, false); ?>
+<?= /** @noEscape */ $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $scriptString, false); ?>

@@ -1,0 +1,23 @@
+<?php
+/*
+ * Copyright (c) Linets 2023.
+ * @author Jhonny Negrin <jnegrin@linets.cl>
+ */
+
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Linets\RetailRocket\ViewModel\DataLayer\Search $search
+ */
+
+$search = $block->getSearch();
+?>
+<div class="rr-wrapper">
+    <?php if ($search->hasResults()): ?>
+        <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithResults()) ?>"
+             data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
+    <?php else: ?>
+        <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithNoResults()) ?>"
+             data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
+    <?php endif; ?>
+</div>

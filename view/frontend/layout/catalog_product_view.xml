@@ -4,21 +4,27 @@
   ~ @author Jhonny Negrin <jnegrin@linets.cl>
   -->
 
-<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
-	<body>
-		<referenceBlock name="retailrocket.layer">
-			<arguments>
-				<argument name="view_model" xsi:type="object">Linets\RetailRocket\ViewModel\Product\Data</argument>
-			</arguments>
-		</referenceBlock>
-
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
         <referenceContainer name="main">
             <block ifconfig="linets_retailrocket/general/enabled" name="product.similar.retail.rocket" after="-"
-                   template="Linets_RetailRocket::html/product.phtml">
+                   template="Linets_RetailRocket::block/product.phtml">
                 <arguments>
-                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                    <argument name="product_data"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Product</argument>
                 </arguments>
             </block>
         </referenceContainer>
-	</body>
+
+        <referenceContainer name="before.body.end">
+            <block ifconfig="linets_retailrocket/general/enabled" name="product.tracker.retail.rocket" after="-"
+                   template="Linets_RetailRocket::html/product-tracker.phtml">
+                <arguments>
+                    <argument name="product_data"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Product</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
 </page>

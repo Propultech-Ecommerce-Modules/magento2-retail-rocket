@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Builder\Request;
@@ -11,14 +12,15 @@ use Linets\RetailRocket\Api\Enum\ProductType as EnumProductType;
 use Linets\RetailRocket\Model\Builder\Request\Configurable\ProductConfigurableBuilder;
 use Linets\RetailRocket\Model\Builder\Request\Simple\ProductSimpleBuilder;
 
-class ProductRequestBuilder implements BuilderInterface {
+class ProductRequestBuilder implements BuilderInterface
+{
 
     /**
      * @var int
      */
     private int $requestId = -1;
     /**
-     * @var ProductInterface
+     * @var ProductInterface|null
      */
     private ?ProductInterface $product = null;
     /**
@@ -54,8 +56,8 @@ class ProductRequestBuilder implements BuilderInterface {
      * @return array
      * @throws Exception
      */
-    public function build(): array {
-        $request = [];
+    public function build(): array
+    {
 
         if ($this->requestId < 0 || empty($this->product)) {
             throw new Exception(
@@ -63,9 +65,7 @@ class ProductRequestBuilder implements BuilderInterface {
             );
         }
 
-        $request = $this->BuildByProductType();
-
-        return $request;
+        return $this->BuildByProductType();
     }
 
     /**
@@ -73,22 +73,23 @@ class ProductRequestBuilder implements BuilderInterface {
      * @throws Exception
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
-    private function BuildByProductType(): array {
+    private function BuildByProductType(): array
+    {
         $currentProductType = $this->product->getTypeId();
         switch ($currentProductType) {
-            case EnumProductType::SIMPLE === $currentProductType :
+            case EnumProductType::SIMPLE === $currentProductType:
                 return $this->productSimpleBuilder->setProduct($this->product)->build();
-            case EnumProductType::VIRTUAL === $currentProductType :
+            case EnumProductType::VIRTUAL === $currentProductType:
                 break;
-            case EnumProductType::BUNDLE === $currentProductType :
+            case EnumProductType::BUNDLE === $currentProductType:
                 break;
-            case EnumProductType::CONFIGURABLE === $currentProductType :
+            case EnumProductType::CONFIGURABLE === $currentProductType:
                 return $this->productConfigurableBuilder->setProduct($this->product)->build();
-            case EnumProductType::DOWNLOADABLE === $currentProductType :
+            case EnumProductType::DOWNLOADABLE === $currentProductType:
                 break;
-            case EnumProductType::GIFTCARD === $currentProductType :
+            case EnumProductType::GIFTCARD === $currentProductType:
                 break;
-            case EnumProductType::GROUPED === $currentProductType :
+            case EnumProductType::GROUPED === $currentProductType:
                 break;
             default:
                 return [];
@@ -100,7 +101,8 @@ class ProductRequestBuilder implements BuilderInterface {
     /**
      * @return array
      */
-    private function getProductTypes(): array {
+    private function getProductTypes(): array
+    {
         $productTypeCollection = $this->productTypeFactory->create();
         $productTypeOptions = $productTypeCollection->getOptionArray();
 
@@ -110,7 +112,8 @@ class ProductRequestBuilder implements BuilderInterface {
     /**
      * @return int
      */
-    public function getRequestId(): int {
+    public function getRequestId(): int
+    {
         return $this->requestId;
     }
 
@@ -118,7 +121,8 @@ class ProductRequestBuilder implements BuilderInterface {
      * @param int $requestId
      * @return ProductRequestBuilder
      */
-    public function setRequestId(int $requestId): self {
+    public function setRequestId(int $requestId): self
+    {
         $this->requestId = $requestId;
         return $this;
     }
@@ -126,7 +130,8 @@ class ProductRequestBuilder implements BuilderInterface {
     /**
      * @return ProductInterface
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -134,9 +139,9 @@ class ProductRequestBuilder implements BuilderInterface {
      * @param ProductInterface $product
      * @return ProductRequestBuilder
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
-
 }

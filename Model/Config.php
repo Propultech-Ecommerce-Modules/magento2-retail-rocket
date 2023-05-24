@@ -10,6 +10,7 @@ namespace Linets\RetailRocket\Model;
 
 use Linets\RetailRocket\Api\ConfigInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
 
@@ -19,6 +20,7 @@ class Config implements ConfigInterface
      * @var \Magento\Framework\App\Config\ScopeConfigInterface
      */
     private ScopeConfigInterface $scopeConfig;
+
     /**
      * @var \Magento\Store\Model\StoreManagerInterface
      */
@@ -31,13 +33,14 @@ class Config implements ConfigInterface
     public function __construct(
         ScopeConfigInterface  $scopeConfig,
         StoreManagerInterface $storeManager
-    )
-    {
+    ) {
         $this->scopeConfig = $scopeConfig;
         $this->storeManager = $storeManager;
     }
 
     /**
+     * Get Config value by scope
+     *
      * @param string $path
      * @param bool $isFlag
      * @return mixed
@@ -50,10 +53,13 @@ class Config implements ConfigInterface
         return $this->scopeConfig->$method(
             ConfigInterface::XML_CONFIG_PATH_SECTION . $path,
             ScopeInterface::SCOPE_STORES,
-            $this->storeManager->getStore()->getId()
+            $this->getStore()->getId()
         );
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSection(string $group = ''): array
     {
         $section = ConfigInterface::XML_CONFIG_PATH_SECTION . (!empty($group) ? $group : '');
@@ -61,7 +67,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function isModuleEnabled(): bool
     {
@@ -72,7 +78,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getPartnerId(): string
     {
@@ -83,8 +89,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getCategoriesBlackListIds(): array
     {
@@ -95,6 +100,9 @@ class Config implements ConfigInterface
         return explode(',', $categories);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isImageResizeEnabled(): bool
     {
         return $this->getConfig(
@@ -104,8 +112,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getSuccessPageUrls(): array
     {
@@ -117,8 +124,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getTrackFormsUrls(): array
     {
@@ -130,8 +136,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getTrackFormsFields(): array
     {
@@ -143,8 +148,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getExitIntentBarBlockId(): string
     {
@@ -155,8 +159,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getCategoryPageBlockId(): string
     {
@@ -167,8 +170,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getSimilarProductsBlockId(): string
     {
@@ -179,8 +181,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getRelatedProductsBlockId(): string
     {
@@ -191,8 +192,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getCrossSellProductsBlockId(): string
     {
@@ -203,8 +203,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getEmptyCartBlockId(): string
     {
@@ -215,8 +214,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getSearchWithResultsBlockId(): string
     {
@@ -227,8 +225,7 @@ class Config implements ConfigInterface
     }
 
     /**
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getSearchWithNoResultsBlockId(): string
     {
@@ -236,5 +233,13 @@ class Config implements ConfigInterface
             ConfigInterface::XML_CONFIG_PATH_GROUP_BLOCKS
             . ConfigInterface::XML_CONFIG_PATH_EMPTY_SEARCH
         ) ?? '';
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getStore(): StoreInterface
+    {
+        return $this->storeManager->getStore();
     }
 }

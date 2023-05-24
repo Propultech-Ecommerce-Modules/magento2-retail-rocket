@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Api\Data;
 
-
-interface ProductConfigAttributesInterface {
+interface ProductConfigAttributesInterface
+{
 
     public const ROCKET_ATTRIBUTE_ID = "rocket_attribute_id";
 
@@ -158,5 +158,4 @@ interface ProductConfigAttributesInterface {
      * @return $this
      */
     public function setUpdatedAt($updatedAt);
-
 }

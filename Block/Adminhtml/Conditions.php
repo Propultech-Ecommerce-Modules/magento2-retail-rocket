@@ -10,7 +10,8 @@ use Magento\Rule\Model\Condition\AbstractCondition;
 use Magento\Framework\Phrase;
 use Magento\Framework\Data\Form;
 
-class Conditions extends Generic implements TabInterface {
+class Conditions extends Generic implements TabInterface
+{
 
     /**
      * @var Fieldset
@@ -205,5 +206,4 @@ class Conditions extends Generic implements TabInterface {
             }
         }
     }
-
 }

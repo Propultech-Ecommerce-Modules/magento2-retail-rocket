@@ -12,6 +12,8 @@
              translate="title" action="adminhtml/system_config/edit/section/linets_retailrocket"
              parent="Linets::linets_settings"/>
 
-        <add id="Linets_RetailRocket::linets_rrocket_product_attributes" module="Linets_RetailRocket" sortOrder="99" action="retailrocket/index/index" parent="Linets::linets_settings" resource="Magento_Backend::content" title="Retail Rocket - Product Attributes"/>
+        <add id="Linets_RetailRocket::linets_rrocket_product_attributes" module="Linets_RetailRocket" sortOrder="99"
+             action="retailrocket/index/index" parent="Linets::linets_settings" resource="Magento_Backend::content"
+             title="Retail Rocket - Product Attributes"/>
     </menu>
 </config>

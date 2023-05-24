@@ -10,7 +10,8 @@
             <block ifconfig="linets_retailrocket/general/enabled" name="retail-rocket.track.head" before="-"
                    template="Linets_RetailRocket::html/head.phtml">
                 <arguments>
-                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                    <argument name="configuration"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
                 </arguments>
             </block>
         </referenceBlock>
@@ -19,13 +20,15 @@
             <block ifconfig="linets_retailrocket/general/enabled" name="retail-rocket.track.footer" after="-"
                 template="Linets_RetailRocket::html/footer.phtml">
                 <arguments>
-                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                    <argument name="configuration"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
                 </arguments>
             </block>
             <block ifconfig="linets_retailrocket/general/enabled" name="retail-rocket.track.url-observer" after="-"
                    template="Linets_RetailRocket::html/url-observer.phtml">
                 <arguments>
-                    <argument name="configuration" xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
+                    <argument name="configuration"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\Configuration</argument>
                 </arguments>
             </block>
         </referenceContainer>

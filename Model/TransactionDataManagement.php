@@ -40,18 +40,14 @@ class TransactionDataManagement implements TransactionDataManagementInterface
         TransactionResultInterface $transactionResult,
         OrderRepositoryInterface   $orderRepository,
         ItemInterfaceFactory       $itemInterfaceFactory
-    )
-    {
+    ) {
         $this->transactionResult = $transactionResult;
         $this->orderRepository = $orderRepository;
         $this->itemInterfaceFactory = $itemInterfaceFactory;
     }
 
     /**
-     * @param int $orderId
-     * @param int $quoteId
-     * @return \Linets\RetailRocket\Api\Data\TransactionResultInterface
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @inheritdoc
      */
     public function getTransactionData(int $orderId, int $quoteId): TransactionResultInterface
     {
@@ -85,6 +81,11 @@ class TransactionDataManagement implements TransactionDataManagementInterface
     }
 
     /**
+     * Validates coincidence between order and quote
+     *
+     * @param \Magento\Sales\Api\Data\OrderInterface $order
+     * @param int $quoteId
+     * @return void
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     protected function validate(OrderInterface $order, int $quoteId)

@@ -4,10 +4,11 @@
   ~ @author Jhonny Negrin <jnegrin@linets.cl>
   -->
 
-<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
-	<default>
-		<linets_retailrocket>
-			<general>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <linets_retailrocket>
+            <general>
                 <enabled>1</enabled>
                 <configuration>
                     <partner_id>111111111111111111111111</partner_id>
@@ -27,7 +28,7 @@
                     <search/>
                     <empty_search/>
                 </blocks>
-			</general>
-		</linets_retailrocket>
-	</default>
+            </general>
+        </linets_retailrocket>
+    </default>
 </config>

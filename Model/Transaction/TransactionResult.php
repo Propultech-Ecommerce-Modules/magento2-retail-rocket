@@ -12,21 +12,24 @@ use Linets\RetailRocket\Api\Data\TransactionResultInterface;
 
 class TransactionResult implements TransactionResultInterface
 {
+
     /**
      * @var string
      */
     protected string $email;
+
     /**
      * @var string
      */
     protected string $incrementId;
+
     /**
      * @var array
      */
     protected array $items;
 
     /**
-     * @return string
+     * @inheritdoc
      */
     public function getEmail(): string
     {
@@ -34,7 +37,7 @@ class TransactionResult implements TransactionResultInterface
     }
 
     /**
-     * @return string
+     * @inheritdoc
      */
     public function getIncrementId(): string
     {
@@ -42,7 +45,7 @@ class TransactionResult implements TransactionResultInterface
     }
 
     /**
-     * @return array|\Linets\RetailRocket\Api\Data\ItemInterface[]
+     * @inheritdoc
      */
     public function getItems()
     {
@@ -50,8 +53,7 @@ class TransactionResult implements TransactionResultInterface
     }
 
     /**
-     * @param string $email
-     * @return void
+     * @inheritdoc
      */
     public function setEmail(string $email)
     {
@@ -59,8 +61,7 @@ class TransactionResult implements TransactionResultInterface
     }
 
     /**
-     * @param string $incrementId
-     * @return void
+     * @inheritdoc
      */
     public function setIncrementId(string $incrementId)
     {
@@ -68,8 +69,7 @@ class TransactionResult implements TransactionResultInterface
     }
 
     /**
-     * @param \Linets\RetailRocket\Api\Data\ItemInterface[] $items
-     * @return void
+     * @inheritdoc
      */
     public function setItems($items)
     {
