@@ -1,42 +1,83 @@
 # Mage2 Module Linets RetailRocket
 
-    ``linets/module-retailrocket``
+    linets/module-retailrocket
 
  - [Main Functionalities](#markdown-header-main-functionalities)
- - [Installation](#markdown-header-installation)
+ - [Installation using composer](#markdown-header-installation)
  - [Configuration](#markdown-header-configuration)
  - [Specifications](#markdown-header-specifications)
 
 ## Main Functionalities
-Retailrocket addon for magento2
+    Retailrocket addon for magento2
+    This module integrates Adobe Commerce / Magento OS with retail-rocket
 
-## Installation
+### Tracking events
+ - Main tracking (included in every page)
+ - Product page tracker (simple and configurable products only)
+ - Category page tracker
+ - Add to cart tracker
+ - Transaction tracker
+ - Email tracking code
 
+### Product recommendations blocks
+    Move this blocks via layout if required
+ - Product page
+ - Category page
+ - Search with results
+ - Search without results
+ - Cart
+ - Empty cart
 
-### Using Composer
+## Installation using composer
 
- - Make the module available in a composer repository for example:
-    - gitlab repository `<gitlab-repo-here>`
- - Add the composer repository to the configuration by running `<composer-repository-config-here>`
- - Install the module composer by running `composer require linets/module-retailrocket`
- - Apply database updates by running `php bin/magento setup:upgrade`
+    This module requires linets/module-core:*
+
+ - `composer config repositories.gitlab-linets-package composer  https://gitlab.com/api/v4/group/14234890/-/packages/composer/packages.json`
+ - `composer config -a gitlab-token.gitlab.com "<GITLAB-PERSONAL-ACCESS-TOKEN>"`
+ - `composer require linets/module-core`
+ - Apply changes by running `php bin/magento setup:upgrade`
 
 
 ## Configuration
+    Go to Admin Main menu -> Linets -> Retail Rocket Configuration
 
- - Enabled (linets_retailrocket/general/enabled)
+ - General
+   - Enabled
+   - Configuration
+     - Partner id
+     - Categories blacklist
+     - Image resize enabled
+     - Success page urls
+     - Email track forms urls
+     - Email track forms fields
+   - Blocks
+     - Exit intent bar
+     - Category
+     - Similar products
+     - Related products
+     - Related products cart
+     - Empty cart
+     - Search
+     - Empty search
 
+### Attribute Mapping
+
+    Map Product attributes to Retail Rocket attributes
+    e.g.: size, vendor, color, brand
+    To map new attributes:
+    Go to Admin Main menu -> Linets -> Retail Rocket - Product Attributes
 
 ## Specifications
 
- - ViewModel
-	- Linets\RetailRocket\ViewModel\Category\Data
-
- - ViewModel
-	- Linets\RetailRocket\ViewModel\Product\Data
-
- - ViewModel
-	- Linets\RetailRocket\ViewModel\Cms\Data
+ - ViewModels
+	- Linets\RetailRocket\ViewModel\Datalayer\Product
+	- Linets\RetailRocket\ViewModel\Datalayer\Category
+	- Linets\RetailRocket\ViewModel\Datalayer\Search
+	- Linets\RetailRocket\ViewModel\Datalayer\Cart
+	- Linets\RetailRocket\ViewModel\Configuration
+ - Product Builder
+   - \Linets\RetailRocket\Model\Builder\Request\Configurable\ProductConfigurableBuilder
+   - \Linets\RetailRocket\Model\Builder\Request\Simple\ProductSimpleBuilder
 
 
 
