@@ -14,6 +14,7 @@ abstract class GenericButton
      * @var Registry
      */
     protected Registry $registry;
+
     /**
      * @var UrlInterface
      */
@@ -25,7 +26,7 @@ abstract class GenericButton
      * @param Registry $registry
      */
     public function __construct(
-        Context $context,
+        Context  $context,
         Registry $registry
     ) {
         $this->urlBuilder = $context->getUrlBuilder();
@@ -33,7 +34,7 @@ abstract class GenericButton
     }
 
     /**
-     * @return |null
+     * @return int|null
      */
     public function getId(): ?int
     {
@@ -42,11 +43,13 @@ abstract class GenericButton
     }
 
     /**
+     * Get full url based on params
+     *
      * @param string $route
      * @param array $params
      * @return string
      */
-    public function getUrl($route = '', $params = []): string
+    public function getUrl(string $route = '', array $params = []): string
     {
         return $this->urlBuilder->getUrl($route, $params);
     }

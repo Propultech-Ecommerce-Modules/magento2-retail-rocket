@@ -6,7 +6,8 @@
         <arguments>
             <argument name="appliers" xsi:type="array">
                 <item name="regular"
-                      xsi:type="object">Magento\Framework\View\Element\UiComponent\DataProvider\RegularFilter</item>
+                      xsi:type="object">Magento\Framework\View\Element\UiComponent\DataProvider\RegularFilter
+                </item>
                 <item name="fulltext" xsi:type="object">Magento\Customer\Ui\Component\Listing\FulltextFilter</item>
             </argument>
         </arguments>

@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Config\Source;
 
-use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
 use Magento\Catalog\Model\Product\TypeFactory;
+use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
 
 class ProductTypes extends AbstractSource
 {

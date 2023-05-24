@@ -10,21 +10,22 @@ use Magento\Framework\Api\AttributeValueFactory;
 use Magento\Framework\Api\ExtensionAttributesFactory;
 use Magento\Framework\Data\Collection\AbstractDb;
 use Magento\Framework\Data\FormFactory;
+use Magento\Framework\DataObject\IdentityInterface;
 use Magento\Framework\Model\Context;
 use Magento\Framework\Model\ResourceModel\AbstractResource;
 use Magento\Framework\Registry;
 use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Rule\Model\AbstractModel;
-use Magento\Rule\Model\Condition\Combine;
 use Magento\Rule\Model\Action\Collection as RuleCollection;
+use Magento\Rule\Model\Condition\Combine;
 
 /**
  * Class ProductConfigAttributes
  */
 class ProductConfigAttributes extends AbstractModel implements
-    \Linets\RetailRocket\Api\Data\ProductConfigAttributesInterface,
-    \Magento\Framework\DataObject\IdentityInterface
+    ProductConfigAttributesInterface,
+    IdentityInterface
 {
 
     public const CACHE_TAG = 'linets_retail_rocket_attributes';
@@ -40,32 +41,22 @@ class ProductConfigAttributes extends AbstractModel implements
     public CollectionFactory $condProdCombineF;
 
     public function __construct(
-        Context $context,
-        Registry $registry,
-        FormFactory $formFactory,
-        TimezoneInterface $localeDate,
-        CombineFactory $condCombineFactory,
-        CollectionFactory $condProdCombineF,
-        AbstractResource $resource = null,
-        AbstractDb $resourceCollection = null,
-        array $data = [],
+        Context                    $context,
+        Registry                   $registry,
+        FormFactory                $formFactory,
+        TimezoneInterface          $localeDate,
+        CombineFactory             $condCombineFactory,
+        CollectionFactory          $condProdCombineF,
+        AbstractResource           $resource = null,
+        AbstractDb                 $resourceCollection = null,
+        array                      $data = [],
         ExtensionAttributesFactory $extensionFactory = null,
-        AttributeValueFactory $customAttributeFactory = null,
-        Json $serializer = null
+        AttributeValueFactory      $customAttributeFactory = null,
+        Json                       $serializer = null
     ) {
         $this->condCombineFactory = $condCombineFactory;
         $this->condProdCombineF = $condProdCombineF;
         parent::__construct($context, $registry, $formFactory, $localeDate, $resource, $resourceCollection, $data, $extensionFactory, $customAttributeFactory, $serializer);
-    }
-
-    /**
-     * Init
-     */
-    protected function _construct(): void // phpcs:ignore PSR2.Methods.MethodDeclaration
-    {
-        parent::_construct();
-        $this->_init(\Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes::class);
-        $this->setIdFieldName(self::ROCKET_ATTRIBUTE_ID);
     }
 
     /**
@@ -265,5 +256,15 @@ class ProductConfigAttributes extends AbstractModel implements
     public function getActionsInstance(): RuleCollection
     {
         return $this->condProdCombineF->create();
+    }
+
+    /**
+     * Init
+     */
+    protected function _construct(): void // phpcs:ignore PSR2.Methods.MethodDeclaration
+    {
+        parent::_construct();
+        $this->_init(ResourceModel\ProductConfigAttributes::class);
+        $this->setIdFieldName(self::ROCKET_ATTRIBUTE_ID);
     }
 }

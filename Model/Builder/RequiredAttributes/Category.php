@@ -3,19 +3,20 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Builder\RequiredAttributes;
 
-use Magento\Store\Model\StoreManagerInterface;
-use Magento\Catalog\Api\Data\ProductInterface;
-use Magento\Framework\Exception\NoSuchEntityException;
 use Linets\RetailRocket\Model\Config;
 use Magento\Catalog\Api\CategoryRepositoryInterface;
 use Magento\Catalog\Api\Data\CategoryInterface;
+use Magento\Catalog\Api\Data\ProductInterface;
+use Magento\Catalog\Model\ResourceModel\Category\Collection;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
+use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Store\Model\StoreManagerInterface;
 
 class Category
 {
 
     /**
-     * @var \Magento\Catalog\Model\Product
+     * @var ProductInterface|null
      */
     private ?ProductInterface $product = null;
     /**
@@ -37,16 +38,17 @@ class Category
 
     /**
      * Category constructor.
+     *
      * @param StoreManagerInterface $storeManager
      * @param Config $config
      * @param CategoryRepositoryInterface $categoryRepository
      * @param CategoryCollectionFactory $categoryCollectionFactory
      */
     public function __construct(
-        StoreManagerInterface $storeManager,
-        Config $config,
+        StoreManagerInterface       $storeManager,
+        Config                      $config,
         CategoryRepositoryInterface $categoryRepository,
-        CategoryCollectionFactory $categoryCollectionFactory
+        CategoryCollectionFactory   $categoryCollectionFactory
     ) {
         $this->storeManager = $storeManager;
         $this->config = $config;
@@ -55,7 +57,9 @@ class Category
     }
 
     /**
+     *
      * @return array
+     * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function getData(): array
     {
@@ -68,8 +72,9 @@ class Category
     }
 
     /**
+     *
      * @return array
-     * @throws NoSuchEntityException
+     * @throws NoSuchEntityException|\Magento\Framework\Exception\LocalizedException
      */
     private function getCategoryMainPath(): array
     {
@@ -84,96 +89,9 @@ class Category
     }
 
     /**
-     * @param array $categories
-     * @return array
-     */
-    private function removeToExchangeCategories(array $categories): array
-    {
-        $filteredCategories = [];
-        foreach ($categories as $category) {
-            $isDuplicate = false;
-            foreach ($filteredCategories as $filteredCategory) {
-                if ($this->canExchange($category, $filteredCategory)) {
-                    $isDuplicate = true;
-                    break;
-                }
-            }
-            if (!$isDuplicate) {
-                $filteredCategories[] = $category;
-            }
-        }
-
-        return $filteredCategories;
-    }
-
-    /**
-     * @param string $category1
-     * @param string $category2
-     * @return bool
-     */
-    private function canExchange(string $category1, string $category2): bool
-    {
-        $path1 = explode('/', $category1);
-        $path2 = explode('/', $category2);
-        $path1Length = count($path1);
-        $path2Length = count($path2);
-        if ($path1Length !== $path2Length) {
-            return false;
-        }
-        sort($path1);
-        sort($path2);
-        for ($i = 0; $i < $path1Length; $i++) {
-            if ($path1[$i] !== $path2[$i]) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * @return array
-     * @throws NoSuchEntityException
-     */
-    private function removeBlackListedCategories(): array
-    {
-        $productCategoryIds = $this->product->getCategoryIds();
-        $blackList = $this->config->getCategoriesBlackListIds();
-        $categoryIds = [];
-        foreach ($productCategoryIds as $categoryId) {
-            if (!in_array($categoryId, $blackList)) {
-                $category = $this->getCategoryById($categoryId);
-                $categoryPath = !empty($category) ? $category->getPath() : null;
-
-                if (empty($categoryPath) || !$this->hasForbiddenCategory($categoryPath, $blackList)) {
-                    $categoryIds[] = $categoryId;
-                }
-            }
-        }
-
-        return $categoryIds;
-    }
-
-    /**
-     * @param $categoryPath
-     * @param $blackList
-     * @return bool
-     */
-    private function hasForbiddenCategory($categoryPath, $blackList): bool
-    {
-        $arrayCategoryPathId = explode('/', $categoryPath);
-        foreach ($arrayCategoryPathId as $categoryFromPathId) {
-            if (in_array($categoryFromPathId, $blackList)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
+     *
      * @return mixed
-     * @throws NoSuchEntityException
+     * @throws NoSuchEntityException|\Magento\Framework\Exception\LocalizedException
      */
     private function getCategoriesFullPathName(): array
     {
@@ -200,12 +118,72 @@ class Category
     }
 
     /**
+     *
+     * @return array
+     * @throws NoSuchEntityException
+     */
+    private function removeBlackListedCategories(): array
+    {
+        $productCategoryIds = $this->product->getCategoryIds();
+        $blackList = $this->config->getCategoriesBlackListIds();
+        $categoryIds = [];
+        foreach ($productCategoryIds as $categoryId) {
+            if (!in_array($categoryId, $blackList)) {
+                $category = $this->getCategoryById($categoryId);
+                $categoryPath = !empty($category) ? $category->getPath() : null;
+
+                if (empty($categoryPath) || !$this->hasForbiddenCategory($categoryPath, $blackList)) {
+                    $categoryIds[] = $categoryId;
+                }
+            }
+        }
+
+        return $categoryIds;
+    }
+
+    /**
+     *
+     * @param $categoryId
+     * @return \Magento\Catalog\Api\Data\CategoryInterface|null
+     */
+    private function getCategoryById($categoryId): ?CategoryInterface
+    {
+        try {
+            $category = $this->categoryRepository->get($categoryId);
+        } catch (NoSuchEntityException $e) {
+            $category = null;
+        }
+
+        return $category;
+    }
+
+    /**
+     *
+     * @param $categoryPath
+     * @param $blackList
+     * @return bool
+     */
+    private function hasForbiddenCategory($categoryPath, $blackList): bool
+    {
+        $arrayCategoryPathId = explode('/', $categoryPath);
+        foreach ($arrayCategoryPathId as $categoryFromPathId) {
+            if (in_array($categoryFromPathId, $blackList)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     *
      * @param \Magento\Catalog\Model\ResourceModel\Category\Collection $collection
      * @param $storeId
      * @param $rootCategoryId
      * @return array
+     * @throws \Magento\Framework\Exception\LocalizedException
      */
-    private function retrieveFullPathId(\Magento\Catalog\Model\ResourceModel\Category\Collection $collection, $storeId, $rootCategoryId): array
+    private function retrieveFullPathId(Collection $collection, $storeId, $rootCategoryId): array
     {
         $categories = [];
         foreach ($collection ?? [] as $productCategory) {
@@ -234,6 +212,7 @@ class Category
 
     /**
      * It retrieves the deepest category with the same nodes.
+     *
      * @param array $categories
      * @return array
      */
@@ -257,21 +236,57 @@ class Category
     }
 
     /**
-     * @param $categoryId
-     * @return \Magento\Catalog\Api\Data\CategoryInterface|null
+     *
+     * @param array $categories
+     * @return array
      */
-    private function getCategoryById($categoryId): ?CategoryInterface
+    private function removeToExchangeCategories(array $categories): array
     {
-        try {
-            $category = $this->categoryRepository->get($categoryId);
-        } catch (NoSuchEntityException $e) {
-            $category = null;
+        $filteredCategories = [];
+        foreach ($categories as $category) {
+            $isDuplicate = false;
+            foreach ($filteredCategories as $filteredCategory) {
+                if ($this->canExchange($category, $filteredCategory)) {
+                    $isDuplicate = true;
+                    break;
+                }
+            }
+            if (!$isDuplicate) {
+                $filteredCategories[] = $category;
+            }
         }
 
-        return $category;
+        return $filteredCategories;
     }
 
     /**
+     *
+     * @param string $category1
+     * @param string $category2
+     * @return bool
+     */
+    private function canExchange(string $category1, string $category2): bool
+    {
+        $path1 = explode('/', $category1);
+        $path2 = explode('/', $category2);
+        $path1Length = count($path1);
+        $path2Length = count($path2);
+        if ($path1Length !== $path2Length) {
+            return false;
+        }
+        sort($path1);
+        sort($path2);
+        for ($i = 0; $i < $path1Length; $i++) {
+            if ($path1[$i] !== $path2[$i]) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     *
      * @return \Magento\Catalog\Model\Product
      */
     public function getProduct(): ProductInterface
@@ -280,6 +295,7 @@ class Category
     }
 
     /**
+     *
      * @param ProductInterface $product
      * @return Category
      */

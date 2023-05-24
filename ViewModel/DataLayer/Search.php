@@ -47,16 +47,6 @@ class Search extends Configuration
     }
 
     /**
-     * Retrieves if search has results or not
-     *
-     * @return bool
-     */
-    public function hasResults(): bool
-    {
-        return $this->getQuery()->getNumResults() > 0;
-    }
-
-    /**
      * Retrieves current Search Query
      *
      * @return \Magento\Search\Model\QueryInterface
@@ -67,5 +57,15 @@ class Search extends Configuration
         $storeId = $this->getStoreId();
         $query->setStoreId($storeId);
         return $query;
+    }
+
+    /**
+     * Retrieves if search has results or not
+     *
+     * @return bool
+     */
+    public function hasResults(): bool
+    {
+        return $this->getQuery()->getNumResults() > 0;
     }
 }

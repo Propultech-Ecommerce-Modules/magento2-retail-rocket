@@ -3,14 +3,13 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Block\Adminhtml;
 
-use Linets\RetailRocket\Block\Adminhtml\GenericButton;
 use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
 
 class SaveButton extends GenericButton implements ButtonProviderInterface
 {
 
     /**
-     * @return array
+     * @inheritdoc
      */
     public function getButtonData(): array
     {

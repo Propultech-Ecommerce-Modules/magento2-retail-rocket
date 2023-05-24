@@ -9,32 +9,31 @@ class Price
 {
 
     /**
-     * @var \Magento\Catalog\Model\Product
+     * @var ProductInterface|null
      */
     private ?ProductInterface $product = null;
+
     /**
      * @var string
      */
     private string $price = '';
+
     /**
      * @var string
      */
     private string $finalPrice = '';
+
     /**
      * @var bool
      */
     private bool $withDiscount = false;
 
     /**
+     *
      * @return array
      */
     public function getData(): array
     {
-        $priceData = [
-            "price" => 0,
-            "finalPrice" => 0,
-            "withDiscount" => false
-        ];
         $finalPriceModel = $this->product->getPriceInfo()->getPrice('final_price');
         $priceModel = $this->product->getPriceInfo()->getPrice('regular_price');
         $finalPrice = $finalPriceModel->getAmount()->getValue();
@@ -44,7 +43,7 @@ class Price
             $this->price = number_format($regularPrice, 0, '', '');
             $this->withDiscount = true;
             $priceData = [
-                "price" => $this->price ,
+                "price" => $this->price,
                 "finalPrice" => $this->finalPrice,
                 "withDiscount" => $this->withDiscount
             ];
@@ -63,24 +62,7 @@ class Price
     }
 
     /**
-     * @return \Magento\Catalog\Model\Product
-     */
-    public function getProduct(): ProductInterface
-    {
-        return $this->product;
-    }
-
-    /**
-     * @param ProductInterface $product
-     * @return Price
-     */
-    public function setProduct(ProductInterface $product): self
-    {
-        $this->product = $product;
-        return $this;
-    }
-
-    /**
+     *
      * @return string
      */
     public function getPrice(): string
@@ -89,6 +71,7 @@ class Price
     }
 
     /**
+     *
      * @param string $price
      * @return Price
      */
@@ -99,24 +82,7 @@ class Price
     }
 
     /**
-     * @return string
-     */
-    public function getFinalPrice(): string
-    {
-        return $this->finalPrice;
-    }
-
-    /**
-     * @param string $finalPrice
-     * @return Price
-     */
-    public function setFinalPrice(string $finalPrice): self
-    {
-        $this->finalPrice = $finalPrice;
-        return $this;
-    }
-
-    /**
+     *
      * @return bool
      */
     public function isWithDiscount(): bool
@@ -125,12 +91,53 @@ class Price
     }
 
     /**
+     *
      * @param bool $withDiscount
      * @return Price
      */
     public function setWithDiscount(bool $withDiscount): self
     {
         $this->withDiscount = $withDiscount;
+        return $this;
+    }
+
+    /**
+     *
+     * @return \Magento\Catalog\Model\Product
+     */
+    public function getProduct(): ProductInterface
+    {
+        return $this->product;
+    }
+
+    /**
+     *
+     * @param ProductInterface $product
+     * @return Price
+     */
+    public function setProduct(ProductInterface $product): self
+    {
+        $this->product = $product;
+        return $this;
+    }
+
+    /**
+     *
+     * @return string
+     */
+    public function getFinalPrice(): string
+    {
+        return $this->finalPrice;
+    }
+
+    /**
+     *
+     * @param string $finalPrice
+     * @return Price
+     */
+    public function setFinalPrice(string $finalPrice): self
+    {
+        $this->finalPrice = $finalPrice;
         return $this;
     }
 }

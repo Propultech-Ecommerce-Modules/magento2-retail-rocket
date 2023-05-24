@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\ResourceModel;
 
+use Magento\Framework\Model\ResourceModel\Db\AbstractDb;
+
 /**
  * Class ProductConfigAttributes
  */
-class ProductConfigAttributes extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
+class ProductConfigAttributes extends AbstractDb
 {
 
     /**

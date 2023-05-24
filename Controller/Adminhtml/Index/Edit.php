@@ -3,18 +3,18 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Controller\Adminhtml\Index;
 
+use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
+use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Linets\RetailRocket\Model\ProductConfigAttributes;
+use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Backend\Model\Session;
-use Magento\Framework\App\ResponseInterface;
-use Magento\Framework\Registry;
-use Magento\Framework\View\Result\PageFactory;
-use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
-use Magento\Backend\App\Action;
-use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
-use Magento\Framework\Serialize\SerializerInterface;
-use Linets\RetailRocket\Model\ProductConfigAttributes;
-use Magento\Framework\Controller\ResultInterface;
 use Magento\Backend\Model\View\Result\Page;
+use Magento\Framework\App\ResponseInterface;
+use Magento\Framework\Controller\ResultInterface;
+use Magento\Framework\Registry;
+use Magento\Framework\Serialize\SerializerInterface;
+use Magento\Framework\View\Result\PageFactory;
 
 class Edit extends Action
 {
@@ -23,22 +23,27 @@ class Edit extends Action
      * @var Registry
      */
     private Registry $coreRegistry;
+
     /**
      * @var PageFactory
      */
     private PageFactory $resultPageFactory;
+
     /**
      * @var ProductConfigAttributesRepositoryInterface
      */
     private ProductConfigAttributesRepositoryInterface $attributesRepository;
+
     /**
      * @var Session
      */
     private Session $session;
+
     /**
      * @var \Linets\RetailRocket\Model\ProductConfigAttributes
      */
     private ProductConfigAttributes $model;
+
     /**
      * @var SerializerInterface
      */
@@ -46,6 +51,7 @@ class Edit extends Action
 
     /**
      * Edit constructor.
+     *
      * @param Context $context
      * @param Registry $coreRegistry
      * @param PageFactory $resultPageFactory
@@ -55,13 +61,13 @@ class Edit extends Action
      * @param ProductConfigAttributesInterfaceFactory $attributesInterfaceFactory
      */
     public function __construct(
-        Context $context,
-        Registry $coreRegistry,
-        PageFactory $resultPageFactory,
+        Context                                    $context,
+        Registry                                   $coreRegistry,
+        PageFactory                                $resultPageFactory,
         ProductConfigAttributesRepositoryInterface $attributesRepository,
-        Session $session,
-        SerializerInterface $serializer,
-        ProductConfigAttributesInterfaceFactory $attributesInterfaceFactory
+        Session                                    $session,
+        SerializerInterface                        $serializer,
+        ProductConfigAttributesInterfaceFactory    $attributesInterfaceFactory
     ) {
         $this->coreRegistry = $coreRegistry;
         $this->resultPageFactory = $resultPageFactory;
@@ -73,7 +79,7 @@ class Edit extends Action
     }
 
     /**
-     * @return ResponseInterface|\Magento\Framework\Controller\Result\Redirect|\Magento\Framework\Controller\ResultInterface|\Magento\Framework\View\Result\Page
+     * @inheritdoc
      * @throws \Magento\Framework\Exception\LocalizedException
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */

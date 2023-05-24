@@ -3,12 +3,15 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Block\Adminhtml;
 
+use Magento\Backend\Block\Template\Context;
 use Magento\Backend\Block\Widget\Form\Generic;
 use Magento\Backend\Block\Widget\Form\Renderer\Fieldset;
-use Magento\Ui\Component\Layout\Tabs\TabInterface;
-use Magento\Rule\Model\Condition\AbstractCondition;
-use Magento\Framework\Phrase;
 use Magento\Framework\Data\Form;
+use Magento\Framework\Data\FormFactory;
+use Magento\Framework\Phrase;
+use Magento\Framework\Registry;
+use Magento\Rule\Model\Condition\AbstractCondition;
+use Magento\Ui\Component\Layout\Tabs\TabInterface;
 
 class Conditions extends Generic implements TabInterface
 {
@@ -21,7 +24,7 @@ class Conditions extends Generic implements TabInterface
     /**
      * @var \Magento\Rule\Block\Conditions
      */
-    protected Conditions $_conditions;
+    protected \Magento\Rule\Block\Conditions $_conditions;
 
     /**
      * @param \Magento\Backend\Block\Template\Context $context
@@ -32,12 +35,12 @@ class Conditions extends Generic implements TabInterface
      * @param array $data
      */
     public function __construct(
-        \Magento\Backend\Block\Template\Context $context,
-        \Magento\Framework\Registry $registry,
-        \Magento\Framework\Data\FormFactory $formFactory,
-        \Magento\Rule\Block\Conditions $conditions,
-        Fieldset $rendererFieldset,
-        array $data = []
+        Context $context,
+        Registry             $registry,
+        FormFactory     $formFactory,
+        \Magento\Rule\Block\Conditions          $conditions,
+        Fieldset                                $rendererFieldset,
+        array                                   $data = []
     ) {
         $this->_rendererFieldset = $rendererFieldset;
         $this->_conditions = $conditions;
@@ -45,10 +48,7 @@ class Conditions extends Generic implements TabInterface
     }
 
     /**
-     * Prepare content for tab
-     *
-     * @return \Magento\Framework\Phrase
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
     public function getTabLabel(): Phrase
     {
@@ -56,10 +56,7 @@ class Conditions extends Generic implements TabInterface
     }
 
     /**
-     * Prepare title for tab
-     *
-     * @return \Magento\Framework\Phrase
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
     public function getTabTitle(): Phrase
     {
@@ -67,10 +64,7 @@ class Conditions extends Generic implements TabInterface
     }
 
     /**
-     * Returns status flag about this tab can be shown or not
-     *
-     * @return bool
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
     public function canShowTab(): bool
     {
@@ -78,10 +72,7 @@ class Conditions extends Generic implements TabInterface
     }
 
     /**
-     * Returns status flag about this tab hidden or not
-     *
-     * @return bool
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
     public function isHidden(): bool
     {
@@ -89,10 +80,7 @@ class Conditions extends Generic implements TabInterface
     }
 
     /**
-     * Tab class getter
-     *
-     * @return string
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
     public function getTabClass(): ?string
     {
@@ -100,10 +88,7 @@ class Conditions extends Generic implements TabInterface
     }
 
     /**
-     * Return URL link to Tab content
-     *
-     * @return string
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
     public function getTabUrl(): ?string
     {
@@ -111,10 +96,7 @@ class Conditions extends Generic implements TabInterface
     }
 
     /**
-     * Tab should be loaded trough Ajax call
-     *
-     * @return bool
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
     public function isAjaxLoaded(): bool
     {
@@ -159,7 +141,7 @@ class Conditions extends Generic implements TabInterface
 
         $renderer = $this->getLayout()->createBlock(Fieldset::class);
         $renderer->setTemplate('Magento_CatalogRule::promo/fieldset.phtml')
-        //$renderer = $this->_rendererFieldset->setTemplate('Magento_CatalogRule::promo/fieldset.phtml')
+            //$renderer = $this->_rendererFieldset->setTemplate('Magento_CatalogRule::promo/fieldset.phtml')
             ->setNewChildUrl($newChildUrl)
             ->setFieldSetId($conditionsFieldSetId);
 

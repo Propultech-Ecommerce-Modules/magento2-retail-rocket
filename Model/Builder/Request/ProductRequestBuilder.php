@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Builder\Request;
 
+use Linets\RetailRocket\Api\Enum\ProductTypeInterface as EnumProductType;
 use Linets\RetailRocket\Model\Builder\BuilderInterface;
-use Magento\Framework\Exception\LocalizedException as Exception;
-use Magento\Catalog\Api\Data\ProductInterface;
-use Magento\Catalog\Model\Product\TypeFactory;
-use Linets\RetailRocket\Api\Enum\ProductType as EnumProductType;
 use Linets\RetailRocket\Model\Builder\Request\Configurable\ProductConfigurableBuilder;
 use Linets\RetailRocket\Model\Builder\Request\Simple\ProductSimpleBuilder;
+use Magento\Catalog\Api\Data\ProductInterface;
+use Magento\Catalog\Model\Product\TypeFactory;
+use Magento\Framework\Exception\LocalizedException;
+use Magento\Framework\Exception\LocalizedException as Exception;
 
 class ProductRequestBuilder implements BuilderInterface
 {
@@ -43,9 +44,9 @@ class ProductRequestBuilder implements BuilderInterface
      * @param ProductSimpleBuilder $productSimpleBuilder
      */
     public function __construct(
-        TypeFactory $productType,
+        TypeFactory                $productType,
         ProductConfigurableBuilder $productConfigurableBuilder,
-        ProductSimpleBuilder $productSimpleBuilder
+        ProductSimpleBuilder       $productSimpleBuilder
     ) {
         $this->productTypeFactory = $productType;
         $this->productConfigurableBuilder = $productConfigurableBuilder;
@@ -60,12 +61,12 @@ class ProductRequestBuilder implements BuilderInterface
     {
 
         if ($this->requestId < 0 || empty($this->product)) {
-            throw new Exception(
+            throw new LocalizedException(
                 __("The request has not enough parameters. Verify and try again.")
             );
         }
 
-        return $this->BuildByProductType();
+        return $this->buildByProductType();
     }
 
     /**
@@ -73,40 +74,31 @@ class ProductRequestBuilder implements BuilderInterface
      * @throws Exception
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
-    private function BuildByProductType(): array
+    private function buildByProductType(): array
     {
         $currentProductType = $this->product->getTypeId();
+        $result = [];
         switch ($currentProductType) {
-            case EnumProductType::SIMPLE === $currentProductType:
-                return $this->productSimpleBuilder->setProduct($this->product)->build();
-            case EnumProductType::VIRTUAL === $currentProductType:
-                break;
-            case EnumProductType::BUNDLE === $currentProductType:
-                break;
             case EnumProductType::CONFIGURABLE === $currentProductType:
-                return $this->productConfigurableBuilder->setProduct($this->product)->build();
-            case EnumProductType::DOWNLOADABLE === $currentProductType:
+                $result = $this->productConfigurableBuilder->setProduct($this->product)->build();
                 break;
-            case EnumProductType::GIFTCARD === $currentProductType:
+            case EnumProductType::SIMPLE === $currentProductType:
+                $result = $this->productSimpleBuilder->setProduct($this->product)->build();
                 break;
             case EnumProductType::GROUPED === $currentProductType:
+                // TODO: implement grouped product builder.
+            case EnumProductType::BUNDLE === $currentProductType:
+                // TODO: implement bundle product builder.
+            case EnumProductType::DOWNLOADABLE === $currentProductType:
+                // TODO: implement downloadable product builder.
+            case EnumProductType::GIFTCARD === $currentProductType:
+                // TODO: implement gift-card product builder.
+            case EnumProductType::VIRTUAL === $currentProductType:
+                // TODO: implement virtual product builder.
                 break;
-            default:
-                return [];
         }
 
-        return [];
-    }
-
-    /**
-     * @return array
-     */
-    private function getProductTypes(): array
-    {
-        $productTypeCollection = $this->productTypeFactory->create();
-        $productTypeOptions = $productTypeCollection->getOptionArray();
-
-        return $productTypeOptions ?? [];
+        return $result;
     }
 
     /**
@@ -143,5 +135,16 @@ class ProductRequestBuilder implements BuilderInterface
     {
         $this->product = $product;
         return $this;
+    }
+
+    /**
+     * @return array
+     */
+    private function getProductTypes(): array
+    {
+        $productTypeCollection = $this->productTypeFactory->create();
+        $productTypeOptions = $productTypeCollection->getOptionArray();
+
+        return $productTypeOptions ?? [];
     }
 }

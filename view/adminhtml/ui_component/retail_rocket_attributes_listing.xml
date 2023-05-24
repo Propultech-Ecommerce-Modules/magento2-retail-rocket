@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
     <argument name="data" xsi:type="array">
         <item name="js_config" xsi:type="array">
-            <item name="provider" xsi:type="string">retail_rocket_attributes_listing.retail_rocket_attributes_listing_data_source</item>
+            <item name="provider" xsi:type="string">
+                retail_rocket_attributes_listing.retail_rocket_attributes_listing_data_source
+            </item>
         </item>
     </argument>
     <settings>
@@ -28,7 +31,8 @@
             </storageConfig>
             <updateUrl path="mui/index/render"/>
         </settings>
-        <dataProvider class="Linets\RetailRocket\Ui\Component\Listing\Grid\DataProvider" name="retail_rocket_attributes_listing_data_source">
+        <dataProvider class="Linets\RetailRocket\Ui\Component\Listing\Grid\DataProvider"
+                      name="retail_rocket_attributes_listing_data_source">
             <settings>
                 <requestFieldName>id</requestFieldName>
                 <primaryFieldName>rocket_attribute_id</primaryFieldName>
@@ -39,16 +43,22 @@
         <bookmark name="bookmarks"/>
         <columnsControls name="columns_controls"/>
         <filterSearch name="rocket_attribute_id"/>
-        <filters name="listing_filters" >
+        <filters name="listing_filters">
             <settings>
                 <storageConfig>
-                    <param name="provider" xsi:type="string">retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.bookmarks</param>
+                    <param name="provider" xsi:type="string">
+                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.bookmarks
+                    </param>
                     <param name="namespace" xsi:type="string">current.filters</param>
                 </storageConfig>
                 <childDefaults>
-                    <param name="provider" xsi:type="string">retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.listing_filters</param>
+                    <param name="provider" xsi:type="string">
+                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.listing_filters
+                    </param>
                     <param name="imports" xsi:type="array">
-                        <item name="visible" xsi:type="string">retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.bookmarks:current.columns.${ $.index }.visible</item>
+                        <item name="visible" xsi:type="string">
+                            retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.bookmarks:current.columns.${ $.index }.visible
+                        </item>
                     </param>
                 </childDefaults>
             </settings>
@@ -82,11 +92,15 @@
                 </param>
                 <param name="indexField" xsi:type="string">rocket_attribute_id</param>
                 <param name="enabled" xsi:type="boolean">true</param>
-                <param name="selectProvider" xsi:type="string">retail_rocket_attributes_listing.retail_rocket_attributes_listing.retail_rocket_attributes_columns.ids</param>
+                <param name="selectProvider" xsi:type="string">
+                    retail_rocket_attributes_listing.retail_rocket_attributes_listing.retail_rocket_attributes_columns.ids
+                </param>
             </editorConfig>
             <childDefaults>
                 <param name="fieldAction" xsi:type="array">
-                    <item name="provider" xsi:type="string">retail_rocket_attributes_listing.retail_rocket_attributes_listing.retail_rocket_attributes_columns_editor</item>
+                    <item name="provider" xsi:type="string">
+                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.retail_rocket_attributes_columns_editor
+                    </item>
                     <item name="target" xsi:type="string">startEdit</item>
                     <item name="params" xsi:type="array">
                         <item name="0" xsi:type="string">${ $.$data.rowIndex }</item>

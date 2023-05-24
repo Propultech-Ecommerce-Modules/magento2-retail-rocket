@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Api\Enum;
 
-interface ProductType
+interface ProductTypeInterface
 {
 
     public const SIMPLE = 'simple';

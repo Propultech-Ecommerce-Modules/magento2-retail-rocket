@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Config\Source;
 
+use Linets\RetailRocket\Api\Enum\ConfigurableJsonBodyInterface;
+use Linets\RetailRocket\Api\Enum\SimpleJsonBodyInterface;
 use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
-use Linets\RetailRocket\Api\Enum\ConfigurableJsonBody;
-use Linets\RetailRocket\Api\Enum\SimpleJsonBody;
 
 class ProductDetailBody extends AbstractSource
 {
@@ -24,10 +24,10 @@ class ProductDetailBody extends AbstractSource
     private function setOptionBody(): array
     {
         $values = [
-            ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL => ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL,
-            ConfigurableJsonBody::CONFIGURABLE_PRODUCT => ConfigurableJsonBody::CONFIGURABLE_PRODUCT,
-            SimpleJsonBody::SIMPLE_PRODUCT_PARAMS => SimpleJsonBody::SIMPLE_PRODUCT_PARAMS,
-            ConfigurableJsonBody::CONFIGURABLE_OTHER => ConfigurableJsonBody::CONFIGURABLE_OTHER
+            ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL => ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL,
+            ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT => ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT,
+            SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS => SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS,
+            ConfigurableJsonBodyInterface::CONFIGURABLE_OTHER => ConfigurableJsonBodyInterface::CONFIGURABLE_OTHER
         ];
 
         $options = [];

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Controller\Adminhtml\Index;
 
-use Magento\Backend\App\Action;
-use Magento\Framework\App\ResponseInterface;
-use Magento\Backend\App\Action\Context;
+use Exception;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Magento\Backend\App\Action;
+use Magento\Backend\App\Action\Context;
 use Magento\Framework\Controller\ResultInterface;
 
 class Delete extends Action
@@ -23,7 +23,7 @@ class Delete extends Action
      * @param ProductConfigAttributesRepositoryInterface $productConfigAttributesRepository
      */
     public function __construct(
-        Context $context,
+        Context                                    $context,
         ProductConfigAttributesRepositoryInterface $productConfigAttributesRepository
     ) {
         $this->productConfigAttributesRepository = $productConfigAttributesRepository;
@@ -31,7 +31,7 @@ class Delete extends Action
     }
 
     /**
-     * @return ResponseInterface|\Magento\Framework\Controller\Result\Redirect|\Magento\Framework\Controller\ResultInterface
+     * @inheritdoc
      */
     public function execute(): ResultInterface
     {
@@ -42,7 +42,7 @@ class Delete extends Action
                 $this->productConfigAttributesRepository->deleteById($id);
                 $this->messageManager->addSuccessMessage(__('Product Attribute row has been deleted successfully.'));
                 return $resultRedirect->setPath('*/*/');
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 $this->messageManager->addErrorMessage($e->getMessage());
                 return $resultRedirect->setPath('*/*/edit', ['id' => $id]);
             }

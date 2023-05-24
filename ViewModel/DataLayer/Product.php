@@ -69,6 +69,22 @@ class Product extends Configuration
     }
 
     /**
+     * Retrieves built product array
+     *
+     * @return array
+     * @throws \Magento\Framework\Exception\LocalizedException
+     */
+    public function getProduct(): array
+    {
+        if (empty($this->product)) {
+            $this->product = $this->builder->setProduct($this->registry->registry('product'))
+                ->setRequestId(1)
+                ->build();
+        }
+        return $this->product;
+    }
+
+    /**
      * Retrieves current product id
      *
      * @return int
@@ -88,22 +104,6 @@ class Product extends Configuration
     {
         $product = $this->getProduct();
         return $this->serializer->serialize($product['product_detail_children']);
-    }
-
-    /**
-     * Retrieves built product array
-     *
-     * @return array
-     * @throws \Magento\Framework\Exception\LocalizedException
-     */
-    public function getProduct(): array
-    {
-        if (empty($this->product)) {
-            $this->product = $this->builder->setProduct($this->registry->registry('product'))
-                ->setRequestId(1)
-                ->build();
-        }
-        return $this->product;
     }
 
     /**

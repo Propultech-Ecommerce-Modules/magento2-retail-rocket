@@ -3,19 +3,17 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Ui\Component\Listing\Grid;
 
-use Magento\Framework\Api\Filter;
+use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
 use Magento\Framework\App\RequestInterface;
 use Magento\Ui\DataProvider\AbstractDataProvider;
-use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
 
 class DataProvider extends AbstractDataProvider
 {
 
     /**
-     * @var RequestInterface $request,
+     * @var RequestInterface $request ,
      */
     private RequestInterface $request;
-
 
     /**
      * @param string $name
@@ -48,8 +46,6 @@ class DataProvider extends AbstractDataProvider
         $collection = $this->getCollection();
         $data['items'] = [];
 
-        $data = $collection->toArray();
-
-        return $data;
+        return $collection->toArray();
     }
 }

@@ -11,8 +11,8 @@ use Magento\Ui\Component\Listing\Columns\Column;
 class RRocketTabsActions extends Column
 {
 
-    const URL_PATH_EDIT = 'retailrocket/index/edit';
-    const URL_PATH_DELETE = 'retailrocket/index/delete';
+    public const URL_PATH_EDIT = 'retailrocket/index/edit';
+    public const URL_PATH_DELETE = 'retailrocket/index/delete';
     /**
      * @var UrlInterface
      */
@@ -27,11 +27,11 @@ class RRocketTabsActions extends Column
      * @param array $data
      */
     public function __construct(
-        ContextInterface $context,
+        ContextInterface   $context,
         UiComponentFactory $uiComponentFactory,
-        UrlInterface $urlBuilder,
-        array $components = [],
-        array $data = []
+        UrlInterface       $urlBuilder,
+        array              $components = [],
+        array              $data = []
     ) {
         $this->urlBuilder = $urlBuilder;
         parent::__construct($context, $uiComponentFactory, $components, $data);

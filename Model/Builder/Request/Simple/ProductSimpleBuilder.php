@@ -3,26 +3,27 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Builder\Request\Simple;
 
+use Linets\RetailRocket\Api\Enum\SimpleJsonBodyInterface;
 use Linets\RetailRocket\Model\Builder\BuilderInterface;
-use Magento\Framework\Exception\LocalizedException as Exception;
-use Magento\Catalog\Api\Data\ProductInterface;
-use Magento\Catalog\Api\ProductRepositoryInterface;
-use Magento\Framework\Exception\NoSuchEntityException;
-use Magento\Catalog\Model\ProductFactory;
-use Linets\RetailRocket\Service\RRocketProductAttributes;
-use Magento\Store\Model\StoreManagerInterface;
-use Linets\RetailRocket\Model\Builder\RequiredAttributes\Images;
-use Linets\RetailRocket\Model\Config;
-use Linets\RetailRocket\Api\Enum\SimpleJsonBody;
 use Linets\RetailRocket\Model\Builder\RequiredAttributes\Category;
+use Linets\RetailRocket\Model\Builder\RequiredAttributes\Images;
 use Linets\RetailRocket\Model\Builder\RequiredAttributes\Price;
 use Linets\RetailRocket\Model\Builder\RequiredAttributes\Stock;
+use Linets\RetailRocket\Model\Config;
+use Linets\RetailRocket\Service\RRocketProductAttributes;
+use Magento\Catalog\Api\Data\ProductInterface;
+use Magento\Catalog\Api\ProductRepositoryInterface;
+use Magento\Catalog\Model\ProductFactory;
+use Magento\Framework\Escaper;
+use Magento\Framework\Exception\LocalizedException as Exception;
+use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Store\Model\StoreManagerInterface;
 
 class ProductSimpleBuilder implements BuilderInterface
 {
 
     /**
-     * @var \Magento\Catalog\Model\Product
+     * @var ProductInterface|null
      */
     private ?ProductInterface $product = null;
     /**
@@ -61,9 +62,14 @@ class ProductSimpleBuilder implements BuilderInterface
      * @var Price
      */
     private Price $priceInformation;
+    /**
+     * @var \Magento\Framework\Escaper
+     */
+    private Escaper $escaper;
 
     /**
      * SimpleRequestBuilder constructor.
+     *
      * @param ProductRepositoryInterface $productRepository
      * @param ProductFactory $productFactory
      * @param RRocketProductAttributes $rocketProductAttributes
@@ -73,17 +79,19 @@ class ProductSimpleBuilder implements BuilderInterface
      * @param Category $categoryPaths
      * @param Price $priceInformation
      * @param Stock $stockData
+     * @param \Magento\Framework\Escaper $escaper
      */
     public function __construct(
         ProductRepositoryInterface $productRepository,
-        ProductFactory $productFactory,
-        RRocketProductAttributes $rocketProductAttributes,
-        StoreManagerInterface $storeManager,
-        Images $images,
-        Config $config,
-        Category $categoryPaths,
-        Price $priceInformation,
-        Stock $stockData
+        ProductFactory             $productFactory,
+        RRocketProductAttributes   $rocketProductAttributes,
+        StoreManagerInterface      $storeManager,
+        Images                     $images,
+        Config                     $config,
+        Category                   $categoryPaths,
+        Price                      $priceInformation,
+        Stock                      $stockData,
+        Escaper                    $escaper
     ) {
         $this->productRepository = $productRepository;
         $this->productFactory = $productFactory;
@@ -94,6 +102,7 @@ class ProductSimpleBuilder implements BuilderInterface
         $this->config = $config;
         $this->categoryPaths = $categoryPaths;
         $this->priceInformation = $priceInformation;
+        $this->escaper = $escaper;
     }
 
     /**
@@ -114,69 +123,59 @@ class ProductSimpleBuilder implements BuilderInterface
         $storeId = $this->storeManager->getStore()->getId() ?? [0];
         $rocketAttributes = $this->rocketProductAttributes->getAllAttributesByStore([$storeId]);
         $simplePrices = $this->priceInformation->setProduct($this->getProduct())->getData();
-        $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL] = [
+        $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL] = [
             "id" => $this->product->getEntityId(),
-            "name" => html_entity_decode($this->product->getName()),
+            "name" => $this->escaper->escapeHtml($this->product->getName()),
             "price" => $simplePrices["withDiscount"] ? $simplePrices["finalPrice"] : $simplePrices["price"],
             "pictureUrl" => $this->getMediaBaseUrl($this->product),
             "url" => $this->product->isVisibleInSiteVisibility() ? $this->product->getProductUrl() : null,
             "isAvailable" => $this->stockData->setProduct($this->product)->getData(),
             "categoryPaths" => $this->categoryPaths->setProduct($this->product)->getData(),
-            "description" => !empty($this->product->getShortDescription()) ? html_entity_decode($this->product->getShortDescription()) : "",
+            "description" => !empty($this->product->getShortDescription()) ?
+                $this->escaper->escapeHtml($this->product->getShortDescription()) : "",
             "oldPrice" => $simplePrices["price"],
         ];
 
         $arrayCustomAttributes = $this->setCustomSimpleAttributes($rocketAttributes);
         if (!empty($arrayCustomAttributes)) {
             $insertAfterKey = "description";
-            $insertAfterPosition = array_search($insertAfterKey, array_keys($request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL])) + 1;
-            $firstPart = array_slice($request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL], 0, $insertAfterPosition);
-            $secondPart = array_slice($request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL], $insertAfterPosition);
-            $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL] = array_merge($firstPart, $arrayCustomAttributes, $secondPart);
-            $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL][SimpleJsonBody::SIMPLE_PRODUCT_PARAMS] = $this->setSimpleParamsAttributes($rocketAttributes);
+            $insertAfterPosition = array_search(
+                $insertAfterKey,
+                array_keys($request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL])
+            ) + 1;
+            $firstPart = array_slice(
+                $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL],
+                0,
+                $insertAfterPosition
+            );
+            $secondPart = array_slice($request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL], $insertAfterPosition);
+            $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL] =
+                array_merge($firstPart, $arrayCustomAttributes, $secondPart);
+            $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL][SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS] =
+                $this->setSimpleParamsAttributes($rocketAttributes);
         }
 
-        $request[SimpleJsonBody::SIMPLE_PRODUCT_DETAIL_CHILDREN] = (int)$this->product->getEntityId();
+        $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL_CHILDREN] = (int)$this->product->getEntityId();
 
         return $request;
     }
 
     /**
-     * @param $rocketAttributes
-     * @return array
-     * @throws Exception
+     * @return \Magento\Catalog\Model\Product
      */
-    private function setSimpleParamsAttributes($rocketAttributes): array
+    public function getProduct(): ProductInterface
     {
-        $rocketCustomAttributes = [];
-        $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleParamsAttributes($this->product, $rocketAttributes);
-        if (!empty($arrayCustomAttributes)) {
-            foreach ($arrayCustomAttributes as $customAttribute => $productAttribute) {
-                $value = count($productAttribute) ? reset($productAttribute) : [];
-                $rocketCustomAttributes[$customAttribute] = count($value) ? reset($value) : [];
-            }
-        }
-
-        return $rocketCustomAttributes;
+        return $this->product;
     }
 
     /**
-     * @param $rocketAttributes
-     * @return array
-     * @throws Exception
+     * @param \Magento\Catalog\Model\Product $product
+     * @return ProductSimpleBuilder
      */
-    private function setCustomSimpleAttributes($rocketAttributes): array
+    public function setProduct(ProductInterface $product): self
     {
-        $rocketCustomAttributes = [];
-        $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleAttributes($this->product, $rocketAttributes);
-        if (!empty($arrayCustomAttributes)) {
-            foreach ($arrayCustomAttributes as $customAttribute => $productAttribute) {
-                $value = count($productAttribute) ? reset($productAttribute) : [];
-                $rocketCustomAttributes[$customAttribute] = count($value) ? reset($value) : [];
-            }
-        }
-
-        return $rocketCustomAttributes;
+        $this->product = $product;
+        return $this;
     }
 
     /**
@@ -200,20 +199,43 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
-     * @return \Magento\Catalog\Model\Product
+     * @param $rocketAttributes
+     * @return array
+     * @throws Exception
      */
-    public function getProduct(): ProductInterface
+    private function setCustomSimpleAttributes($rocketAttributes): array
     {
-        return $this->product;
+        $rocketCustomAttributes = [];
+        $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleAttributes($this->product, $rocketAttributes);
+        if (!empty($arrayCustomAttributes)) {
+            foreach ($arrayCustomAttributes as $customAttribute => $productAttribute) {
+                $value = count($productAttribute) ? reset($productAttribute) : [];
+                $rocketCustomAttributes[$customAttribute] = count($value) ? reset($value) : [];
+            }
+        }
+
+        return $rocketCustomAttributes;
     }
 
     /**
-     * @param \Magento\Catalog\Model\Product $product
-     * @return ProductSimpleBuilder
+     * @param $rocketAttributes
+     * @return array
+     * @throws Exception
      */
-    public function setProduct(ProductInterface $product): self
+    private function setSimpleParamsAttributes($rocketAttributes): array
     {
-        $this->product = $product;
-        return $this;
+        $rocketCustomAttributes = [];
+        $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleParamsAttributes(
+            $this->product,
+            $rocketAttributes
+        );
+        if (!empty($arrayCustomAttributes)) {
+            foreach ($arrayCustomAttributes as $customAttribute => $productAttribute) {
+                $value = count($productAttribute) ? reset($productAttribute) : [];
+                $rocketCustomAttributes[$customAttribute] = count($value) ? reset($value) : [];
+            }
+        }
+
+        return $rocketCustomAttributes;
     }
 }

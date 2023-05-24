@@ -17,11 +17,16 @@ $url = $block->getUrl('rest') . 'V1/linets-retailrocket/transactiondata';
     {
         "*" : {
             "Linets_RetailRocket/js/url-observer":{
-                "serviceUrl": "<?= /** @noEscape */  $url ?>",
-                "successPageUrls": <?= /** @noEscape */ $config->getSuccessPageUrls() ?>,
-                "formUrls": <?= /** @noEscape */ $config->getSuccessPageUrls() ?>,
-                "formFields": <?= /** @noEscape */ $config->getSuccessPageUrls() ?>
+                "serviceUrl": "<?= /** @noEscape */
+                $url ?>",
+                "successPageUrls": <?= /** @noEscape */
+                $config->getSuccessPageUrls() ?>,
+                "formUrls": <?= /** @noEscape */
+                $config->getSuccessPageUrls() ?>,
+                "formFields": <?= /** @noEscape */
+                $config->getSuccessPageUrls() ?>
             }
         }
     }
+
 </script>

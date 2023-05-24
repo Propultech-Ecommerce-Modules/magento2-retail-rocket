@@ -3,21 +3,21 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Service;
 
+use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterface;
+use Linets\RetailRocket\Api\Enum\ConfigurableJsonBodyInterface;
+use Linets\RetailRocket\Api\Enum\ProductTypeInterface as EnumProductType;
+use Linets\RetailRocket\Api\Enum\SimpleJsonBodyInterface;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
-use Magento\Store\Model\Store;
+use Magento\Catalog\Api\Data\ProductAttributeInterface;
+use Magento\Eav\Api\AttributeRepositoryInterface;
+use Magento\Eav\Model\Config;
+use Magento\Eav\Model\Entity\Attribute\Source\SpecificSourceInterface;
+use Magento\Eav\Model\Entity\Attribute\Source\Table;
 use Magento\Framework\Api\FilterBuilder;
 use Magento\Framework\Api\SearchCriteriaBuilder;
-use Magento\Framework\Api\SortOrderBuilder;
-use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterface;
 use Magento\Framework\Api\SortOrder;
-use Magento\Eav\Api\AttributeRepositoryInterface;
-use Magento\Catalog\Api\Data\ProductAttributeInterface;
-use Magento\Eav\Model\Config;
-use Linets\RetailRocket\Api\Enum\ProductType as EnumProductType;
-use Linets\RetailRocket\Api\Enum\ConfigurableJsonBody;
-use Magento\Eav\Model\Entity\Attribute\Source\Table;
-use Magento\Eav\Model\Entity\Attribute\Source\SpecificSourceInterface;
-use Linets\RetailRocket\Api\Enum\SimpleJsonBody;
+use Magento\Framework\Api\SortOrderBuilder;
+use Magento\Store\Model\Store;
 
 class RRocketProductAttributes
 {
@@ -58,11 +58,11 @@ class RRocketProductAttributes
      */
     public function __construct(
         ProductConfigAttributesRepositoryInterface $repository,
-        FilterBuilder $filterBuilder,
-        SearchCriteriaBuilder $searchCriteriaBuilder,
-        SortOrderBuilder $sortOrderBuilder,
-        AttributeRepositoryInterface $attributeRepository,
-        Config $eavConfig
+        FilterBuilder                              $filterBuilder,
+        SearchCriteriaBuilder                      $searchCriteriaBuilder,
+        SortOrderBuilder                           $sortOrderBuilder,
+        AttributeRepositoryInterface               $attributeRepository,
+        Config                                     $eavConfig
     ) {
         $this->repository = $repository;
         $this->filterBuilder = $filterBuilder;
@@ -96,9 +96,9 @@ class RRocketProductAttributes
                     ->create();
             }
             $filterStore = $this->filterBuilder->setField(ProductConfigAttributesInterface::STORE_ID_LIST)
-                    ->setConditionType('in')
-                    ->setValue(implode(",", $storeList))
-                    ->create();
+                ->setConditionType('in')
+                ->setValue(implode(",", $storeList))
+                ->create();
             $searchCriteria = $this->searchCriteriaBuilder->addFilters([$filterSet, $filterStore])
                 ->setSortOrders(
                     [$sortOrder]
@@ -148,8 +148,9 @@ class RRocketProductAttributes
     }
 
     /**
-     * @param \Magento\Catalog\Model\Product $product
-     * @param $data
+     *
+     * @param $product
+     * @param array $data
      * @param array $storeList
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -163,7 +164,7 @@ class RRocketProductAttributes
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::CONFIGURABLE && $item->getProductJsonBody() === ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL) {
+                if ($item->getProductType() === EnumProductType::CONFIGURABLE && $item->getProductJsonBody() === ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
@@ -219,7 +220,7 @@ class RRocketProductAttributes
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::CONFIGURABLE && $item->getProductJsonBody() === ConfigurableJsonBody::CONFIGURABLE_PRODUCT) {
+                if ($item->getProductType() === EnumProductType::CONFIGURABLE && $item->getProductJsonBody() === ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
@@ -257,7 +258,7 @@ class RRocketProductAttributes
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::SIMPLE && $item->getProductJsonBody() === SimpleJsonBody::SIMPLE_PRODUCT_DETAIL) {
+                if ($item->getProductType() === EnumProductType::SIMPLE && $item->getProductJsonBody() === SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
@@ -309,7 +310,7 @@ class RRocketProductAttributes
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::SIMPLE && $item->getProductJsonBody() === SimpleJsonBody::SIMPLE_PRODUCT_PARAMS) {
+                if ($item->getProductType() === EnumProductType::SIMPLE && $item->getProductJsonBody() === SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);

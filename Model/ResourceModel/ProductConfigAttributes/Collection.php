@@ -3,10 +3,13 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes;
 
+use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes;
+use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
+
 /**
  * Class Collection
  */
-class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection
+class Collection extends AbstractCollection
 {
 
     /**
@@ -16,7 +19,7 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
     {
         $this->_init(
             \Linets\RetailRocket\Model\ProductConfigAttributes::class,
-            \Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes::class
+            ProductConfigAttributes::class
         );
     }
 }

@@ -62,6 +62,19 @@ class Category extends Configuration
     }
 
     /**
+     * Retrieves if current category is blacklisted
+     *
+     * @return bool
+     */
+    public function isBlackListed(): bool
+    {
+        $blackList = $this->getCategoryBlackList();
+        $currentCategory = $this->layerResolver->get()->getCurrentCategory();
+        $pathIds = $currentCategory->getPathIds();
+        return count(array_intersect($pathIds, $blackList)) > 0;
+    }
+
+    /**
      * Get string path for current category
      *
      * @param array $pathIds
@@ -81,18 +94,5 @@ class Category extends Configuration
         }
 
         return implode('/', $categoryPathsNames);
-    }
-
-    /**
-     * Retrieves if current category is blacklisted
-     *
-     * @return bool
-     */
-    public function isBlackListed(): bool
-    {
-        $blackList = $this->getCategoryBlackList();
-        $currentCategory = $this->layerResolver->get()->getCurrentCategory();
-        $pathIds = $currentCategory->getPathIds();
-        return count(array_intersect($pathIds, $blackList)) > 0;
     }
 }
