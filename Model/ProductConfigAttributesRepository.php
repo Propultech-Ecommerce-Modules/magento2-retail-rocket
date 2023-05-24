@@ -19,7 +19,8 @@ use Magento\Framework\Api\SortOrder;
 /**
  * Class ProductConfigAttributesRepository
  */
-class ProductConfigAttributesRepository implements ProductConfigAttributesRepositoryInterface {
+class ProductConfigAttributesRepository implements ProductConfigAttributesRepositoryInterface
+{
 
     /**
      * @var \Linets\RetailRocket\Model\ProductConfigAttributesFactory
@@ -63,7 +64,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
      *
      * @throws CouldNotSaveException
      */
-    public function save(ProductConfigAttributesInterface $object): ProductConfigAttributesInterface {
+    public function save(ProductConfigAttributesInterface $object): ProductConfigAttributesInterface
+    {
         try {
             $this->objectResourceModel->save($object);
         } catch (\Exception $e) {
@@ -76,7 +78,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function getById($id): ProductConfigAttributesInterface {
+    public function getById($id): ProductConfigAttributesInterface
+    {
         $object = $this->objectFactory->create();
         $this->objectResourceModel->load($object, $id);
         if (!$object->getId()) {
@@ -89,7 +92,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function getList(SearchCriteriaInterface $criteria): SearchResultsInterface {
+    public function getList(SearchCriteriaInterface $criteria): SearchResultsInterface
+    {
         $searchResults = $this->searchResultsFactory->create();
         $searchResults->setSearchCriteria($criteria);
         $collection = $this->collectionFactory->create();
@@ -129,7 +133,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function delete(ProductConfigAttributesInterface $object): bool {
+    public function delete(ProductConfigAttributesInterface $object): bool
+    {
         try {
             $this->objectResourceModel->delete($object);
         } catch (\Exception $exception) {
@@ -142,8 +147,8 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function deleteById($id): bool {
+    public function deleteById($id): bool
+    {
         return $this->delete($this->getById($id));
     }
-
 }

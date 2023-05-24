@@ -7,19 +7,22 @@ use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
 use Linets\RetailRocket\Api\Enum\ConfigurableJsonBody;
 use Linets\RetailRocket\Api\Enum\SimpleJsonBody;
 
-class ProductDetailBody extends AbstractSource {
+class ProductDetailBody extends AbstractSource
+{
 
     /**
      * @return array
      */
-    public function getAllOptions(): array {
+    public function getAllOptions(): array
+    {
         return $this->_options = $this->setOptionBody();
     }
 
     /**
      * @return array
      */
-    private function setOptionBody(): array {
+    private function setOptionBody(): array
+    {
         $values = [
             ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL => ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL,
             ConfigurableJsonBody::CONFIGURABLE_PRODUCT => ConfigurableJsonBody::CONFIGURABLE_PRODUCT,
@@ -40,5 +43,4 @@ class ProductDetailBody extends AbstractSource {
 
         return $options;
     }
-
 }

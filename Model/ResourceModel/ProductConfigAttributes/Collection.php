@@ -6,7 +6,8 @@ namespace Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes;
 /**
  * Class Collection
  */
-class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection {
+class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection
+{
 
     /**
      * Init
@@ -18,5 +19,4 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
             \Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes::class
         );
     }
-
 }

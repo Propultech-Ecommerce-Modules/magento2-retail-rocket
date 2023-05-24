@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Builder\RequiredAttributes;
 
-
 use Magento\Catalog\Api\Data\ProductInterface;
 
-class Price {
+class Price
+{
 
     /**
      * @var \Magento\Catalog\Model\Product
@@ -28,7 +28,8 @@ class Price {
     /**
      * @return array
      */
-    public function getData(): array {
+    public function getData(): array
+    {
         $priceData = [
             "price" => 0,
             "finalPrice" => 0,
@@ -64,7 +65,8 @@ class Price {
     /**
      * @return \Magento\Catalog\Model\Product
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -72,7 +74,8 @@ class Price {
      * @param ProductInterface $product
      * @return Price
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
@@ -80,7 +83,8 @@ class Price {
     /**
      * @return string
      */
-    public function getPrice(): string {
+    public function getPrice(): string
+    {
         return $this->price;
     }
 
@@ -88,7 +92,8 @@ class Price {
      * @param string $price
      * @return Price
      */
-    public function setPrice(string $price): self {
+    public function setPrice(string $price): self
+    {
         $this->price = $price;
         return $this;
     }
@@ -96,7 +101,8 @@ class Price {
     /**
      * @return string
      */
-    public function getFinalPrice(): string {
+    public function getFinalPrice(): string
+    {
         return $this->finalPrice;
     }
 
@@ -104,7 +110,8 @@ class Price {
      * @param string $finalPrice
      * @return Price
      */
-    public function setFinalPrice(string $finalPrice): self {
+    public function setFinalPrice(string $finalPrice): self
+    {
         $this->finalPrice = $finalPrice;
         return $this;
     }
@@ -112,7 +119,8 @@ class Price {
     /**
      * @return bool
      */
-    public function isWithDiscount(): bool {
+    public function isWithDiscount(): bool
+    {
         return $this->withDiscount;
     }
 
@@ -120,9 +128,9 @@ class Price {
      * @param bool $withDiscount
      * @return Price
      */
-    public function setWithDiscount(bool $withDiscount): self {
+    public function setWithDiscount(bool $withDiscount): self
+    {
         $this->withDiscount = $withDiscount;
         return $this;
     }
-
 }

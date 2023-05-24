@@ -18,7 +18,8 @@ use Linets\RetailRocket\Model\Builder\RequiredAttributes\Category;
 use Linets\RetailRocket\Model\Builder\RequiredAttributes\Price;
 use Linets\RetailRocket\Model\Builder\RequiredAttributes\Stock;
 
-class ProductSimpleBuilder implements BuilderInterface {
+class ProductSimpleBuilder implements BuilderInterface
+{
 
     /**
      * @var \Magento\Catalog\Model\Product
@@ -100,7 +101,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @throws Exception
      * @throws NoSuchEntityException
      */
-    public function build(): array {
+    public function build(): array
+    {
         $request = [];
 
         if (empty($this->product)) {
@@ -144,7 +146,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @return array
      * @throws Exception
      */
-    private function setSimpleParamsAttributes($rocketAttributes): array {
+    private function setSimpleParamsAttributes($rocketAttributes): array
+    {
         $rocketCustomAttributes = [];
         $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleParamsAttributes($this->product, $rocketAttributes);
         if (!empty($arrayCustomAttributes)) {
@@ -162,7 +165,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @return array
      * @throws Exception
      */
-    private function setCustomSimpleAttributes($rocketAttributes): array {
+    private function setCustomSimpleAttributes($rocketAttributes): array
+    {
         $rocketCustomAttributes = [];
         $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleAttributes($this->product, $rocketAttributes);
         if (!empty($arrayCustomAttributes)) {
@@ -179,7 +183,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param $product
      * @return string
      */
-    private function getMediaBaseUrl($product): string {
+    private function getMediaBaseUrl($product): string
+    {
         $smallImageUrlNew = $this->getCatalogViewImages($product);
         return $smallImageUrlNew;
     }
@@ -188,7 +193,8 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param $product
      * @return string
      */
-    private function getCatalogViewImages($product): string {
+    private function getCatalogViewImages($product): string
+    {
         $image = $this->images->setProduct($product)->getImage();
         return $image->getData('url') ?? "";
     }
@@ -196,7 +202,8 @@ class ProductSimpleBuilder implements BuilderInterface {
     /**
      * @return \Magento\Catalog\Model\Product
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -204,9 +211,9 @@ class ProductSimpleBuilder implements BuilderInterface {
      * @param \Magento\Catalog\Model\Product $product
      * @return ProductSimpleBuilder
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
-
 }

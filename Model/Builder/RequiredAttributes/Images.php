@@ -10,7 +10,8 @@ use Magento\Catalog\Model\Product\Gallery\ImagesConfigFactoryInterface;
 use Magento\Framework\DataObject;
 use Magento\Framework\Data\Collection;
 
-class Images {
+class Images
+{
 
     /**
      * @var ProductInterface
@@ -52,7 +53,8 @@ class Images {
     /**
      * @return DataObject
      */
-    public function getImage(): DataObject {
+    public function getImage(): DataObject
+    {
         $images = $this->getGalleryImages()->getItems();
         $mainImage = array_shift($images);
         return $mainImage;
@@ -61,7 +63,8 @@ class Images {
     /**
      * @return mixed
      */
-    public function getGalleryImages(): Collection {
+    public function getGalleryImages(): Collection
+    {
         $images = $this->product->getMediaGalleryImages();
         if (!$images instanceof \Magento\Framework\Data\Collection) {
             return $images;
@@ -83,7 +86,8 @@ class Images {
     /**
      * @return \Magento\Framework\Data\Collection
      */
-    private function getGalleryImagesConfig(): Collection {
+    private function getGalleryImagesConfig(): Collection
+    {
         $galleryImageConfig = $this->galleryImagesConfigFactory->create($this->galleryImagesConfig);
         return $galleryImageConfig;
     }
@@ -91,7 +95,8 @@ class Images {
     /**
      * @return ProductInterface
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -99,9 +104,9 @@ class Images {
      * @param ProductInterface $product
      * @return Images
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
-
 }

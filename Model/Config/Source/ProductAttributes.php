@@ -6,7 +6,8 @@ namespace Linets\RetailRocket\Model\Config\Source;
 use Magento\Catalog\Model\ResourceModel\Product\Attribute\CollectionFactory;
 use Magento\Framework\Data\OptionSourceInterface;
 
-class ProductAttributes implements OptionSourceInterface {
+class ProductAttributes implements OptionSourceInterface
+{
 
     /**
      * @var CollectionFactory
@@ -27,7 +28,8 @@ class ProductAttributes implements OptionSourceInterface {
     /**
      * @return array
      */
-    public function toOptionArray(): array {
+    public function toOptionArray(): array
+    {
         $options = [];
         $attributes = $this->collectionFactory->create()
             ->addVisibleFilter()
@@ -40,5 +42,4 @@ class ProductAttributes implements OptionSourceInterface {
         }
         return $options;
     }
-
 }

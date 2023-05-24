@@ -6,12 +6,14 @@ namespace Linets\RetailRocket\Block\Adminhtml;
 use Linets\RetailRocket\Block\Adminhtml\GenericButton;
 use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
 
-class SaveButton extends GenericButton implements ButtonProviderInterface {
+class SaveButton extends GenericButton implements ButtonProviderInterface
+{
 
     /**
      * @return array
      */
-    public function getButtonData(): array {
+    public function getButtonData(): array
+    {
         return [
             'label' => __('Save'),
             'class' => 'save primary',
@@ -23,5 +25,4 @@ class SaveButton extends GenericButton implements ButtonProviderInterface {
             'sort_order' => 90,
         ];
     }
-
 }

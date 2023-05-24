@@ -10,7 +10,8 @@ use Magento\Framework\Controller\Result\JsonFactory;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
 use Magento\Framework\Controller\ResultInterface;
 
-class InlineEdit extends Action {
+class InlineEdit extends Action
+{
 
     /**
      * @var JsonFactory
@@ -41,7 +42,8 @@ class InlineEdit extends Action {
     /**
      * @return ResponseInterface|\Magento\Framework\Controller\Result\Json|\Magento\Framework\Controller\ResultInterface
      */
-    public function execute(): ResultInterface {
+    public function execute(): ResultInterface
+    {
         $resultJson = $this->jsonFactory->create();
         $error = false;
         $messages = [];
@@ -70,5 +72,4 @@ class InlineEdit extends Action {
             'error' => $error
         ]);
     }
-
 }

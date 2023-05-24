@@ -6,7 +6,8 @@ namespace Linets\RetailRocket\Model\ResourceModel;
 /**
  * Class ProductConfigAttributes
  */
-class ProductConfigAttributes extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb {
+class ProductConfigAttributes extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
+{
 
     /**
      * Init
@@ -15,5 +16,4 @@ class ProductConfigAttributes extends \Magento\Framework\Model\ResourceModel\Db\
     {
         $this->_init('linets_retail_rocket_attributes', 'rocket_attribute_id');
     }
-
 }

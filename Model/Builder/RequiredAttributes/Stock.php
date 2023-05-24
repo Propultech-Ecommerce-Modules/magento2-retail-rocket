@@ -6,7 +6,8 @@ namespace Linets\RetailRocket\Model\Builder\RequiredAttributes;
 use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Inventory\Model\SourceItem\Command\GetSourceItemsBySku;
 
-class Stock {
+class Stock
+{
 
     /**
      * @var \Magento\Catalog\Model\Product
@@ -34,7 +35,8 @@ class Stock {
     /**
      * @return bool
      */
-    public function getData(): bool {
+    public function getData(): bool
+    {
         $this->checkStockStatus();
         return $this->isStockStatus();
     }
@@ -42,19 +44,20 @@ class Stock {
     /**
      * @return void
      */
-    private function checkStockStatus(): void {
+    private function checkStockStatus(): void
+    {
         $stock = $this->stockData->execute($this->product->getSku());
         /** @var \Magento\Inventory\Model\SourceItem $stockInformation */
         $stockInformation = array_shift($stock);
         $stockStatus = !empty($stockInformation) && $stockInformation->getData("status") ? $stockInformation->getData("status") : 0;
         $this->setStockStatus($stockStatus > 0);
-
     }
 
     /**
      * @return bool
      */
-    public function isStockStatus(): bool {
+    public function isStockStatus(): bool
+    {
         return $this->stockStatus;
     }
 
@@ -62,7 +65,8 @@ class Stock {
      * @param bool $stockStatus
      * @return Stock
      */
-    public function setStockStatus(bool $stockStatus): self {
+    public function setStockStatus(bool $stockStatus): self
+    {
         $this->stockStatus = $stockStatus;
         return $this;
     }
@@ -70,7 +74,8 @@ class Stock {
     /**
      * @return \Magento\Catalog\Model\Product
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -78,9 +83,9 @@ class Stock {
      * @param \Magento\Catalog\Model\Product $product
      * @return Stock
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
-
 }

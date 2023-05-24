@@ -6,13 +6,15 @@ namespace Linets\RetailRocket\Block\Adminhtml;
 use Linets\RetailRocket\Block\Adminhtml\GenericButton;
 use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
 
-class SaveAndApplyButton extends GenericButton implements ButtonProviderInterface {
+class SaveAndApplyButton extends GenericButton implements ButtonProviderInterface
+{
 
     /**
      * @return array
      * @codeCoverageIgnore
      */
-    public function getButtonData(): array {
+    public function getButtonData(): array
+    {
         $data = [
             'label' => __('Save and Apply'),
             'class' => 'save',
@@ -22,5 +24,4 @@ class SaveAndApplyButton extends GenericButton implements ButtonProviderInterfac
 
         return $data;
     }
-
 }

@@ -13,7 +13,8 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Controller\ResultInterface;
 
-class Save extends Action {
+class Save extends Action
+{
 
     /**
      * @var SerializerInterface
@@ -51,7 +52,8 @@ class Save extends Action {
     /**
      * @return ResponseInterface|\Magento\Framework\Controller\Result\Redirect|\Magento\Framework\Controller\ResultInterface
      */
-    public function execute(): ResultInterface {
+    public function execute(): ResultInterface
+    {
         $data = $this->getRequest()->getPostValue();
         $data = $this->prepareData($data);
         $resultRedirect = $this->resultRedirectFactory->create();
@@ -118,12 +120,12 @@ class Save extends Action {
      * @param array $data
      * @return array
      */
-    protected function prepareData(array $data): array {
+    protected function prepareData(array $data): array
+    {
         if (isset($data['rule']['conditions'])) {
             $data['conditions'] = $data['rule']['conditions'];
         }
         unset($data['rule']);
         return $data;
     }
-
 }

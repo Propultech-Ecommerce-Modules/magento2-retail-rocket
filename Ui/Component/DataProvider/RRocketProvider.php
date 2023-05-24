@@ -7,7 +7,8 @@ use Magento\Ui\DataProvider\AbstractDataProvider;
 use Magento\Store\Model\StoreManagerInterface;
 use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
 
-class RRocketProvider extends AbstractDataProvider {
+class RRocketProvider extends AbstractDataProvider
+{
 
     /**
      * @var CollectionFactory
@@ -52,7 +53,8 @@ class RRocketProvider extends AbstractDataProvider {
      * {@inheritdoc}
      * @since 101.0.0
      */
-    public function getData(): array {
+    public function getData(): array
+    {
         if (isset($this->loadedData)) {
             return $this->loadedData;
         }
@@ -65,5 +67,4 @@ class RRocketProvider extends AbstractDataProvider {
 
         return $this->loadedData;
     }
-
 }

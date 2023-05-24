@@ -21,7 +21,8 @@ use Linets\RetailRocket\Model\Builder\RequiredAttributes\Price;
 use Linets\RetailRocket\Model\Builder\RequiredAttributes\Stock;
 use Linets\RetailRocket\Model\Builder\RequiredAttributes\Category;
 
-class ProductConfigurableBuilder implements BuilderInterface {
+class ProductConfigurableBuilder implements BuilderInterface
+{
 
     private const PRODUCT_IMAGE_ID = "product_page_main_image_default";
     private const PRODUCT_IMAGE_ID_FALLBACK = "medium_image_url";
@@ -127,7 +128,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @throws Exception
      * @throws NoSuchEntityException
      */
-    public function build(): array {
+    public function build(): array
+    {
         $request = [];
 
         if (empty($this->product)) {
@@ -171,7 +173,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $product
      * @return string
      */
-    public function getMediaBaseUrl($product): string {
+    public function getMediaBaseUrl($product): string
+    {
         $smallImageUrlNew = $this->getCatalogViewImages($product);
         if (!empty($smallImageUrlNew) && $smallImageUrlNew !== "") {
             return $smallImageUrlNew;
@@ -203,7 +206,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $product
      * @return string
      */
-    private function getCatalogViewImages($product): string {
+    private function getCatalogViewImages($product): string
+    {
         $image = $this->images->setProduct($product)->getImage();
         return $image->getData('url') ?? "";
     }
@@ -212,7 +216,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param array $rocketAttributes
      * @return array
      */
-    private function setChildren(array $rocketAttributes): array {
+    private function setChildren(array $rocketAttributes): array
+    {
         $keys = [];
         $childrenProducts = [];
         $childrenConfigurableAttributes = [];
@@ -282,7 +287,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $childConfigAttributeOption
      * @return int|string
      */
-    private function filterCustomRocketAttributes(array $customRocketAttributes, string $childConfigAttributeOption): string {
+    private function filterCustomRocketAttributes(array $customRocketAttributes, string $childConfigAttributeOption): string
+    {
         $childConfigOptionData = "";
         foreach ($customRocketAttributes as $customAttributeKey => $value) {
             if (in_array($childConfigAttributeOption, $value)) {
@@ -298,7 +304,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $allProducts
      * @return array
      */
-    private function getConfigurableAttributeSwatchData($allProducts): array {
+    private function getConfigurableAttributeSwatchData($allProducts): array
+    {
         if ($this->product && $allProducts) {
             $options = $this->getCustomOptions($allProducts);
             $attributeOptionsData = [];
@@ -327,7 +334,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param $allowedProducts
      * @return array
      */
-    private function getCustomOptions($allowedProducts): array {
+    private function getCustomOptions($allowedProducts): array
+    {
         $options = [];
         $allowAttributes = $this->configurableHelper->getAllowAttributes($this->product);
         foreach ($allowedProducts as $product) {
@@ -347,7 +355,8 @@ class ProductConfigurableBuilder implements BuilderInterface {
     /**
      * @return ProductInterface
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -355,9 +364,9 @@ class ProductConfigurableBuilder implements BuilderInterface {
      * @param ProductInterface $product
      * @return ProductConfigurableBuilder
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
-
 }

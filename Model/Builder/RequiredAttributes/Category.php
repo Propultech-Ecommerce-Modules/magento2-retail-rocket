@@ -11,7 +11,8 @@ use Magento\Catalog\Api\CategoryRepositoryInterface;
 use Magento\Catalog\Api\Data\CategoryInterface;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 
-class Category {
+class Category
+{
 
     /**
      * @var \Magento\Catalog\Model\Product
@@ -56,7 +57,8 @@ class Category {
     /**
      * @return array
      */
-    public function getData(): array {
+    public function getData(): array
+    {
         $categories = [];
         try {
             return $this->getCategoryMainPath();
@@ -69,7 +71,8 @@ class Category {
      * @return array
      * @throws NoSuchEntityException
      */
-    private function getCategoryMainPath(): array {
+    private function getCategoryMainPath(): array
+    {
         $result = [];
         $categoryMain = $this->getCategoriesFullPathName($this->product);
         foreach ($categoryMain as $category) {
@@ -84,7 +87,8 @@ class Category {
      * @param array $categories
      * @return array
      */
-    private function removeToExchangeCategories(array $categories): array {
+    private function removeToExchangeCategories(array $categories): array
+    {
         $filteredCategories = [];
         foreach ($categories as $category) {
             $isDuplicate = false;
@@ -107,7 +111,8 @@ class Category {
      * @param string $category2
      * @return bool
      */
-    private function canExchange(string $category1, string $category2): bool {
+    private function canExchange(string $category1, string $category2): bool
+    {
         $path1 = explode('/', $category1);
         $path2 = explode('/', $category2);
         $path1Length = count($path1);
@@ -130,7 +135,8 @@ class Category {
      * @return array
      * @throws NoSuchEntityException
      */
-    private function removeBlackListedCategories(): array {
+    private function removeBlackListedCategories(): array
+    {
         $productCategoryIds = $this->product->getCategoryIds();
         $blackList = $this->config->getCategoriesBlackListIds();
         $categoryIds = [];
@@ -153,7 +159,8 @@ class Category {
      * @param $blackList
      * @return bool
      */
-    private function hasForbiddenCategory($categoryPath, $blackList): bool {
+    private function hasForbiddenCategory($categoryPath, $blackList): bool
+    {
         $arrayCategoryPathId = explode('/', $categoryPath);
         foreach ($arrayCategoryPathId as $categoryFromPathId) {
             if (in_array($categoryFromPathId, $blackList)) {
@@ -168,7 +175,8 @@ class Category {
      * @return mixed
      * @throws NoSuchEntityException
      */
-    private function getCategoriesFullPathName(): array {
+    private function getCategoriesFullPathName(): array
+    {
         $storeId = $this->storeManager->getStore()->getStoreId();
         $rootCategoryId = $this->storeManager->getStore($storeId)->getRootCategoryId();
         $fullPathCategories = [];
@@ -197,7 +205,8 @@ class Category {
      * @param $rootCategoryId
      * @return array
      */
-    private function retrieveFullPathId(\Magento\Catalog\Model\ResourceModel\Category\Collection $collection, $storeId, $rootCategoryId): array {
+    private function retrieveFullPathId(\Magento\Catalog\Model\ResourceModel\Category\Collection $collection, $storeId, $rootCategoryId): array
+    {
         $categories = [];
         foreach ($collection ?? [] as $productCategory) {
             $pathIds = explode('/', $productCategory->getPath());
@@ -228,7 +237,8 @@ class Category {
      * @param array $categories
      * @return array
      */
-    private function getOnlyDeepestCategories(array $categories): array {
+    private function getOnlyDeepestCategories(array $categories): array
+    {
         $longestPath = [];
         foreach ($categories as $category) {
             $isLongestPath = true;
@@ -250,7 +260,8 @@ class Category {
      * @param $categoryId
      * @return \Magento\Catalog\Api\Data\CategoryInterface|null
      */
-    private function getCategoryById($categoryId): ?CategoryInterface {
+    private function getCategoryById($categoryId): ?CategoryInterface
+    {
         try {
             $category = $this->categoryRepository->get($categoryId);
         } catch (NoSuchEntityException $e) {
@@ -263,7 +274,8 @@ class Category {
     /**
      * @return \Magento\Catalog\Model\Product
      */
-    public function getProduct(): ProductInterface {
+    public function getProduct(): ProductInterface
+    {
         return $this->product;
     }
 
@@ -271,9 +283,9 @@ class Category {
      * @param ProductInterface $product
      * @return Category
      */
-    public function setProduct(ProductInterface $product): self {
+    public function setProduct(ProductInterface $product): self
+    {
         $this->product = $product;
         return $this;
     }
-
 }
