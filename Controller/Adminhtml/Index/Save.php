@@ -82,7 +82,7 @@ class Save extends Action
                 }
                 unset($data['conditions_serialized']);
                 unset($data['actions_serialized']);
-                $data['condition'] = $this->serializer->serialize($data['conditions']);
+                $data['condition'] = $this->serializer->serialize($data['conditions'] ?? '');
                 $model->loadPost($data);
 
                 $attributeData = $data['attribute_id_list'] ?? [];
