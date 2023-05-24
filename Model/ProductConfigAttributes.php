@@ -79,7 +79,7 @@ class ProductConfigAttributes extends AbstractModel implements
     /**
      * @return int|mixed|null
      */
-    public function getRocketAttributeId(): ?int
+    public function getRocketAttributeId(): ?string
     {
         return $this->getData(self::ROCKET_ATTRIBUTE_ID);
     }
