@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Ui\Component\DataProvider;
 
@@ -16,7 +16,7 @@ class RRocketProvider extends AbstractDataProvider {
     /**
      * @var StoreManagerInterface
      */
-    private $storeManager;
+    private StoreManagerInterface $storeManager;
 
     /**
      * RRocketProvider constructor.

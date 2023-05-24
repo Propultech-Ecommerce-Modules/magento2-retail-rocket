@@ -12,33 +12,36 @@ use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
 use Magento\Backend\App\Action;
 use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
 use Magento\Framework\Serialize\SerializerInterface;
+use Linets\RetailRocket\Model\ProductConfigAttributes;
+use Magento\Framework\Controller\ResultInterface;
+use Magento\Backend\Model\View\Result\Page;
 
 class Edit extends Action {
 
     /**
      * @var Registry
      */
-    private $coreRegistry;
+    private Registry $coreRegistry;
     /**
      * @var PageFactory
      */
-    private $resultPageFactory;
+    private PageFactory $resultPageFactory;
     /**
      * @var ProductConfigAttributesRepositoryInterface
      */
-    private $attributesRepository;
+    private ProductConfigAttributesRepositoryInterface $attributesRepository;
     /**
      * @var Session
      */
-    private $session;
+    private Session $session;
     /**
      * @var \Linets\RetailRocket\Model\ProductConfigAttributes
      */
-    private $model;
+    private ProductConfigAttributes $model;
     /**
      * @var SerializerInterface
      */
-    private $serializer;
+    private SerializerInterface $serializer;
 
     /**
      * Edit constructor.
@@ -73,7 +76,7 @@ class Edit extends Action {
      * @throws \Magento\Framework\Exception\LocalizedException
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
-    public function execute() {
+    public function execute(): ResultInterface {
         $resultPage = $this->resultPageFactory->create();
         $id = $this->getRequest()->getParam('id');
 
@@ -116,7 +119,7 @@ class Edit extends Action {
      * @param $resultPage
      * @return mixed
      */
-    protected function initPage($resultPage) {
+    protected function initPage($resultPage): Page {
         $resultPage->setActiveMenu('Linets_RetailRocket::linets_rrocket')
             ->addBreadcrumb(__('Retail Rocket'), __('Attribute'));
 

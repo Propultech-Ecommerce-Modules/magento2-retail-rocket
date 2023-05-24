@@ -1,13 +1,14 @@
 <?php
+declare(strict_types=1);
 
-
-namespace Linets\RetailRocket\Model\Builder;
+namespace Linets\RetailRocket\Model\Builder\RequiredAttributes;
 
 use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Catalog\Model\Product\Image\UrlBuilder;
 use Magento\Framework\App\ObjectManager;
 use Magento\Catalog\Model\Product\Gallery\ImagesConfigFactoryInterface;
 use Magento\Framework\DataObject;
+use Magento\Framework\Data\Collection;
 
 class Images {
 
@@ -60,7 +61,7 @@ class Images {
     /**
      * @return mixed
      */
-    public function getGalleryImages() {
+    public function getGalleryImages(): Collection {
         $images = $this->product->getMediaGalleryImages();
         if (!$images instanceof \Magento\Framework\Data\Collection) {
             return $images;
@@ -82,7 +83,7 @@ class Images {
     /**
      * @return \Magento\Framework\Data\Collection
      */
-    private function getGalleryImagesConfig() {
+    private function getGalleryImagesConfig(): Collection {
         $galleryImageConfig = $this->galleryImagesConfigFactory->create($this->galleryImagesConfig);
         return $galleryImageConfig;
     }

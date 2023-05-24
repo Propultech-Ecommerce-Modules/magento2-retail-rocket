@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Config\Source;
 
@@ -12,14 +12,14 @@ class ProductDetailBody extends AbstractSource {
     /**
      * @return array
      */
-    public function getAllOptions() {
+    public function getAllOptions(): array {
         return $this->_options = $this->setOptionBody();
     }
 
     /**
      * @return array
      */
-    private function setOptionBody() {
+    private function setOptionBody(): array {
         $values = [
             ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL => ConfigurableJsonBody::CONFIGURABLE_PRODUCT_DETAIL,
             ConfigurableJsonBody::CONFIGURABLE_PRODUCT => ConfigurableJsonBody::CONFIGURABLE_PRODUCT,
@@ -37,6 +37,7 @@ class ProductDetailBody extends AbstractSource {
                 ['title' => '', 'value' => '', 'label' => __('-- Please select a key for json body --')]
             );
         }
+
         return $options;
     }
 

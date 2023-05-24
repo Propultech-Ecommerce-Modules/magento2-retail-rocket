@@ -1,0 +1,279 @@
+<?php
+declare(strict_types=1);
+
+namespace Linets\RetailRocket\Model\Builder\RequiredAttributes;
+
+use Magento\Store\Model\StoreManagerInterface;
+use Magento\Catalog\Api\Data\ProductInterface;
+use Magento\Framework\Exception\NoSuchEntityException;
+use Linets\RetailRocket\Model\Config;
+use Magento\Catalog\Api\CategoryRepositoryInterface;
+use Magento\Catalog\Api\Data\CategoryInterface;
+use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
+
+class Category {
+
+    /**
+     * @var \Magento\Catalog\Model\Product
+     */
+    private ?ProductInterface $product = null;
+    /**
+     * @var StoreManagerInterface
+     */
+    private StoreManagerInterface $storeManager;
+    /**
+     * @var Config
+     */
+    private Config $config;
+    /**
+     * @var CategoryRepositoryInterface
+     */
+    private CategoryRepositoryInterface $categoryRepository;
+    /**
+     * @var CategoryCollectionFactory
+     */
+    private CategoryCollectionFactory $categoryCollectionFactory;
+
+    /**
+     * Category constructor.
+     * @param StoreManagerInterface $storeManager
+     * @param Config $config
+     * @param CategoryRepositoryInterface $categoryRepository
+     * @param CategoryCollectionFactory $categoryCollectionFactory
+     */
+    public function __construct(
+        StoreManagerInterface $storeManager,
+        Config $config,
+        CategoryRepositoryInterface $categoryRepository,
+        CategoryCollectionFactory $categoryCollectionFactory
+    ) {
+        $this->storeManager = $storeManager;
+        $this->config = $config;
+        $this->categoryRepository = $categoryRepository;
+        $this->categoryCollectionFactory = $categoryCollectionFactory;
+    }
+
+    /**
+     * @return array
+     */
+    public function getData(): array {
+        $categories = [];
+        try {
+            return $this->getCategoryMainPath();
+        } catch (NoSuchEntityException $e) {
+            return $categories;
+        }
+    }
+
+    /**
+     * @return array
+     * @throws NoSuchEntityException
+     */
+    private function getCategoryMainPath(): array {
+        $result = [];
+        $categoryMain = $this->getCategoriesFullPathName($this->product);
+        foreach ($categoryMain as $category) {
+            $result[] = $category;
+        }
+        $checkResult = $this->removeToExchangeCategories($result);
+
+        return $checkResult;
+    }
+
+    /**
+     * @param array $categories
+     * @return array
+     */
+    private function removeToExchangeCategories(array $categories): array {
+        $filteredCategories = [];
+        foreach ($categories as $category) {
+            $isDuplicate = false;
+            foreach ($filteredCategories as $filteredCategory) {
+                if ($this->canExchange($category, $filteredCategory)) {
+                    $isDuplicate = true;
+                    break;
+                }
+            }
+            if (!$isDuplicate) {
+                $filteredCategories[] = $category;
+            }
+        }
+
+        return $filteredCategories;
+    }
+
+    /**
+     * @param string $category1
+     * @param string $category2
+     * @return bool
+     */
+    private function canExchange(string $category1, string $category2): bool {
+        $path1 = explode('/', $category1);
+        $path2 = explode('/', $category2);
+        $path1Length = count($path1);
+        $path2Length = count($path2);
+        if ($path1Length !== $path2Length) {
+            return false;
+        }
+        sort($path1);
+        sort($path2);
+        for ($i = 0; $i < $path1Length; $i++) {
+            if ($path1[$i] !== $path2[$i]) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * @return array
+     * @throws NoSuchEntityException
+     */
+    private function removeBlackListedCategories(): array {
+        $productCategoryIds = $this->product->getCategoryIds();
+        $blackList = $this->config->getCategoriesBlackListIds();
+        $categoryIds = [];
+        foreach ($productCategoryIds as $categoryId) {
+            if (!in_array($categoryId, $blackList)) {
+                $category = $this->getCategoryById($categoryId);
+                $categoryPath = !empty($category) ? $category->getPath() : null;
+
+                if (empty($categoryPath) || !$this->hasForbiddenCategory($categoryPath, $blackList)) {
+                    $categoryIds[] = $categoryId;
+                }
+            }
+        }
+
+        return $categoryIds;
+    }
+
+    /**
+     * @param $categoryPath
+     * @param $blackList
+     * @return bool
+     */
+    private function hasForbiddenCategory($categoryPath, $blackList): bool {
+        $arrayCategoryPathId = explode('/', $categoryPath);
+        foreach ($arrayCategoryPathId as $categoryFromPathId) {
+            if (in_array($categoryFromPathId, $blackList)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @return mixed
+     * @throws NoSuchEntityException
+     */
+    private function getCategoriesFullPathName(): array {
+        $storeId = $this->storeManager->getStore()->getStoreId();
+        $rootCategoryId = $this->storeManager->getStore($storeId)->getRootCategoryId();
+        $fullPathCategories = [];
+        $categoryIds = $this->removeBlackListedCategories();
+        if (is_array($categoryIds) && count($categoryIds) > 0 && $storeId > 0) {
+            $collection = $this->categoryCollectionFactory->create();
+            $collection->addAttributeToSelect('path')
+                ->addAttributeToFilter('is_active', 1)
+                ->setStoreId($storeId)
+                ->addAttributeToFilter('path', ['like' => "1/{$rootCategoryId}/%"])
+                ->addAttributeToFilter('entity_id', ['in' => $categoryIds])
+                ->addAttributeToSort('level', 'desc');
+
+            // Retrieve full path Id of each product category
+            $fullPathCategories = $this->retrieveFullPathId($collection, $storeId, $rootCategoryId);
+        } else {
+            return [];
+        }
+
+        return $this->getOnlyDeepestCategories($fullPathCategories);
+    }
+
+    /**
+     * @param \Magento\Catalog\Model\ResourceModel\Category\Collection $collection
+     * @param $storeId
+     * @param $rootCategoryId
+     * @return array
+     */
+    private function retrieveFullPathId(\Magento\Catalog\Model\ResourceModel\Category\Collection $collection, $storeId, $rootCategoryId): array {
+        $categories = [];
+        foreach ($collection ?? [] as $productCategory) {
+            $pathIds = explode('/', $productCategory->getPath());
+            array_shift($pathIds);
+            if (is_array($pathIds) && count($pathIds) > 0) {
+                $collectionProductCategories = $this->categoryCollectionFactory->create();
+                $collectionProductCategories->addAttributeToSelect('name')
+                    ->addAttributeToFilter('is_active', 1)
+                    ->setStoreId($storeId)
+                    ->addAttributeToFilter('entity_id', ['in' => $pathIds])
+                    ->addAttributeToFilter('entity_id', ['neq' => $rootCategoryId])
+                    ->addAttributeToSort('level', 'asc');
+
+                // Retrieve full path name of each product category
+                $categoryName = '';
+                foreach ($collectionProductCategories ?? [] as $pathCategories) {
+                    $categoryName .= $pathCategories->getName() . '/';
+                }
+                $categories[] = rtrim($categoryName, '/');
+            }
+        }
+
+        return $categories;
+    }
+
+    /**
+     * It retrieves the deepest category with the same nodes.
+     * @param array $categories
+     * @return array
+     */
+    private function getOnlyDeepestCategories(array $categories): array {
+        $longestPath = [];
+        foreach ($categories as $category) {
+            $isLongestPath = true;
+            foreach ($categories as $compareCategory) {
+                if ($category !== $compareCategory && strpos($compareCategory, $category) === 0) {
+                    $isLongestPath = false;
+                    break;
+                }
+            }
+            if ($isLongestPath) {
+                $longestPath[] = $category;
+            }
+        }
+
+        return $longestPath;
+    }
+
+    /**
+     * @param $categoryId
+     * @return \Magento\Catalog\Api\Data\CategoryInterface|null
+     */
+    private function getCategoryById($categoryId): ?CategoryInterface {
+        try {
+            $category = $this->categoryRepository->get($categoryId);
+        } catch (NoSuchEntityException $e) {
+            $category = null;
+        }
+
+        return $category;
+    }
+
+    /**
+     * @return \Magento\Catalog\Model\Product
+     */
+    public function getProduct(): ProductInterface {
+        return $this->product;
+    }
+
+    /**
+     * @param ProductInterface $product
+     * @return Category
+     */
+    public function setProduct(ProductInterface $product): self {
+        $this->product = $product;
+        return $this;
+    }
+
+}

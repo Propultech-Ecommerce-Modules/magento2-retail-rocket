@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes;
 
@@ -11,7 +11,7 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
     /**
      * Init
      */
-    protected function _construct() // phpcs:ignore PSR2.Methods.MethodDeclaration
+    protected function _construct(): void // phpcs:ignore PSR2.Methods.MethodDeclaration
     {
         $this->_init(
             \Linets\RetailRocket\Model\ProductConfigAttributes::class,

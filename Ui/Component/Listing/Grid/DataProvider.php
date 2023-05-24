@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Ui\Component\Listing\Grid;
 
@@ -13,7 +13,7 @@ class DataProvider extends AbstractDataProvider {
     /**
      * @var RequestInterface $request,
      */
-    private $request;
+    private RequestInterface $request;
 
 
     /**

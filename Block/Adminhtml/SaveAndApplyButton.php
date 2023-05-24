@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Block\Adminhtml;
 
@@ -12,16 +12,14 @@ class SaveAndApplyButton extends GenericButton implements ButtonProviderInterfac
      * @return array
      * @codeCoverageIgnore
      */
-    public function getButtonData() {
-        $data = [];
-        //if ($this->canRender('save_apply')) {
-            $data = [
-                'label' => __('Save and Apply'),
-                'class' => 'save',
-                'on_click' => '',
-                'sort_order' => 80,
-            ];
-        //}
+    public function getButtonData(): array {
+        $data = [
+            'label' => __('Save and Apply'),
+            'class' => 'save',
+            'on_click' => '',
+            'sort_order' => 80,
+        ];
+
         return $data;
     }
 

@@ -7,13 +7,14 @@ use Magento\Backend\App\Action;
 use Magento\Framework\App\ResponseInterface;
 use Magento\Backend\App\Action\Context;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Magento\Framework\Controller\ResultInterface;
 
 class Delete extends Action {
 
     /**
      * @var ProductConfigAttributesRepositoryInterface
      */
-    private $productConfigAttributesRepository;
+    private ProductConfigAttributesRepositoryInterface $productConfigAttributesRepository;
 
     /**
      * Delete constructor.
@@ -28,7 +29,10 @@ class Delete extends Action {
         parent::__construct($context);
     }
 
-    public function execute() {
+    /**
+     * @return ResponseInterface|\Magento\Framework\Controller\Result\Redirect|\Magento\Framework\Controller\ResultInterface
+     */
+    public function execute(): ResultInterface {
         $id = $this->getRequest()->getParam('id');
         $resultRedirect = $this->resultRedirectFactory->create();
         if ($id) {

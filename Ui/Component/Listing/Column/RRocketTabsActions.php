@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Ui\Component\Listing\Column;
@@ -16,7 +15,7 @@ class RRocketTabsActions extends Column {
     /**
      * @var UrlInterface
      */
-    private $urlBuilder;
+    private UrlInterface $urlBuilder;
 
     /**
      * RRocketTabsActions constructor.
@@ -37,7 +36,11 @@ class RRocketTabsActions extends Column {
         parent::__construct($context, $uiComponentFactory, $components, $data);
     }
 
-    public function prepareDataSource(array $dataSource) {
+    /**
+     * @param array $dataSource
+     * @return array
+     */
+    public function prepareDataSource(array $dataSource): array {
         if (isset($dataSource['data']['items'])) {
             foreach ($dataSource['data']['items'] as & $item) {
                 if (isset($item['rocket_attribute_id'])) {

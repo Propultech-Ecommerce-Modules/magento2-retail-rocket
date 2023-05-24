@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model;
 
@@ -10,6 +10,7 @@ use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes as ObjectRes
 use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
 use Magento\Framework\Api\SearchCriteriaInterface;
 use Magento\Framework\Api\SearchResultsInterfaceFactory;
+use Magento\Framework\Api\SearchResultsInterface;
 use Magento\Framework\Exception\CouldNotDeleteException;
 use Magento\Framework\Exception\CouldNotSaveException;
 use Magento\Framework\Exception\NoSuchEntityException;
@@ -62,7 +63,7 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
      *
      * @throws CouldNotSaveException
      */
-    public function save(ProductConfigAttributesInterface $object) {
+    public function save(ProductConfigAttributesInterface $object): ProductConfigAttributesInterface {
         try {
             $this->objectResourceModel->save($object);
         } catch (\Exception $e) {
@@ -75,7 +76,7 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function getById($id) {
+    public function getById($id): ProductConfigAttributesInterface {
         $object = $this->objectFactory->create();
         $this->objectResourceModel->load($object, $id);
         if (!$object->getId()) {
@@ -88,7 +89,7 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function getList(SearchCriteriaInterface $criteria) {
+    public function getList(SearchCriteriaInterface $criteria): SearchResultsInterface {
         $searchResults = $this->searchResultsFactory->create();
         $searchResults->setSearchCriteria($criteria);
         $collection = $this->collectionFactory->create();
@@ -128,7 +129,7 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function delete(ProductConfigAttributesInterface $object) {
+    public function delete(ProductConfigAttributesInterface $object): bool {
         try {
             $this->objectResourceModel->delete($object);
         } catch (\Exception $exception) {
@@ -141,7 +142,7 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function deleteById($id) {
+    public function deleteById($id): bool {
         return $this->delete($this->getById($id));
     }
 
