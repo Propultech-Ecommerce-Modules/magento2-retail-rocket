@@ -1,20 +1,20 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model;
 
-use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Exception;
 use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterface;
-use Linets\RetailRocket\Model\ProductConfigAttributesFactory;
+use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
 use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes as ObjectResourceModel;
 use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
 use Magento\Framework\Api\SearchCriteriaInterface;
+use Magento\Framework\Api\SearchResultsInterface;
 use Magento\Framework\Api\SearchResultsInterfaceFactory;
+use Magento\Framework\Api\SortOrder;
 use Magento\Framework\Exception\CouldNotDeleteException;
 use Magento\Framework\Exception\CouldNotSaveException;
 use Magento\Framework\Exception\NoSuchEntityException;
-use Magento\Framework\Api\SortOrder;
 
 /**
  * Class ProductConfigAttributesRepository
@@ -49,9 +49,9 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
      */
     public function __construct(
         ProductConfigAttributesFactory $objectFactory,
-        ObjectResourceModel $objectResourceModel,
-        CollectionFactory $collectionFactory,
-        SearchResultsInterfaceFactory $searchResultsFactory
+        ObjectResourceModel            $objectResourceModel,
+        CollectionFactory              $collectionFactory,
+        SearchResultsInterfaceFactory  $searchResultsFactory
     ) {
         $this->objectFactory = $objectFactory;
         $this->objectResourceModel = $objectResourceModel;
@@ -64,11 +64,11 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
      *
      * @throws CouldNotSaveException
      */
-    public function save(ProductConfigAttributesInterface $object)
+    public function save(ProductConfigAttributesInterface $object): ProductConfigAttributesInterface
     {
         try {
             $this->objectResourceModel->save($object);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             throw new CouldNotSaveException(__($e->getMessage()));
         }
 
@@ -78,21 +78,7 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function getById($id)
-    {
-        $object = $this->objectFactory->create();
-        $this->objectResourceModel->load($object, $id);
-        if (!$object->getId()) {
-            throw new NoSuchEntityException(__('Object with id "%1" does not exist.', $id));
-        }
-
-        return $object;
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function getList(SearchCriteriaInterface $criteria)
+    public function getList(SearchCriteriaInterface $criteria): SearchResultsInterface
     {
         $searchResults = $this->searchResultsFactory->create();
         $searchResults->setSearchCriteria($criteria);
@@ -133,11 +119,19 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function delete(ProductConfigAttributesInterface $object)
+    public function deleteById($id): bool
+    {
+        return $this->delete($this->getById($id));
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function delete(ProductConfigAttributesInterface $object): bool
     {
         try {
             $this->objectResourceModel->delete($object);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             throw new CouldNotDeleteException(__($exception->getMessage()));
         }
 
@@ -147,8 +141,14 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
     /**
      * @inheritDoc
      */
-    public function deleteById($id)
+    public function getById($id): ProductConfigAttributesInterface
     {
-        return $this->delete($this->getById($id));
+        $object = $this->objectFactory->create();
+        $this->objectResourceModel->load($object, $id);
+        if (!$object->getId()) {
+            throw new NoSuchEntityException(__('Object with id "%1" does not exist.', $id));
+        }
+
+        return $object;
     }
 }

@@ -13,11 +13,12 @@ abstract class GenericButton
     /**
      * @var Registry
      */
-    protected $registry;
+    protected Registry $registry;
+
     /**
      * @var UrlInterface
      */
-    protected $urlBuilder;
+    protected UrlInterface $urlBuilder;
 
     /**
      * GenericButton constructor.
@@ -25,7 +26,7 @@ abstract class GenericButton
      * @param Registry $registry
      */
     public function __construct(
-        Context $context,
+        Context  $context,
         Registry $registry
     ) {
         $this->urlBuilder = $context->getUrlBuilder();
@@ -33,20 +34,22 @@ abstract class GenericButton
     }
 
     /**
-     * @return |null
+     * @return int|null
      */
-    public function getId()
+    public function getId(): ?int
     {
         $tabs = $this->registry->registry('linets_retail_rocket_attributes');
         return $tabs ? $tabs->getRocketAttributeId() : null;
     }
 
     /**
+     * Get full url based on params
+     *
      * @param string $route
      * @param array $params
      * @return string
      */
-    public function getUrl($route = '', $params = [])
+    public function getUrl(string $route = '', array $params = []): string
     {
         return $this->urlBuilder->getUrl($route, $params);
     }

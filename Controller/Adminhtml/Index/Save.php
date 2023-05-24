@@ -3,14 +3,16 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Controller\Adminhtml\Index;
 
+use Exception;
+use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
+use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\ResponseInterface;
-use Magento\Framework\Serialize\SerializerInterface;
-use Magento\Backend\App\Action;
-use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
-use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
-use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Exception\LocalizedException;
+use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Serialize\SerializerInterface;
 
 class Save extends Action
 {
@@ -18,29 +20,29 @@ class Save extends Action
     /**
      * @var SerializerInterface
      */
-    private $serializer;
+    private SerializerInterface $serializer;
     /**
      * @var ProductConfigAttributesRepositoryInterface
      */
-    private $repository;
+    private ProductConfigAttributesRepositoryInterface $repository;
     /**
      * @var ProductConfigAttributesInterfaceFactory
      */
-    private $model;
-
+    private ProductConfigAttributesInterfaceFactory $model;
 
     /**
      * Save constructor.
+     *
      * @param Context $context
      * @param SerializerInterface $serializer
      * @param ProductConfigAttributesRepositoryInterface $repository
      * @param ProductConfigAttributesInterfaceFactory $attributesFactory
      */
     public function __construct(
-        Context $context,
-        SerializerInterface $serializer,
+        Context                                    $context,
+        SerializerInterface                        $serializer,
         ProductConfigAttributesRepositoryInterface $repository,
-        ProductConfigAttributesInterfaceFactory $attributesFactory
+        ProductConfigAttributesInterfaceFactory    $attributesFactory
     ) {
         $this->serializer = $serializer;
         $this->repository = $repository;
@@ -51,7 +53,7 @@ class Save extends Action
     /**
      * @return ResponseInterface|\Magento\Framework\Controller\Result\Redirect|\Magento\Framework\Controller\ResultInterface
      */
-    public function execute()
+    public function execute(): ResultInterface
     {
         $data = $this->getRequest()->getPostValue();
         $data = $this->prepareData($data);
@@ -107,7 +109,7 @@ class Save extends Action
                     '*/*/edit',
                     ['id' => $model->getRocketAttributeId()]
                 );
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 $this->messageManager->addExceptionMessage($e, __('Something went wrong while saving the Product attributes for Retail Rocket.'));
             }
         }
@@ -115,7 +117,11 @@ class Save extends Action
         return $resultRedirect->setPath('*/*/');
     }
 
-    protected function prepareData($data)
+    /**
+     * @param array $data
+     * @return array
+     */
+    protected function prepareData(array $data): array
     {
         if (isset($data['rule']['conditions'])) {
             $data['conditions'] = $data['rule']['conditions'];

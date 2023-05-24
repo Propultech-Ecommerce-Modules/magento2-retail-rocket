@@ -39,6 +39,26 @@ class Config implements ConfigInterface
     }
 
     /**
+     * @inheritdoc
+     */
+    public function getSection(string $group = ''): array
+    {
+        $section = ConfigInterface::XML_CONFIG_PATH_SECTION . (!empty($group) ? $group : '');
+        return (array)$this->scopeConfig->getValue($section);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function isModuleEnabled(): bool
+    {
+        return $this->getConfig(
+            ConfigInterface::XML_CONFIG_PATH_GROUP_GENERAL
+            . ConfigInterface::XML_CONFIG_PATH_MODULE_ENABLED
+        );
+    }
+
+    /**
      * Get Config value by scope
      *
      * @param string $path
@@ -60,21 +80,9 @@ class Config implements ConfigInterface
     /**
      * @inheritdoc
      */
-    public function getSection(string $group = ''): array
+    public function getStore(): StoreInterface
     {
-        $section = ConfigInterface::XML_CONFIG_PATH_SECTION . (!empty($group) ? $group : '');
-        return (array)$this->scopeConfig->getValue($section);
-    }
-
-    /**
-     * @inheritdoc
-     */
-    public function isModuleEnabled(): bool
-    {
-        return $this->getConfig(
-            ConfigInterface::XML_CONFIG_PATH_GROUP_GENERAL
-            . ConfigInterface::XML_CONFIG_PATH_MODULE_ENABLED
-        );
+        return $this->storeManager->getStore();
     }
 
     /**
@@ -233,13 +241,5 @@ class Config implements ConfigInterface
             ConfigInterface::XML_CONFIG_PATH_GROUP_BLOCKS
             . ConfigInterface::XML_CONFIG_PATH_EMPTY_SEARCH
         ) ?? '';
-    }
-
-    /**
-     * @inheritdoc
-     */
-    public function getStore(): StoreInterface
-    {
-        return $this->storeManager->getStore();
     }
 }

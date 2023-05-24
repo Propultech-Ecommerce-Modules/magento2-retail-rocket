@@ -3,11 +3,13 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Controller\Adminhtml\Index;
 
-use Magento\Backend\App\Action;
-use Magento\Framework\App\ResponseInterface;
-use Magento\Backend\App\Action\Context;
-use Magento\Framework\Controller\Result\JsonFactory;
+use Exception;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Magento\Backend\App\Action;
+use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\ResponseInterface;
+use Magento\Framework\Controller\Result\JsonFactory;
+use Magento\Framework\Controller\ResultInterface;
 
 class InlineEdit extends Action
 {
@@ -15,13 +17,12 @@ class InlineEdit extends Action
     /**
      * @var JsonFactory
      */
-    private $jsonFactory;
+    private JsonFactory $jsonFactory;
     /**
      * @var ProductConfigAttributesRepositoryInterface
      */
-    private $repository;
-
-
+    private ProductConfigAttributesRepositoryInterface $repository;
+    
     /**
      * InlineEdit constructor.
      * @param Context $context
@@ -29,8 +30,8 @@ class InlineEdit extends Action
      * @param ProductConfigAttributesRepositoryInterface $repository
      */
     public function __construct(
-        Context $context,
-        JsonFactory $jsonFactory,
+        Context                                    $context,
+        JsonFactory                                $jsonFactory,
         ProductConfigAttributesRepositoryInterface $repository
     ) {
         $this->jsonFactory = $jsonFactory;
@@ -41,7 +42,7 @@ class InlineEdit extends Action
     /**
      * @return ResponseInterface|\Magento\Framework\Controller\Result\Json|\Magento\Framework\Controller\ResultInterface
      */
-    public function execute()
+    public function execute(): ResultInterface
     {
         $resultJson = $this->jsonFactory->create();
         $error = false;
@@ -58,7 +59,7 @@ class InlineEdit extends Action
                         $model = $this->repository->getById($modelId);
                         $model->setData(array_merge($model->getData(), $postItems[$modelId]));
                         $this->repository->save($model);
-                    } catch (\Exception $e) {
+                    } catch (Exception $e) {
                         $messages[] = "[Row Product Attributes ID: {$modelId}]  {$e->getMessage()}";
                         $error = true;
                     }

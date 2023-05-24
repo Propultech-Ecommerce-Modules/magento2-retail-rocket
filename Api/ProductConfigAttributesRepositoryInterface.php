@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Api;
 
@@ -36,13 +36,14 @@ interface ProductConfigAttributesRepositoryInterface
      * Retrieve ProductConfigAttributes which match a specified criteria.
      *
      * @param SearchCriteriaInterface $criteria
+     * @return ProductConfigAttributesInterface[]
      */
     public function getList(SearchCriteriaInterface $criteria);
 
     /**
      * Delete a ProductConfigAttributes
      *
-     * @param SearchCriteriaInterface $object
+     * @param ProductConfigAttributesInterface $object
      * @return bool True if the entity was deleted
      * @throws \Magento\Framework\Exception\NoSuchEntityException If ProductConfigAttributes with the specified ID does not exist.
      * @throws \Magento\Framework\Exception\LocalizedException

@@ -3,15 +3,16 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Controller\Adminhtml\Index;
 
+use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
+use Magento\Backend\App\Action;
+use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\ResponseInterface;
 use Magento\Framework\Controller\ResultFactory;
-use Magento\Backend\App\Action\Context;
+use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Ui\Component\MassAction\Filter;
-use Magento\Backend\App\Action;
-use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
-use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
 
 class MassDelete extends Action
 {
@@ -19,15 +20,15 @@ class MassDelete extends Action
     /**
      * @var Filter
      */
-    private $filter;
+    private Filter $filter;
     /**
      * @var CollectionFactory
      */
-    private $collectionFactory;
+    private CollectionFactory $collectionFactory;
     /**
      * @var ProductConfigAttributesRepositoryInterface
      */
-    private $repository;
+    private ProductConfigAttributesRepositoryInterface $repository;
 
     /**
      * MassDelete constructor.
@@ -37,9 +38,9 @@ class MassDelete extends Action
      * @param ProductConfigAttributesRepositoryInterface $repository
      */
     public function __construct(
-        Context $context,
-        Filter $filter,
-        CollectionFactory $collectionFactory,
+        Context                                    $context,
+        Filter                                     $filter,
+        CollectionFactory                          $collectionFactory,
         ProductConfigAttributesRepositoryInterface $repository
     ) {
         $this->filter = $filter;
@@ -52,7 +53,7 @@ class MassDelete extends Action
      * @return ResponseInterface|\Magento\Framework\Controller\ResultInterface
      * @throws LocalizedException
      */
-    public function execute()
+    public function execute(): ResultInterface
     {
         $collection = $this->filter->getCollection($this->collectionFactory->create());
         $collectionSize = $collection->getSize();

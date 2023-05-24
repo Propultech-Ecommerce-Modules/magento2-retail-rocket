@@ -39,22 +39,6 @@ class Item implements ItemInterface
     /**
      * @inheritdoc
      */
-    public function getQnt(): int
-    {
-        return $this->qnt;
-    }
-
-    /**
-     * @inheritdoc
-     */
-    public function getPrice(): float
-    {
-        return $this->price;
-    }
-
-    /**
-     * @inheritdoc
-     */
     public function setId(int $id)
     {
         $this->id = $id;
@@ -63,9 +47,25 @@ class Item implements ItemInterface
     /**
      * @inheritdoc
      */
+    public function getQnt(): int
+    {
+        return $this->qnt;
+    }
+
+    /**
+     * @inheritdoc
+     */
     public function setQnt(int $qnt)
     {
         $this->qnt = $qnt;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getPrice(): float
+    {
+        return $this->price;
     }
 
     /**

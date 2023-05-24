@@ -117,7 +117,8 @@
 
             <field name="product_json_body">
                 <argument name="data" xsi:type="array">
-                    <item name="options" xsi:type="object">Linets\RetailRocket\Model\Config\Source\ProductDetailBody</item>
+                    <item name="options" xsi:type="object">Linets\RetailRocket\Model\Config\Source\ProductDetailBody
+                    </item>
                     <item name="config" xsi:type="array">
                         <item name="dataType" xsi:type="string">text</item>
                         <item name="label" xsi:type="string" translate="true">Product JSON Body</item>
@@ -134,7 +135,8 @@
 
             <field name="attribute_id_list">
                 <argument name="data" xsi:type="array">
-                    <item name="options" xsi:type="object">Linets\RetailRocket\Model\Config\Source\ProductAttributes</item>
+                    <item name="options" xsi:type="object">Linets\RetailRocket\Model\Config\Source\ProductAttributes
+                    </item>
                     <item name="config" xsi:type="array">
                         <item name="dataType" xsi:type="string">text</item>
                         <item name="label" xsi:type="string" translate="true">Product Attributes</item>

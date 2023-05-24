@@ -23,7 +23,8 @@
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="rocket_attribute_id"/>
         </constraint>
-        <index referenceId="LINETS_RETAIL_ROCKET_ATTRIBUTES_STORE_ID_LIST_ATTRIBUTE_ID_LIST_CUSTOM_ATTRIBUTE_CODE_PRODUCT_TYPE_PRODUCT_JSON_BODY" indexType="fulltext">
+        <index referenceId="LINETS_RETAIL_ROCKET_ATTRIBUTES_STORE_ID_LIST_ATTRIBUTE_ID_LIST_CUSTOM_ATTRIBUTE_CODE_PRODUCT_TYPE_PRODUCT_JSON_BODY"
+            indexType="fulltext">
             <column name="store_id_list"/>
             <column name="attribute_id_list"/>
             <column name="custom_attribute_code"/>

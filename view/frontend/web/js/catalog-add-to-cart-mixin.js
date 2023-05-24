@@ -27,7 +27,7 @@ define([
                 return;
             }
             productId = product.value;
-            swatches = $('.swatch-opt-' + productId+',#product_addtocart_form .swatch-opt');
+            swatches = $('.swatch-opt-' + productId + ',#product_addtocart_form .swatch-opt');
 
             if (swatches.length === 0) {
                 rrApi.addToBasket(productId);
@@ -39,7 +39,7 @@ define([
 
     $('form[data-role=tocart-form] button.tocart').on('click', (event) => {
         let $form = $(event.target).parents('form');
-        if($form.data().hasOwnProperty('mageProductValidate')) {
+        if ($form.data().hasOwnProperty('mageProductValidate')) {
             return;
         }
         catalogAddToCartWidgetMixin.addToBasket($form);

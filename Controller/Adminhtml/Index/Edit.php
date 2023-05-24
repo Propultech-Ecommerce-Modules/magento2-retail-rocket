@@ -3,15 +3,18 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Controller\Adminhtml\Index;
 
+use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
+use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Linets\RetailRocket\Model\ProductConfigAttributes;
+use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Backend\Model\Session;
+use Magento\Backend\Model\View\Result\Page;
 use Magento\Framework\App\ResponseInterface;
+use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Registry;
-use Magento\Framework\View\Result\PageFactory;
-use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
-use Magento\Backend\App\Action;
-use Linets\RetailRocket\Api\Data\ProductConfigAttributesInterfaceFactory;
 use Magento\Framework\Serialize\SerializerInterface;
+use Magento\Framework\View\Result\PageFactory;
 
 class Edit extends Action
 {
@@ -19,30 +22,36 @@ class Edit extends Action
     /**
      * @var Registry
      */
-    private $coreRegistry;
+    private Registry $coreRegistry;
+
     /**
      * @var PageFactory
      */
-    private $resultPageFactory;
+    private PageFactory $resultPageFactory;
+
     /**
      * @var ProductConfigAttributesRepositoryInterface
      */
-    private $attributesRepository;
+    private ProductConfigAttributesRepositoryInterface $attributesRepository;
+
     /**
      * @var Session
      */
-    private $session;
+    private Session $session;
+
     /**
      * @var \Linets\RetailRocket\Model\ProductConfigAttributes
      */
-    private $model;
+    private ProductConfigAttributes $model;
+
     /**
      * @var SerializerInterface
      */
-    private $serializer;
+    private SerializerInterface $serializer;
 
     /**
      * Edit constructor.
+     *
      * @param Context $context
      * @param Registry $coreRegistry
      * @param PageFactory $resultPageFactory
@@ -52,13 +61,13 @@ class Edit extends Action
      * @param ProductConfigAttributesInterfaceFactory $attributesInterfaceFactory
      */
     public function __construct(
-        Context $context,
-        Registry $coreRegistry,
-        PageFactory $resultPageFactory,
+        Context                                    $context,
+        Registry                                   $coreRegistry,
+        PageFactory                                $resultPageFactory,
         ProductConfigAttributesRepositoryInterface $attributesRepository,
-        Session $session,
-        SerializerInterface $serializer,
-        ProductConfigAttributesInterfaceFactory $attributesInterfaceFactory
+        Session                                    $session,
+        SerializerInterface                        $serializer,
+        ProductConfigAttributesInterfaceFactory    $attributesInterfaceFactory
     ) {
         $this->coreRegistry = $coreRegistry;
         $this->resultPageFactory = $resultPageFactory;
@@ -70,11 +79,11 @@ class Edit extends Action
     }
 
     /**
-     * @return ResponseInterface|\Magento\Framework\Controller\Result\Redirect|\Magento\Framework\Controller\ResultInterface|\Magento\Framework\View\Result\Page
+     * @inheritdoc
      * @throws \Magento\Framework\Exception\LocalizedException
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
-    public function execute()
+    public function execute(): ResultInterface
     {
         $resultPage = $this->resultPageFactory->create();
         $id = $this->getRequest()->getParam('id');
@@ -118,7 +127,7 @@ class Edit extends Action
      * @param $resultPage
      * @return mixed
      */
-    protected function initPage($resultPage)
+    protected function initPage($resultPage): Page
     {
         $resultPage->setActiveMenu('Linets_RetailRocket::linets_rrocket')
             ->addBreadcrumb(__('Retail Rocket'), __('Attribute'));

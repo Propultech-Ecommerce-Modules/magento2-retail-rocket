@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Config\Source;
@@ -15,9 +14,9 @@ class ProductTypes extends AbstractSource
      */
     private TypeFactory $productTypeFactory;
 
+
     /**
      * ProductTypes constructor.
-     *
      * @param TypeFactory $productTypeFactory
      */
     public function __construct(
@@ -27,19 +26,17 @@ class ProductTypes extends AbstractSource
     }
 
     /**
-     *
      * @return array
      */
-    public function getAllOptions()
+    public function getAllOptions(): array
     {
-        return $this->_options = $this->productTypesToOptions();
+        return $this->_options = $this->ProductTypesToOptions();
     }
 
     /**
-     *
      * @return array
      */
-    private function productTypesToOptions(): array
+    private function ProductTypesToOptions(): array
     {
         $productTypeCollection = $this->productTypeFactory->create();
         $values = $productTypeCollection->getOptionArray();
@@ -54,6 +51,7 @@ class ProductTypes extends AbstractSource
                 ['title' => '', 'value' => '', 'label' => __('-- Please select a product type --')]
             );
         }
+
         return $options;
     }
 }

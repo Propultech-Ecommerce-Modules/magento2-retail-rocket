@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Config\Source;
@@ -13,7 +12,7 @@ class ProductAttributes implements OptionSourceInterface
     /**
      * @var CollectionFactory
      */
-    private $collectionFactory;
+    private CollectionFactory $collectionFactory;
 
 
     /**
@@ -29,7 +28,7 @@ class ProductAttributes implements OptionSourceInterface
     /**
      * @return array
      */
-    public function toOptionArray()
+    public function toOptionArray(): array
     {
         $options = [];
         $attributes = $this->collectionFactory->create()

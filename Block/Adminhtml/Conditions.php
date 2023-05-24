@@ -3,10 +3,15 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Block\Adminhtml;
 
+use Magento\Backend\Block\Template\Context;
 use Magento\Backend\Block\Widget\Form\Generic;
 use Magento\Backend\Block\Widget\Form\Renderer\Fieldset;
-use Magento\Ui\Component\Layout\Tabs\TabInterface;
+use Magento\Framework\Data\Form;
+use Magento\Framework\Data\FormFactory;
+use Magento\Framework\Phrase;
+use Magento\Framework\Registry;
 use Magento\Rule\Model\Condition\AbstractCondition;
+use Magento\Ui\Component\Layout\Tabs\TabInterface;
 
 class Conditions extends Generic implements TabInterface
 {
@@ -14,12 +19,12 @@ class Conditions extends Generic implements TabInterface
     /**
      * @var Fieldset
      */
-    protected $_rendererFieldset;
+    protected Fieldset $_rendererFieldset;
 
     /**
      * @var \Magento\Rule\Block\Conditions
      */
-    protected $_conditions;
+    protected \Magento\Rule\Block\Conditions $_conditions;
 
     /**
      * @param \Magento\Backend\Block\Template\Context $context
@@ -30,12 +35,12 @@ class Conditions extends Generic implements TabInterface
      * @param array $data
      */
     public function __construct(
-        \Magento\Backend\Block\Template\Context $context,
-        \Magento\Framework\Registry $registry,
-        \Magento\Framework\Data\FormFactory $formFactory,
-        \Magento\Rule\Block\Conditions $conditions,
-        Fieldset $rendererFieldset,
-        array $data = []
+        Context $context,
+        Registry             $registry,
+        FormFactory     $formFactory,
+        \Magento\Rule\Block\Conditions          $conditions,
+        Fieldset                                $rendererFieldset,
+        array                                   $data = []
     ) {
         $this->_rendererFieldset = $rendererFieldset;
         $this->_conditions = $conditions;
@@ -43,78 +48,33 @@ class Conditions extends Generic implements TabInterface
     }
 
     /**
-     * Prepare content for tab
-     *
-     * @return \Magento\Framework\Phrase
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
-    public function getTabLabel()
+    public function getTabLabel(): Phrase
     {
         return __('Conditions');
     }
 
     /**
-     * Prepare title for tab
-     *
-     * @return \Magento\Framework\Phrase
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
-    public function getTabTitle()
+    public function getTabTitle(): Phrase
     {
         return __('Conditions');
     }
 
     /**
-     * Returns status flag about this tab can be shown or not
-     *
-     * @return bool
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
-     * Returns status flag about this tab hidden or not
-     *
-     * @return bool
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
-    public function isHidden()
-    {
-        return false;
-    }
-
-    /**
-     * Tab class getter
-     *
-     * @return string
-     * @codeCoverageIgnore
-     */
-    public function getTabClass()
-    {
-        return null;
-    }
-
-    /**
-     * Return URL link to Tab content
-     *
-     * @return string
-     * @codeCoverageIgnore
-     */
-    public function getTabUrl()
-    {
-        return null;
-    }
-
-    /**
-     * Tab should be loaded trough Ajax call
-     *
-     * @return bool
-     * @codeCoverageIgnore
-     */
-    public function isAjaxLoaded()
+    public function isHidden(): bool
     {
         return false;
     }
@@ -122,7 +82,31 @@ class Conditions extends Generic implements TabInterface
     /**
      * @inheritdoc
      */
-    protected function _prepareForm()
+    public function getTabClass(): ?string
+    {
+        return null;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getTabUrl(): ?string
+    {
+        return null;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function isAjaxLoaded(): bool
+    {
+        return false;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    protected function _prepareForm(): Generic
     {
         $model = $this->_coreRegistry->registry('linets_retail_rocket_attributes');
 
@@ -142,7 +126,7 @@ class Conditions extends Generic implements TabInterface
      * @return \Magento\Framework\Data\Form
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    protected function addTabToForm($model, $fieldsetId = 'conditions_fieldset', $formName = 'retail_rocket_attributes_form')
+    protected function addTabToForm($model, $fieldsetId = 'conditions_fieldset', $formName = 'retail_rocket_attributes_form'): Form
     {
         /** @var \Magento\Framework\Data\Form $form */
         $form = $this->_formFactory->create();
@@ -157,7 +141,7 @@ class Conditions extends Generic implements TabInterface
 
         $renderer = $this->getLayout()->createBlock(Fieldset::class);
         $renderer->setTemplate('Magento_CatalogRule::promo/fieldset.phtml')
-        //$renderer = $this->_rendererFieldset->setTemplate('Magento_CatalogRule::promo/fieldset.phtml')
+            //$renderer = $this->_rendererFieldset->setTemplate('Magento_CatalogRule::promo/fieldset.phtml')
             ->setNewChildUrl($newChildUrl)
             ->setFieldSetId($conditionsFieldSetId);
 
@@ -193,7 +177,7 @@ class Conditions extends Generic implements TabInterface
      * @param string $jsFormName
      * @return void
      */
-    private function setConditionFormName(AbstractCondition $conditions, $formName, $jsFormName)
+    private function setConditionFormName(AbstractCondition $conditions, $formName, $jsFormName): void
     {
         $conditions->setFormName($formName);
         $conditions->setJsFormObject($jsFormName);

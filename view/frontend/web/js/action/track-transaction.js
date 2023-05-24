@@ -13,7 +13,7 @@ define(
         return function (serviceUrl) {
             let headers = {}, redirectURL = '';
             return storage.get(
-                serviceUrl,true, 'application/json', headers
+                serviceUrl, true, 'application/json', headers
             ).done((order) => {
                 (window["rrApiOnReady"] = window["rrApiOnReady"] || []).push(function () {
                     try {

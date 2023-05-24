@@ -1,12 +1,11 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Ui\Component\DataProvider;
 
-use Magento\Ui\DataProvider\AbstractDataProvider;
-use Magento\Store\Model\StoreManagerInterface;
 use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\CollectionFactory;
+use Magento\Store\Model\StoreManagerInterface;
+use Magento\Ui\DataProvider\AbstractDataProvider;
 
 class RRocketProvider extends AbstractDataProvider
 {
@@ -18,7 +17,7 @@ class RRocketProvider extends AbstractDataProvider
     /**
      * @var StoreManagerInterface
      */
-    private $storeManager;
+    private StoreManagerInterface $storeManager;
 
     /**
      * RRocketProvider constructor.

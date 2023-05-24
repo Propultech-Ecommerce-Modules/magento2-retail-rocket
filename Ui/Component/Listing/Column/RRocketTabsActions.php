@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Linets\RetailRocket\Ui\Component\Listing\Column;
@@ -12,12 +11,12 @@ use Magento\Ui\Component\Listing\Columns\Column;
 class RRocketTabsActions extends Column
 {
 
-    const URL_PATH_EDIT = 'retailrocket/index/edit';
-    const URL_PATH_DELETE = 'retailrocket/index/delete';
+    public const URL_PATH_EDIT = 'retailrocket/index/edit';
+    public const URL_PATH_DELETE = 'retailrocket/index/delete';
     /**
      * @var UrlInterface
      */
-    private $urlBuilder;
+    private UrlInterface $urlBuilder;
 
     /**
      * RRocketTabsActions constructor.
@@ -28,17 +27,21 @@ class RRocketTabsActions extends Column
      * @param array $data
      */
     public function __construct(
-        ContextInterface $context,
+        ContextInterface   $context,
         UiComponentFactory $uiComponentFactory,
-        UrlInterface $urlBuilder,
-        array $components = [],
-        array $data = []
+        UrlInterface       $urlBuilder,
+        array              $components = [],
+        array              $data = []
     ) {
         $this->urlBuilder = $urlBuilder;
         parent::__construct($context, $uiComponentFactory, $components, $data);
     }
 
-    public function prepareDataSource(array $dataSource)
+    /**
+     * @param array $dataSource
+     * @return array
+     */
+    public function prepareDataSource(array $dataSource): array
     {
         if (isset($dataSource['data']['items'])) {
             foreach ($dataSource['data']['items'] as & $item) {

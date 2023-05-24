@@ -1,19 +1,20 @@
 <?php
+declare(strict_types=1);
 
-
-namespace Linets\RetailRocket\Model\Builder;
+namespace Linets\RetailRocket\Model\Builder\RequiredAttributes;
 
 use Magento\Catalog\Api\Data\ProductInterface;
+use Magento\Catalog\Model\Product\Gallery\ImagesConfigFactoryInterface;
 use Magento\Catalog\Model\Product\Image\UrlBuilder;
 use Magento\Framework\App\ObjectManager;
-use Magento\Catalog\Model\Product\Gallery\ImagesConfigFactoryInterface;
+use Magento\Framework\Data\Collection;
 use Magento\Framework\DataObject;
 
 class Images
 {
 
     /**
-     * @var ProductInterface
+     * @var ProductInterface|null
      */
     private ?ProductInterface $product = null;
 
@@ -40,8 +41,8 @@ class Images
      */
     public function __construct(
         ImagesConfigFactoryInterface $imagesConfigFactory = null,
-        UrlBuilder $urlBuilder = null,
-        array $galleryImagesConfig = []
+        UrlBuilder                   $urlBuilder = null,
+        array                        $galleryImagesConfig = []
     ) {
         $this->galleryImagesConfigFactory = $imagesConfigFactory ?: ObjectManager::getInstance()
             ->get(ImagesConfigFactoryInterface::class);
@@ -55,17 +56,16 @@ class Images
     public function getImage(): DataObject
     {
         $images = $this->getGalleryImages()->getItems();
-        $mainImage = array_shift($images);
-        return $mainImage;
+        return array_shift($images);
     }
 
     /**
      * @return mixed
      */
-    public function getGalleryImages()
+    public function getGalleryImages(): Collection
     {
         $images = $this->product->getMediaGalleryImages();
-        if (!$images instanceof \Magento\Framework\Data\Collection) {
+        if (!$images instanceof Collection) {
             return $images;
         }
 
@@ -85,10 +85,9 @@ class Images
     /**
      * @return \Magento\Framework\Data\Collection
      */
-    private function getGalleryImagesConfig()
+    private function getGalleryImagesConfig(): Collection
     {
-        $galleryImageConfig = $this->galleryImagesConfigFactory->create($this->galleryImagesConfig);
-        return $galleryImageConfig;
+        return $this->galleryImagesConfigFactory->create($this->galleryImagesConfig);
     }
 
     /**

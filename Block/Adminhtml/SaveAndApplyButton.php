@@ -1,29 +1,23 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Block\Adminhtml;
 
-use Linets\RetailRocket\Block\Adminhtml\GenericButton;
 use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
 
 class SaveAndApplyButton extends GenericButton implements ButtonProviderInterface
 {
 
     /**
-     * @return array
-     * @codeCoverageIgnore
+     * @inheritdoc
      */
-    public function getButtonData()
+    public function getButtonData(): array
     {
-        $data = [];
-        //if ($this->canRender('save_apply')) {
-            $data = [
-                'label' => __('Save and Apply'),
-                'class' => 'save',
-                'on_click' => '',
-                'sort_order' => 80,
-            ];
-        //}
-            return $data;
+        return [
+            'label' => __('Save and Apply'),
+            'class' => 'save',
+            'on_click' => '',
+            'sort_order' => 80,
+        ];
     }
 }

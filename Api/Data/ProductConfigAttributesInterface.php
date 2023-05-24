@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Linets\RetailRocket\Api\Data;
 
@@ -29,7 +29,7 @@ interface ProductConfigAttributesInterface
      *
      * @return int|null
      */
-    public function getRocketAttributeId();
+    public function getRocketAttributeId(): ?int;
 
     /**
      * Set id of the rocket attribute.
@@ -44,7 +44,7 @@ interface ProductConfigAttributesInterface
      *
      * @return string
      */
-    public function getStoreIdList();
+    public function getStoreIdList(): ?string;
 
     /**
      * Set a list of store id.
@@ -59,7 +59,7 @@ interface ProductConfigAttributesInterface
      *
      * @return string
      */
-    public function getAttributeIdList();
+    public function getAttributeIdList(): ?string;
 
     /**
      * Set a list of product attributes IDs.
@@ -74,7 +74,7 @@ interface ProductConfigAttributesInterface
      *
      * @return string
      */
-    public function getCustomAttributeCode();
+    public function getCustomAttributeCode(): ?string;
 
     /**
      * Set a key string for a product attribute.
@@ -89,7 +89,7 @@ interface ProductConfigAttributesInterface
      *
      * @return string
      */
-    public function getProductType();
+    public function getProductType(): ?string;
 
     /**
      * Set a code string for a product type.
@@ -104,7 +104,7 @@ interface ProductConfigAttributesInterface
      *
      * @return string
      */
-    public function getProductJsonBody();
+    public function getProductJsonBody(): ?string;
 
     /**
      * Set a key string for a product in the JSON body.
@@ -119,7 +119,7 @@ interface ProductConfigAttributesInterface
      *
      * @return string
      */
-    public function getConditionsSerialized();
+    public function getConditionsSerialized(): ?string;
 
     /**
      * Set conditions for product attributes.
@@ -134,7 +134,7 @@ interface ProductConfigAttributesInterface
      *
      * @return string
      */
-    public function getCreatedAt();
+    public function getCreatedAt(): ?string;
 
     /**
      * Set the date the row is created
@@ -149,7 +149,7 @@ interface ProductConfigAttributesInterface
      *
      * @return string Updated-at timestamp.
      */
-    public function getUpdatedAt();
+    public function getUpdatedAt(): ?string;
 
     /**
      * Set the last update date and time.

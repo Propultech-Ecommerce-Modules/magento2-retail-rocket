@@ -10,5 +10,10 @@ namespace Linets\RetailRocket\Model\Builder;
 interface BuilderInterface
 {
 
+    /**
+     * Builds product and returns array using Retail Rocket format
+     *
+     * @return array
+     */
     public function build(): array;
 }

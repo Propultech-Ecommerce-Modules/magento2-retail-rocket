@@ -39,22 +39,6 @@ class TransactionResult implements TransactionResultInterface
     /**
      * @inheritdoc
      */
-    public function getIncrementId(): string
-    {
-        return $this->incrementId;
-    }
-
-    /**
-     * @inheritdoc
-     */
-    public function getItems()
-    {
-        return $this->items;
-    }
-
-    /**
-     * @inheritdoc
-     */
     public function setEmail(string $email)
     {
         $this->email = $email;
@@ -63,9 +47,25 @@ class TransactionResult implements TransactionResultInterface
     /**
      * @inheritdoc
      */
+    public function getIncrementId(): string
+    {
+        return $this->incrementId;
+    }
+
+    /**
+     * @inheritdoc
+     */
     public function setIncrementId(string $incrementId)
     {
         $this->incrementId = $incrementId;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getItems()
+    {
+        return $this->items;
     }
 
     /**
