@@ -153,7 +153,7 @@ class ProductConfigurableBuilder implements BuilderInterface
         $configurablePrices = $this->priceInformation->setProduct($this->getProduct())->getData();
         $childrenProducts = $this->setChildren($rocketAttributes);
         $request[ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL] = [
-            "group_id" => $this->product->getEntityId(),
+            "groupId" => $this->product->getEntityId(),
             "name" => $this->escaper->escapeHtml($this->product->getName()),
             "price" => $configurablePrices["withDiscount"] ?
                 $configurablePrices["finalPrice"] : $configurablePrices["price"],
