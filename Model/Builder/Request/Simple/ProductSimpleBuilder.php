@@ -131,8 +131,8 @@ class ProductSimpleBuilder implements BuilderInterface
             "url" => $this->product->isVisibleInSiteVisibility() ? $this->product->getProductUrl() : null,
             "isAvailable" => $this->stockData->setProduct($this->product)->getData(),
             "categoryPaths" => $this->categoryPaths->setProduct($this->product)->getData(),
-            "description" => !empty($this->product->getShortDescription()) ?
-                $this->escaper->escapeHtml($this->product->getShortDescription()) : "",
+            "description" => !empty($this->product->getDescription()) ?
+                $this->escaper->escapeHtml($this->product->getDescription()) : "",
             "oldPrice" => $simplePrices["price"],
         ];
 
