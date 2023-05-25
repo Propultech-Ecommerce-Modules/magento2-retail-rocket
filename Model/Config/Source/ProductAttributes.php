@@ -33,7 +33,8 @@ class ProductAttributes implements OptionSourceInterface
         $options = [];
         $attributes = $this->collectionFactory->create()
             ->addVisibleFilter()
-            ->addFieldToFilter('is_user_defined', 1);
+            ->addFieldToFilter('is_user_defined', 1)
+            ->setOrder('frontend_label', 'asc');
         foreach ($attributes ?? [] as $attribute) {
             $options[] = [
                 'value' => $attribute->getAttributeId(),
