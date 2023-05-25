@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">
+                retail_rocket_attributes_listing.retail_rocket_attributes_listing_data_source
+            </item>
+        </item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="add">
+                <url path="*/*/new"/>
+                <class>primary</class>
+                <label translate="true">Add New Retail Rocket Product Attribute</label>
+            </button>
+        </buttons>
+        <spinner>retail_rocket_attributes_columns</spinner>
+        <deps>
+            <dep>retail_rocket_attributes_listing.retail_rocket_attributes_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="retail_rocket_attributes_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <filterUrlParams>
+                <param name="id">*</param>
+            </filterUrlParams>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">rocket_attribute_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <dataProvider class="Linets\RetailRocket\Ui\Component\Listing\Grid\DataProvider"
+                      name="retail_rocket_attributes_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>rocket_attribute_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filterSearch name="rocket_attribute_id"/>
+        <filters name="listing_filters">
+            <settings>
+                <storageConfig>
+                    <param name="provider" xsi:type="string">
+                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.bookmarks
+                    </param>
+                    <param name="namespace" xsi:type="string">current.filters</param>
+                </storageConfig>
+                <childDefaults>
+                    <param name="provider" xsi:type="string">
+                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.listing_filters
+                    </param>
+                    <param name="imports" xsi:type="array">
+                        <item name="visible" xsi:type="string">
+                            retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.bookmarks:current.columns.${ $.index }.visible
+                        </item>
+                    </param>
+                </childDefaults>
+            </settings>
+        </filters>
+        <massaction name="listing_massaction">
+            <action name="delete">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="isAjax" xsi:type="boolean">true</item>
+                    </item>
+                </argument>
+                <settings>
+                    <url path="retailrocket/index/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                    <confirm>
+                        <message translate="true">Are you sure to delete selected rows?</message>
+                        <title translate="true">Delete items</title>
+                    </confirm>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="retail_rocket_attributes_columns">
+        <settings>
+            <editorConfig>
+                <param name="clientConfig" xsi:type="array">
+                    <item name="saveUrl" xsi:type="url" path="retailrocket/index/inlineEdit"/>
+                    <item name="validateBeforeSave" xsi:type="boolean">false</item>
+                </param>
+                <param name="indexField" xsi:type="string">rocket_attribute_id</param>
+                <param name="enabled" xsi:type="boolean">true</param>
+                <param name="selectProvider" xsi:type="string">
+                    retail_rocket_attributes_listing.retail_rocket_attributes_listing.retail_rocket_attributes_columns.ids
+                </param>
+            </editorConfig>
+            <childDefaults>
+                <param name="fieldAction" xsi:type="array">
+                    <item name="provider" xsi:type="string">
+                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.retail_rocket_attributes_columns_editor
+                    </item>
+                    <item name="target" xsi:type="string">startEdit</item>
+                    <item name="params" xsi:type="array">
+                        <item name="0" xsi:type="string">${ $.$data.rowIndex }</item>
+                        <item name="1" xsi:type="boolean">true</item>
+                    </item>
+                </param>
+            </childDefaults>
+        </settings>
+        <selectionsColumn name="ids" sortOrder="10">
+            <settings>
+                <indexField>rocket_attribute_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="rocket_attribute_id" sortOrder="20">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">ID</label>
+            </settings>
+        </column>
+        <column name="store_id_list" component="Magento_Ui/js/grid/columns/select" sortOrder="30">
+            <settings>
+                <filter>select</filter>
+                <options class="Linets\RetailRocket\Model\Config\Source\StoreList"/>
+                <dataType>select</dataType>
+                <label translate="true">Stores</label>
+            </settings>
+        </column>
+        <column name="attribute_id_list" sortOrder="40">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Product Attribute List</label>
+            </settings>
+        </column>
+        <column name="custom_attribute_code" sortOrder="50">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Custom Attribute Code</label>
+            </settings>
+        </column>
+        <column name="product_type" sortOrder="60">
+            <settings>
+                <filter>select</filter>
+                <options class="Linets\RetailRocket\Model\Config\Source\ProductTypes"/>
+                <dataType>select</dataType>
+                <label translate="true">Product Type</label>
+            </settings>
+        </column>
+        <column name="product_json_body" sortOrder="70">
+            <settings>
+                <filter>select</filter>
+                <options class="Linets\RetailRocket\Model\Config\Source\ProductDetailBody"/>
+                <dataType>select</dataType>
+                <label translate="true">Product JSON body</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="Linets\RetailRocket\Ui\Component\Listing\Column\RRocketTabsActions">
+            <settings>
+                <indexField>rocket_attribute_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

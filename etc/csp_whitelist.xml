@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+  ~ Copyright (c) Linets 2023.
+  ~ @author Jhonny Negrin <jnegrin@linets.cl>
+  -->
+
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="retail_rocket_script1" type="host">retailrocket.net</value>
+                <value id="retail_rocket_script2" type="host">*.retailrocket.net</value>
+                <value id="retail_rocket_script3" type="host">https://tracking.retailrocket.net</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="retail_rocket_frame1" type="host">retailrocket.net</value>
+                <value id="retail_rocket_frame2" type="host">*.retailrocket.net</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="retail_rocket_connect1" type="host">retailrocket.net</value>
+                <value id="retail_rocket_connect2" type="host">*.retailrocket.net</value>
+            </values>
+        </policy>
+        <policy id="form-action">
+            <values>
+                <value id="retail_rocket_form1" type="host">retailrocket.net</value>
+                <value id="retail_rocket_form2" type="host">*.retailrocket.net</value>
+            </values>
+        </policy>
+        <policy id="style-src">
+            <values>
+                <value id="retail_rocket_style1" type="host">retailrocket.ne</value>
+                <value id="retail_rocket_style2" type="host">*.retailrocket.ne</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

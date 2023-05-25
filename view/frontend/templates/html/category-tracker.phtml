@@ -1,0 +1,26 @@
+<?php
+/*
+ * Copyright (c) Linets 2023.
+ * @author Jhonny Negrin <jnegrin@linets.cl>
+ */
+
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Linets\RetailRocket\ViewModel\DataLayer\Category $category
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ */
+
+$category = $block->getCategory();
+?>
+
+<?php if (!$category->isBlackListed()): ?>
+    <?php $scriptString = <<<script
+    (window["rrApiOnReady"] = window["rrApiOnReady"] || []).push(function() {
+        rrApi.categoryView("{$category->getCategoryPath()}");
+    });
+script; ?>
+
+    <?= /** @noEscape */
+    $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $scriptString, false); ?>
+<?php endif; ?>

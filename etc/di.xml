@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<!--
+  ~ Copyright (c) Linets 2023.
+  ~ @author Jhonny Negrin <jnegrin@linets.cl>
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Linets\RetailRocket\Api\ConfigInterface" type="Linets\RetailRocket\Model\Config"/>
+    <preference for="Linets\RetailRocket\Api\TransactionDataManagementInterface"
+                type="Linets\RetailRocket\Model\TransactionDataManagement"/>
+    <preference for="Linets\RetailRocket\Api\Data\TransactionResultInterface"
+                type="Linets\RetailRocket\Model\Transaction\TransactionResult"/>
+    <preference for="Linets\RetailRocket\Api\Data\ItemInterface"
+                type="Linets\RetailRocket\Model\Transaction\Item"/>
+    <preference for="Linets\RetailRocket\Api\Data\ProductConfigAttributesInterface"
+                type="Linets\RetailRocket\Model\ProductConfigAttributes"/>
+    <preference for="Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface"
+                type="Linets\RetailRocket\Model\ProductConfigAttributesRepository"/>
+    <type name="Magento\Framework\EntityManager\MetadataPool">
+        <arguments>
+            <argument name="metadata" xsi:type="array">
+                <item name="Linets\RetailRocket\Api\Data\ProductConfigAttributesInterface" xsi:type="array">
+                    <item name="entityTableName" xsi:type="string">linets_retail_rocket_attributes</item>
+                    <item name="identifierField" xsi:type="string">rocket_attribute_id</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">linets_retail_rocket_attributes</argument>
+            <argument name="resourceModel"
+                      xsi:type="string">Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="retail_rocket_attributes_listing_data_source" xsi:type="string"
+                >Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

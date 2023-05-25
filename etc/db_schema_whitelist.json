@@ -1,0 +1,21 @@
+{
+    "linets_retail_rocket_attributes": {
+        "column": {
+            "rocket_attribute_id": true,
+            "store_id_list": true,
+            "attribute_id_list": true,
+            "custom_attribute_code": true,
+            "product_type": true,
+            "product_json_body": true,
+            "conditions": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "FTI_9ECFA77141677FE9096355A30BEE4D84": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

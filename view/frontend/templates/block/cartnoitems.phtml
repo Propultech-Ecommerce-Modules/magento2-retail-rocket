@@ -1,0 +1,17 @@
+<?php
+/*
+ * Copyright (c) Linets 2023.
+ * @author Jhonny Negrin <jnegrin@linets.cl>
+ */
+
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Linets\RetailRocket\ViewModel\Configuration $config
+ */
+
+$config = $block->getConfiguration();
+?>
+<div class="rr-wrapper">
+    <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($config->getEmptyCart()) ?>"></div>
+</div>

@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<!--
+  ~ Copyright (c) Linets 2023.
+  ~ @author Jhonny Negrin <jnegrin@linets.cl>
+  -->
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="checkout.cart.noitems">
+            <block ifconfig="linets_retailrocket/general/enabled" name="empty.cart.retail.rocket" after="-"
+                   template="Linets_RetailRocket::block/cartnoitems.phtml">
+                <arguments>
+                    <argument name="configuration"
+                              xsi:type="object">Linets\RetailRocket\ViewModel\Configuration
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+
+        <referenceContainer name="main">
+            <block ifconfig="linets_retailrocket/general/enabled" name="cart.retail.rocket" after="-"
+                   template="Linets_RetailRocket::block/cart.phtml">
+                <arguments>
+                    <argument name="cart" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Cart</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

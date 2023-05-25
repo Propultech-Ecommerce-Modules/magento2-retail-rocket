@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">
+                retail_rocket_attributes_form.retail_rocket_attributes_form_data_source
+            </item>
+        </item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="delete" class="Linets\RetailRocket\Block\Adminhtml\DeleteButton"/>
+            <!--<button name="save_and_apply" class="Linets\RetailRocket\Block\Adminhtml\SaveAndApplyButton"/>-->
+            <button name="save_and_continue" class="Linets\RetailRocket\Block\Adminhtml\SaveAndContinueButton"/>
+            <button name="save" class="Linets\RetailRocket\Block\Adminhtml\SaveButton"/>
+            <button name="back" class="Linets\RetailRocket\Block\Adminhtml\BackButton"/>
+            <!--<button name="back">
+                <url path="*/*/"/>
+                <class>back</class>
+                <label translate="true">Back</label>
+            </button>-->
+        </buttons>
+        <namespace>retail_rocket_attributes_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>retail_rocket_attributes_form.retail_rocket_attributes_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="retail_rocket_attributes_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="retailrocket/index/save"/>
+        </settings>
+        <dataProvider class="Linets\RetailRocket\Ui\Component\DataProvider\RRocketProvider"
+                      name="retail_rocket_attributes_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>rocket_attribute_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="retail_rocket_attributes_fields">
+        <settings>
+            <collapsible>false</collapsible>
+            <label/>
+        </settings>
+        <fieldset name="rrocketinformation">
+            <settings>
+                <level>2</level>
+                <label/>
+            </settings>
+            <field name="id">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="visible" xsi:type="boolean">false</item>
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="formElement" xsi:type="string">input</item>
+                        <item name="dataScope" xsi:type="string">id</item>
+                        <item name="source" xsi:type="string">rocket_attribute_id</item>
+                    </item>
+                </argument>
+            </field>
+
+            <field name="store_id_list">
+                <argument name="data" xsi:type="array">
+                    <item name="options" xsi:type="object">Linets\RetailRocket\Model\Config\Source\StoreList</item>
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="label" xsi:type="string" translate="true">Stores</item>
+                        <item name="formElement" xsi:type="string">multiselect</item>
+                        <item name="source" xsi:type="string">rrocketinformation</item>
+                        <item name="default" xsi:type="string">text</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                    </item>
+                </argument>
+            </field>
+
+            <field name="custom_attribute_code">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="label" xsi:type="string">Custom Attribute Code</item>
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="formElement" xsi:type="string">input</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                        <item name="source" xsi:type="string">rrocketinformation</item>
+                        <item name="dataScope" xsi:type="string">custom_attribute_code</item>
+                    </item>
+                </argument>
+            </field>
+
+            <field name="product_type">
+                <argument name="data" xsi:type="array">
+                    <item name="options" xsi:type="object">Linets\RetailRocket\Model\Config\Source\ProductTypes</item>
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="label" xsi:type="string" translate="true">Product Type</item>
+                        <item name="formElement" xsi:type="string">select</item>
+                        <item name="source" xsi:type="string">rrocketinformation</item>
+                        <item name="dataScope" xsi:type="string">product_type</item>
+                        <item name="default" xsi:type="string">text</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                    </item>
+                </argument>
+            </field>
+
+            <field name="product_json_body">
+                <argument name="data" xsi:type="array">
+                    <item name="options" xsi:type="object">Linets\RetailRocket\Model\Config\Source\ProductDetailBody
+                    </item>
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="label" xsi:type="string" translate="true">Product JSON Body</item>
+                        <item name="formElement" xsi:type="string">select</item>
+                        <item name="source" xsi:type="string">rrocketinformation</item>
+                        <item name="dataScope" xsi:type="string">product_json_body</item>
+                        <item name="default" xsi:type="string">text</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                    </item>
+                </argument>
+            </field>
+
+            <field name="attribute_id_list">
+                <argument name="data" xsi:type="array">
+                    <item name="options" xsi:type="object">Linets\RetailRocket\Model\Config\Source\ProductAttributes
+                    </item>
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="label" xsi:type="string" translate="true">Product Attributes</item>
+                        <item name="formElement" xsi:type="string">multiselect</item>
+                        <item name="source" xsi:type="string">rrocketinformation</item>
+                        <item name="default" xsi:type="string">text</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                    </item>
+                </argument>
+            </field>
+            <!--<htmlContent name="block_promo_catalog_edit_tab_conditions">
+                <argument name="data" xsi:type="array">
+                    <item name="wrapper" xsi:type="array">
+                        <item name="label" xsi:type="string" translate="true">Conditions</item>
+                        <item name="collapsible" xsi:type="boolean">true</item>
+                        <item name="opened" xsi:type="boolean">true</item>
+                    </item>
+                </argument>
+                <settings>
+                    <wrapper>
+                        <canShow>true</canShow>
+                        <componentType>fieldset</componentType>
+                    </wrapper>
+                </settings>
+                <block class="Linets\RetailRocket\Block\Adminhtml\Conditions" name="promo_catalog_edit_tab"/>
+            </htmlContent>-->
+        </fieldset>
+    </fieldset>
+</form>

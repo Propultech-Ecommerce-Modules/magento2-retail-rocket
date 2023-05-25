@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="linets_retail_rocket_attributes" resource="default" engine="innodb"
+           comment="Porudct Attributes Configuration Data">
+        <column xsi:type="int" name="rocket_attribute_id" unsigned="true" nullable="false" identity="true"
+                comment="Table ID"/>
+        <column xsi:type="varchar" name="store_id_list" nullable="false" length="255"
+                comment="Store ID List"/>
+        <column xsi:type="varchar" name="attribute_id_list" nullable="true" length="255"
+                comment="Product Attribute Selected List by ID"/>
+        <column xsi:type="varchar" name="custom_attribute_code" nullable="true" length="255"
+                comment="Custom key for product attribute"/>
+        <column xsi:type="varchar" name="product_type" nullable="true" length="255"
+                comment="Product Attributes for the selected type"/>
+        <column xsi:type="varchar" name="product_json_body" nullable="true" length="255"
+                comment="Product Attributes to use as keys in the JSON body"/>
+        <column xsi:type="mediumtext" name="conditions" nullable="true" comment="Conditions Serialized"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Created date"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Updated date"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rocket_attribute_id"/>
+        </constraint>
+        <index referenceId="LINETS_RETAIL_ROCKET_ATTRIBUTES_STORE_ID_LIST_ATTRIBUTE_ID_LIST_CUSTOM_ATTRIBUTE_CODE_PRODUCT_TYPE_PRODUCT_JSON_BODY"
+            indexType="fulltext">
+            <column name="store_id_list"/>
+            <column name="attribute_id_list"/>
+            <column name="custom_attribute_code"/>
+            <column name="product_type"/>
+            <column name="product_json_body"/>
+        </index>
+    </table>
+</schema>
