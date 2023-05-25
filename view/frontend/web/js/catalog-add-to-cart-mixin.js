@@ -13,7 +13,7 @@ define([
         /**
          * Handler for the form 'submit' event
          *
-         * @param {jQuery} form
+         * @param $form
          */
         submitForm: function ($form) {
             this._super($form);
@@ -36,14 +36,6 @@ define([
             }
         }
     };
-
-    $('form[data-role=tocart-form] button.tocart').on('click', (event) => {
-        let $form = $(event.target).parents('form');
-        if ($form.data().hasOwnProperty('mageProductValidate')) {
-            return;
-        }
-        catalogAddToCartWidgetMixin.addToBasket($form);
-    });
 
     return function (catalogAddToCartWidget) {
         $.widget('mage.catalogAddToCart', catalogAddToCartWidget, catalogAddToCartWidgetMixin);

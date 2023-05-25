@@ -7,7 +7,7 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
-        <referenceContainer name="main">
+        <referenceContainer name="content">
             <block ifconfig="linets_retailrocket/general/enabled" name="product.similar.retail.rocket" after="-"
                    template="Linets_RetailRocket::block/product.phtml">
                 <arguments>

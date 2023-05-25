@@ -117,4 +117,26 @@ class Product extends Configuration
         $product = $this->registry->registry('product');
         return $product->getTypeId();
     }
+
+    /**
+     * Returns serialized upsell products ids
+     *
+     * @return string
+     */
+    public function getSimilarProductsIds(): string
+    {
+        $product = $this->registry->registry('product');
+        return $this->serializer->serialize($product->getUpSellProductIds());
+    }
+
+    /**
+     * Returns serialized upsell products ids
+     *
+     * @return string
+     */
+    public function getRelatedProductsIds(): string
+    {
+        $product = $this->registry->registry('product');
+        return $this->serializer->serialize($product->getRelatedProductIds());
+    }
 }

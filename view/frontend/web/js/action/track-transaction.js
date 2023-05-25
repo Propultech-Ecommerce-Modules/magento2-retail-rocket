@@ -7,7 +7,7 @@ define(
         'mage/storage',
         'underscore'
     ],
-    function (storage, errorProcessor, fullScreenLoader, customerData, hooks, _) {
+    function (storage, _) {
         'use strict';
 
         return function (serviceUrl) {
