@@ -19,7 +19,7 @@ define(
                     try {
                         rrApi.setEmail(order.email);
                         rrApi.order({
-                            'transaction': order.incrementId,
+                            'transaction': order.increment_id,
                             'items': order.items
                         });
                     } catch (e) {
