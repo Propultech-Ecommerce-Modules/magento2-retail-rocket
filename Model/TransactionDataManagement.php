@@ -56,6 +56,7 @@ class TransactionDataManagement implements TransactionDataManagementInterface
 
     /**
      * @inheritdoc
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function getTransactionData(int $orderId, $quoteId): TransactionResultInterface
     {
@@ -63,7 +64,7 @@ class TransactionDataManagement implements TransactionDataManagementInterface
         if(!is_numeric($quoteId)) {
             $quoteId = $this->maskedQuoteIdToQuoteId->execute($quoteId);
         }
-        $this->validate($order, $quoteId);
+        $this->validate($order, (int)$quoteId);
 
         $this->transactionResult->setIncrementId((string)$order->getIncrementId());
         $this->transactionResult->setEmail($order->getCustomerEmail());
@@ -77,6 +78,9 @@ class TransactionDataManagement implements TransactionDataManagementInterface
 
             $qty = (int)$item->getQtyOrdered();
             $price = round((float)$item->getPrice());
+            if($item->getParentItemId()) {
+                $price = round((float)$item->getParentItem()->getPrice());
+            }
 
             $itemInterface = $this->itemInterfaceFactory->create();
             $itemInterface->setId((int)$item->getProductId());

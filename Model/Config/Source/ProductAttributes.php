@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Linets\RetailRocket\Model\Config\Source;
 
 use Magento\Catalog\Model\ResourceModel\Product\Attribute\CollectionFactory;
+use Magento\Framework\Data\Collection as CollectionAlias;
 use Magento\Framework\Data\OptionSourceInterface;
 
 class ProductAttributes implements OptionSourceInterface
@@ -34,7 +35,7 @@ class ProductAttributes implements OptionSourceInterface
         $attributes = $this->collectionFactory->create()
             ->addVisibleFilter()
             ->addFieldToFilter('is_user_defined', 1)
-            ->setOrder('frontend_label', 'asc');
+            ->setOrder('frontend_label', CollectionAlias::SORT_ORDER_ASC);
         foreach ($attributes ?? [] as $attribute) {
             $options[] = [
                 'value' => $attribute->getAttributeId(),
