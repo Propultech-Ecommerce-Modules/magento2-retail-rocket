@@ -7,9 +7,17 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
-        <referenceContainer name="main">
+        <referenceContainer name="content">
             <block ifconfig="linets_retailrocket/general/enabled" name="search.retail.rocket" after="-"
                    template="Linets_RetailRocket::block/search.phtml">
+                <arguments>
+                    <argument name="search" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Search</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="before.body.end">
+            <block ifconfig="linets_retailrocket/general/enabled" name="tracker.search.retail.rocket" after="-"
+                   template="Linets_RetailRocket::html/search-tracker.phtml">
                 <arguments>
                     <argument name="search" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Search</argument>
                 </arguments>

@@ -16,7 +16,7 @@
                     <image_resize_enabled>0</image_resize_enabled>
                     <success_page_urls>checkout/onepage/success</success_page_urls>
                     <email_track_forms_urls>customer/account/create</email_track_forms_urls>
-                    <email_track_forms_fields>#email</email_track_forms_fields>
+                    <email_track_forms_fields>.form-create-account #email_address</email_track_forms_fields>
                 </configuration>
                 <blocks>
                     <exit_intent_bar/>

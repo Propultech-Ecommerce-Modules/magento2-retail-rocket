@@ -17,7 +17,8 @@ define([
             $.when(
                 result = originalAction(paymentData, messageContainer)
             ).done((orderId) => {
-                if (_.isUndefined(orderId) || !_.isNumber(orderId)) {
+                if (_.isUndefined(orderId) || !_.isNumber(parseInt(orderId))) {
+                    console.log('Order is undefined or non numeric');
                     return;
                 }
                 let storage = $.initNamespaceStorage('rr-storage').localStorage;

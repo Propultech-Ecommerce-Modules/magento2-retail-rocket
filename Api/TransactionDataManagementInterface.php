@@ -17,8 +17,8 @@ interface TransactionDataManagementInterface
      * GET for TransactionData api
      *
      * @param int $orderId
-     * @param int $quoteId
+     * @param string|int $quoteId
      * @return \Linets\RetailRocket\Api\Data\TransactionResultInterface
      */
-    public function getTransactionData(int $orderId, int $quoteId): TransactionResultInterface;
+    public function getTransactionData(int $orderId, $quoteId): TransactionResultInterface;
 }

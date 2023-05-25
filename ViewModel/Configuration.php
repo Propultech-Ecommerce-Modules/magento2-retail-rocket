@@ -93,6 +93,32 @@ class Configuration implements ArgumentInterface
     }
 
     /**
+     * Get tracked forms urls
+     *
+     * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     */
+    public function getTrackFormsUrls(): string
+    {
+        return $this->serializer->serialize(
+            $this->config->getTrackFormsUrls()
+        );
+    }
+
+    /**
+     * Get tracked forms fields
+     *
+     * @return string
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     */
+    public function getTrackFormsFields(): string
+    {
+        return $this->serializer->serialize(
+            $this->config->getTrackFormsFields()
+        );
+    }
+
+    /**
      * Get categories black list
      *
      * @return array

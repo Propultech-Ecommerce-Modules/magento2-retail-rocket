@@ -12,6 +12,7 @@ use Linets\RetailRocket\Api\Data\ItemInterfaceFactory;
 use Linets\RetailRocket\Api\Data\TransactionResultInterface;
 use Linets\RetailRocket\Api\TransactionDataManagementInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Quote\Model\MaskedQuoteIdToQuoteIdInterface;
 use Magento\Sales\Api\Data\OrderInterface;
 use Magento\Sales\Api\OrderRepositoryInterface;
 
@@ -30,28 +31,38 @@ class TransactionDataManagement implements TransactionDataManagementInterface
      * @var \Linets\RetailRocket\Api\Data\ItemInterfaceFactory
      */
     private ItemInterfaceFactory $itemInterfaceFactory;
+    /**
+     * @var \Magento\Quote\Model\MaskedQuoteIdToQuoteIdInterface
+     */
+    private MaskedQuoteIdToQuoteIdInterface $maskedQuoteIdToQuoteId;
 
     /**
      * @param \Linets\RetailRocket\Api\Data\TransactionResultInterface $transactionResult
      * @param \Magento\Sales\Api\OrderRepositoryInterface $orderRepository
      * @param \Linets\RetailRocket\Api\Data\ItemInterfaceFactory $itemInterfaceFactory
+     * @param \Magento\Quote\Model\MaskedQuoteIdToQuoteIdInterface $maskedQuoteIdToQuoteId
      */
     public function __construct(
         TransactionResultInterface $transactionResult,
         OrderRepositoryInterface   $orderRepository,
-        ItemInterfaceFactory       $itemInterfaceFactory
+        ItemInterfaceFactory       $itemInterfaceFactory,
+        MaskedQuoteIdToQuoteIdInterface $maskedQuoteIdToQuoteId
     ) {
         $this->transactionResult = $transactionResult;
         $this->orderRepository = $orderRepository;
         $this->itemInterfaceFactory = $itemInterfaceFactory;
+        $this->maskedQuoteIdToQuoteId = $maskedQuoteIdToQuoteId;
     }
 
     /**
      * @inheritdoc
      */
-    public function getTransactionData(int $orderId, int $quoteId): TransactionResultInterface
+    public function getTransactionData(int $orderId, $quoteId): TransactionResultInterface
     {
         $order = $this->orderRepository->get($orderId);
+        if(!is_numeric($quoteId)) {
+            $quoteId = $this->maskedQuoteIdToQuoteId->execute($quoteId);
+        }
         $this->validate($order, $quoteId);
 
         $this->transactionResult->setIncrementId((string)$order->getIncrementId());
