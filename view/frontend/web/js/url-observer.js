@@ -7,8 +7,9 @@ define([
     'jquery',
     'underscore',
     'Linets_RetailRocket/js/action/track-transaction',
+    'Linets_RetailRocket/js/action/track-email',
     'jquery/ui'
-], function ($, _, orderTracker) {
+], function ($, _, orderTracker, emailTracker) {
     $.widget('mage.rrUrlObserver', {
         options: {
             serviceUrl: '',
@@ -18,6 +19,7 @@ define([
         },
         /**
          * Widget initialization
+         *
          * @private
          */
         _create: function () {
@@ -31,9 +33,13 @@ define([
             } else {
                 this.clearTransactionStorage();
             }
+            if (this.matchUrl(this.options.formUrls)) {
+                this.triggerEmailTracker(this.options.formFields);
+            }
         },
         /**
          * Match current Url and return
+         *
          * @return {Boolean}
          */
         matchUrl: (urls) => {
@@ -43,7 +49,8 @@ define([
                 return false;
             }
             urls.forEach((url) => {
-                if (!matched && currentUrl.indexOf(url) >= 0) {
+                let cleanUrl = url.trim();
+                if (!matched && (currentUrl.indexOf(cleanUrl) >= 0 || cleanUrl === '*')) {
                     matched = true;
                 }
             });
@@ -51,14 +58,31 @@ define([
         },
         /**
          * Pushes data to Retail Rocket (Transaction Tracker)
+         *
          * @return {void}
          */
         triggerTransactionTracker: (serviceUrl, order) => {
-            if (_.isUndefined(order) || _.isEmpty(order)) {
+            if (_.isUndefined(order) || _.isEmpty(order)
+                || !order.hasOwnProperty('orderId') || !order.hasOwnProperty('quoteId')) {
+                console.log('Order not tracked (invalid)', window.location.pathname, order);
                 return;
             }
 
             orderTracker(serviceUrl + '/' + order.orderId + '/' + order.quoteId);
+        },
+        /**
+         * Pushes email data to Retail Rocket
+         *
+         * @param fields {Array}
+         * @return {void}
+         */
+        triggerEmailTracker: (fields) => {
+            fields.forEach((field)=>{
+                let cleanField = field.trim();
+                $(cleanField).on('change', (event)=>{
+                    emailTracker($(event.target).val());
+                });
+            })
         },
         clearTransactionStorage: () => {
             let storage = $.initNamespaceStorage('rr-storage').localStorage;
