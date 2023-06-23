@@ -1,6 +1,6 @@
 # Mage2 Module Linets RetailRocket
 
-    linets/module-retailrocket
+    linets/module-retail-rocket
 
  - [Main Functionalities](#markdown-header-main-functionalities)
  - [Installation using composer](#markdown-header-installation)
@@ -34,7 +34,7 @@
 
  - `composer config repositories.gitlab-linets-package composer  https://gitlab.com/api/v4/group/14234890/-/packages/composer/packages.json`
  - `composer config -a gitlab-token.gitlab.com "<GITLAB-PERSONAL-ACCESS-TOKEN>"`
- - `composer require linets/module-retailrocket`
+ - `composer require linets/module-retail-rocket`
  - Apply changes by running `php bin/magento setup:upgrade`
 
 
