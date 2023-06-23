@@ -34,7 +34,7 @@
 
  - `composer config repositories.gitlab-linets-package composer  https://gitlab.com/api/v4/group/14234890/-/packages/composer/packages.json`
  - `composer config -a gitlab-token.gitlab.com "<GITLAB-PERSONAL-ACCESS-TOKEN>"`
- - `composer require linets/module-core`
+ - `composer require linets/module-retailrocket`
  - Apply changes by running `php bin/magento setup:upgrade`
 
 
