@@ -152,6 +152,11 @@ class ProductConfigurableBuilder implements BuilderInterface
         $rocketAttributes = $this->rocketProductAttributes->getAllAttributesByStore([$storeId]);
         $configurablePrices = $this->priceInformation->setProduct($this->getProduct())->getData();
         $childrenProducts = $this->setChildren($rocketAttributes);
+        $arrayCustomAttributes = $this->rocketProductAttributes
+            ->getConfigurableAttributes($this->product, $rocketAttributes);
+        $productDescription = !empty($this->product->getName()) ?
+            $this->escaper->escapeHtml($this->product->getName()) : "";
+        $productDescriptionCustom = $arrayCustomAttributes["description"] ?? $productDescription;
         $request[ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL] = [
             "groupId" => $this->product->getEntityId(),
             "name" => $this->escaper->escapeHtml($this->product->getName()),
@@ -161,14 +166,11 @@ class ProductConfigurableBuilder implements BuilderInterface
             "url" => $this->product->isVisibleInSiteVisibility() ? $this->product->getProductUrl() : null,
             "isAvailable" => $this->stockData->setProduct($this->product)->getData(),
             "categoryPaths" => $this->categoryPaths->setProduct($this->product)->getData(),
-            "description" => !empty($this->product->getDescription()) ?
-                $this->escaper->escapeHtml($this->product->getDescription()) : "",
+            "description" => $productDescriptionCustom,
             ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT => $childrenProducts["values"] ?? [],
             "oldPrice" => $configurablePrices["price"],
         ];
 
-        $arrayCustomAttributes = $this->rocketProductAttributes
-            ->getConfigurableAttributes($this->product, $rocketAttributes);
         if (!empty($arrayCustomAttributes)) {
             $insertAfterKey = "description";
             $insertAfterPosition = array_search(

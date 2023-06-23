@@ -123,6 +123,10 @@ class ProductSimpleBuilder implements BuilderInterface
         $storeId = $this->storeManager->getStore()->getId() ?? [0];
         $rocketAttributes = $this->rocketProductAttributes->getAllAttributesByStore([$storeId]);
         $simplePrices = $this->priceInformation->setProduct($this->getProduct())->getData();
+        $arrayCustomAttributes = $this->setCustomSimpleAttributes($rocketAttributes);
+        $productDescription = !empty($this->product->getName()) ?
+            $this->escaper->escapeHtml($this->product->getName()) : "";
+        $productDescriptionCustom = $arrayCustomAttributes["description"] ?? $productDescription;
         $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL] = [
             "id" => $this->product->getEntityId(),
             "name" => $this->escaper->escapeHtml($this->product->getName()),
@@ -131,12 +135,10 @@ class ProductSimpleBuilder implements BuilderInterface
             "url" => $this->product->isVisibleInSiteVisibility() ? $this->product->getProductUrl() : null,
             "isAvailable" => $this->stockData->setProduct($this->product)->getData(),
             "categoryPaths" => $this->categoryPaths->setProduct($this->product)->getData(),
-            "description" => !empty($this->product->getDescription()) ?
-                $this->escaper->escapeHtml($this->product->getDescription()) : "",
+            "description" => $productDescriptionCustom,
             "oldPrice" => $simplePrices["price"],
         ];
 
-        $arrayCustomAttributes = $this->setCustomSimpleAttributes($rocketAttributes);
         if (!empty($arrayCustomAttributes)) {
             $insertAfterKey = "description";
             $insertAfterPosition = array_search(
