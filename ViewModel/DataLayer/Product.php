@@ -49,7 +49,8 @@ class Product extends Configuration
         SerializerInterface   $serializer,
         ProductRequestBuilder $builder,
         Registry              $registry
-    ) {
+    )
+    {
         $this->builder = $builder;
         $this->registry = $registry;
         $this->serializer = $serializer;
@@ -125,8 +126,7 @@ class Product extends Configuration
      */
     public function getSimilarProductsIds(): string
     {
-        $product = $this->registry->registry('product');
-        return $this->serializer->serialize($product->getUpSellProductIds());
+        return $this->getProductIds();
     }
 
     /**
@@ -136,7 +136,23 @@ class Product extends Configuration
      */
     public function getRelatedProductsIds(): string
     {
+        return $this->getProductIds();
+    }
+
+    /**
+     * Retrieves product id or children ids if there are children
+     *
+     * @return string
+     */
+    private function getProductIds():string{
+        /** @var ProductInterface $product */
         $product = $this->registry->registry('product');
-        return $this->serializer->serialize($product->getRelatedProductIds());
+        $children = $product->getTypeInstance()->getChildrenIds($product->getEntityId());
+        if(is_array($children) && count($children)>0) {
+            $ids = $this->serializer->serialize($children);
+        } else {
+            $ids = (string)$product->getId();
+        }
+        return $ids;
     }
 }
