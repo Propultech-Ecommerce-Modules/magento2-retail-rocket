@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Api;
 
+use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Store\Api\Data\StoreInterface;
 
 interface ConfigInterface
@@ -36,7 +37,7 @@ interface ConfigInterface
      *
      * @param string $group
      * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getSection(string $group = ''): array;
 
@@ -44,7 +45,7 @@ interface ConfigInterface
      * Get if module enabled or not
      *
      * @return bool
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function isModuleEnabled(): bool;
 
@@ -52,7 +53,7 @@ interface ConfigInterface
      * Get config partner ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getPartnerId(): string;
 
@@ -60,7 +61,7 @@ interface ConfigInterface
      * Get config categories blacklist
      *
      * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getCategoriesBlackListIds(): array;
 
@@ -68,7 +69,7 @@ interface ConfigInterface
      * Get if image resize is enabled or not
      *
      * @return bool
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function isImageResizeEnabled(): bool;
 
@@ -76,7 +77,7 @@ interface ConfigInterface
      * Get config success pages urls as array
      *
      * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getSuccessPageUrls(): array;
 
@@ -84,7 +85,7 @@ interface ConfigInterface
      * Get config forms urls to track
      *
      * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getTrackFormsUrls(): array;
 
@@ -92,7 +93,7 @@ interface ConfigInterface
      * Get config form fields to track
      *
      * @return array
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getTrackFormsFields(): array;
 
@@ -100,7 +101,7 @@ interface ConfigInterface
      * Get config exit intent bar ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getExitIntentBarBlockId(): string;
 
@@ -108,7 +109,7 @@ interface ConfigInterface
      * Get config category page block ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getCategoryPageBlockId(): string;
 
@@ -116,7 +117,7 @@ interface ConfigInterface
      * Get config similar products block ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getSimilarProductsBlockId(): string;
 
@@ -124,7 +125,7 @@ interface ConfigInterface
      * Get config related products block ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getRelatedProductsBlockId(): string;
 
@@ -132,7 +133,7 @@ interface ConfigInterface
      * Get config cross-sell products block ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getCrossSellProductsBlockId(): string;
 
@@ -140,7 +141,7 @@ interface ConfigInterface
      * Get config empty cart block ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getEmptyCartBlockId(): string;
 
@@ -148,7 +149,7 @@ interface ConfigInterface
      * Get config search with results block ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getSearchWithResultsBlockId(): string;
 
@@ -156,7 +157,7 @@ interface ConfigInterface
      * Get config search without results block ID
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getSearchWithNoResultsBlockId(): string;
 
@@ -164,7 +165,7 @@ interface ConfigInterface
      * Get current store
      *
      * @return \Magento\Store\Api\Data\StoreInterface
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getStore(): StoreInterface;
 }
