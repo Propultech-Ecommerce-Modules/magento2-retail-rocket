@@ -17,6 +17,12 @@
                 type="Linets\RetailRocket\Model\ProductConfigAttributes"/>
     <preference for="Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface"
                 type="Linets\RetailRocket\Model\ProductConfigAttributesRepository"/>
+    <preference for="Linets\RetailRocket\Model\Command\CommandInterface"
+                type="Linets\RetailRocket\Model\Command\RocketBulkCommand"/>
+    <preference for="Linets\RetailRocket\Api\Data\ChangeLogInterface"
+                type="Linets\RetailRocket\Model\ChangeLog"/>
+    <preference for="Linets\RetailRocket\Api\ChangeLogRepositoryInterface"
+                type="Linets\RetailRocket\Model\ChangeLogRepository"/>
     <type name="Magento\Framework\EntityManager\MetadataPool">
         <arguments>
             <argument name="metadata" xsi:type="array">
@@ -44,5 +50,43 @@
                 </item>
             </argument>
         </arguments>
+    </type>
+    <virtualType name="Linets\RetailRocket\Model\Logger\CustomDebug"
+                 type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/rocket_bulk.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Linets\RetailRocket\Model\Logger\CustomLogger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="debug" xsi:type="object">Linets\RetailRocket\Model\Logger\CustomDebug</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Linets\RetailRocket\Helper\CustomLogger">
+        <arguments>
+            <argument name="logger" xsi:type="object">Linets\RetailRocket\Model\Logger\CustomLogger</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="retailRocketBulkUpload"
+                      xsi:type="object">Linets\RetailRocket\Console\Command\BulkUploadRocket</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\EntityManager\EntityManager">
+        <plugin name="rocket_product_save_event"
+                type="Linets\RetailRocket\Plugin\PushEvents\Catalog\Product\EntityManagerEvent"
+                sortOrder="10"
+                disabled="false" />
+    </type>
+    <type name="Magento\Inventory\Model\ResourceModel\SourceItem\SaveMultiple">
+        <plugin name="rocket_product_source_save_event"
+                type="Linets\RetailRocket\Plugin\PushEvents\Catalog\Product\SaveMultipleEvent"
+                sortOrder="10"
+                disabled="false" />
     </type>
 </config>
