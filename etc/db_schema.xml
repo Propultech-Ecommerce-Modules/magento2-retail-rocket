@@ -2,7 +2,7 @@
 <schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
     <table name="linets_retail_rocket_attributes" resource="default" engine="innodb"
-           comment="Porudct Attributes Configuration Data">
+           comment="Product Attributes Configuration Data">
         <column xsi:type="int" name="rocket_attribute_id" unsigned="true" nullable="false" identity="true"
                 comment="Table ID"/>
         <column xsi:type="varchar" name="store_id_list" nullable="false" length="255"
@@ -30,6 +30,43 @@
             <column name="custom_attribute_code"/>
             <column name="product_type"/>
             <column name="product_json_body"/>
+        </index>
+    </table>
+    <table name="linets_retail_rocket_change_log" resource="default" engine="innodb"
+           comment="New or Updated products for push in bulk">
+        <column xsi:type="int" name="product_change_id" unsigned="true" nullable="false" identity="true"
+                comment="Table ID"/>
+        <column xsi:type="int" name="product_entity_id" unsigned="true" nullable="true" identity="false"
+                default="0" comment="Product Entity ID"/>
+        <column xsi:type="varchar" name="sku" nullable="true" length="255" comment="Sku"/>
+        <column xsi:type="smallint" name="product_status" unsigned="true" nullable="true" identity="false"
+                comment="Product Status"/>
+        <column xsi:type="varchar" name="type_id" nullable="true" length="32" default="simple"
+                comment="Product Type ID"/>
+        <column xsi:type="decimal" name="qty" scale="4" precision="12" unsigned="false" nullable="true"
+                comment="Product Qty"/>
+        <column xsi:type="smallint" name="ready_for_bulk" unsigned="true" nullable="false" identity="false"
+                default="2" comment="Status for push operation"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Update Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="product_change_id"/>
+        </constraint>
+        <!-- @TODO: This could potentially disrupt the deferred bulk processing of products-->
+        <!--<constraint xsi:type="foreign" referenceId="LIN_RET_ROC_CHA_LOG_ENTT_ID_CAT_PRD_ENTT_ENTT_ID"
+                    table="linets_retail_rocket_change_log" column="product_entity_id"
+                    referenceTable="catalog_product_entity"
+                    referenceColumn="entity_id" onDelete="CASCADE"/>-->
+        <index referenceId="LIN_RET_ROC_CHA_LOG_PRD_ENTT_ID_PRD_STS_RDY_F_BLK" indexType="btree">
+            <column name="product_entity_id"/>
+            <column name="product_status"/>
+            <column name="ready_for_bulk"/>
+        </index>
+        <index referenceId="LIN_RET_ROC_CHA_LOG_SKU_TYP_ID" indexType="fulltext">
+            <column name="sku"/>
+            <column name="type_id"/>
         </index>
     </table>
 </schema>
