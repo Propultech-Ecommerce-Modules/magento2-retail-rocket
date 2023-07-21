@@ -23,6 +23,8 @@
                 type="Linets\RetailRocket\Model\ChangeLog"/>
     <preference for="Linets\RetailRocket\Api\ChangeLogRepositoryInterface"
                 type="Linets\RetailRocket\Model\ChangeLogRepository"/>
+    <preference for="Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface"
+                type="Linets\RetailRocket\Model\Builder\Request\Sample\ProductBuilder"/>
     <type name="Magento\Framework\EntityManager\MetadataPool">
         <arguments>
             <argument name="metadata" xsi:type="array">
