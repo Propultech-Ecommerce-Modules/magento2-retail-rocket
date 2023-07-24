@@ -66,6 +66,10 @@ class ProductSimpleBuilder implements BuilderInterface
      * @var \Magento\Framework\Escaper
      */
     private Escaper $escaper;
+    /**
+     * @var int
+     */
+    private ?int $storeId;
 
     /**
      * SimpleRequestBuilder constructor.
@@ -120,7 +124,8 @@ class ProductSimpleBuilder implements BuilderInterface
             );
         }
 
-        $storeId = $this->storeManager->getStore()->getId() ?? [0];
+        $storeIdByManager = $this->storeManager->getStore()->getId() ?? 0;
+        $storeId = !empty($this->storeId) ? $this->storeId : $storeIdByManager;
         $rocketAttributes = $this->rocketProductAttributes->getAllAttributesByStore([$storeId]);
         $simplePrices = $this->priceInformation->setProduct($this->getProduct())->getData();
         $arrayCustomAttributes = $this->setCustomSimpleAttributes($rocketAttributes);
@@ -134,7 +139,9 @@ class ProductSimpleBuilder implements BuilderInterface
             "pictureUrl" => $this->getMediaBaseUrl($this->product),
             "url" => $this->product->isVisibleInSiteVisibility() ? $this->product->getProductUrl() : null,
             "isAvailable" => $this->stockData->setProduct($this->product)->getData(),
-            "categoryPaths" => $this->categoryPaths->setProduct($this->product)->getData(),
+            "categoryPaths" => $this->categoryPaths->setProduct($this->product)
+                ->setStoreId((int)$storeId)
+                ->getData(),
             "description" => $productDescriptionCustom,
             "oldPrice" => $simplePrices["price"],
         ];
@@ -242,5 +249,27 @@ class ProductSimpleBuilder implements BuilderInterface
         }
 
         return $rocketCustomAttributes;
+    }
+
+    /**
+     * Method get store ID
+     *
+     * @return int|null
+     */
+    public function getStoreId(): ?int
+    {
+        return $this->storeId;
+    }
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return ProductSimpleBuilder
+     */
+    public function setStoreId(?int $storeId): self
+    {
+        $this->storeId = $storeId;
+        return $this;
     }
 }

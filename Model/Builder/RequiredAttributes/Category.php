@@ -35,6 +35,10 @@ class Category
      * @var CategoryCollectionFactory
      */
     private CategoryCollectionFactory $categoryCollectionFactory;
+    /**
+     * @var int
+     */
+    private ?int $storeId;
 
     /**
      * Category constructor.
@@ -95,7 +99,8 @@ class Category
      */
     private function getCategoriesFullPathName(): array
     {
-        $storeId = $this->storeManager->getStore()->getStoreId();
+        $storeId = empty($this->storeId) ?
+            $this->storeManager->getStore()->getStoreId() : $this->storeId;
         $rootCategoryId = $this->storeManager->getStore($storeId)->getRootCategoryId();
         $fullPathCategories = [];
         $categoryIds = $this->removeBlackListedCategories();
@@ -302,6 +307,28 @@ class Category
     public function setProduct(ProductInterface $product): self
     {
         $this->product = $product;
+        return $this;
+    }
+
+    /**
+     * Method get store ID
+     *
+     * @return int|null
+     */
+    public function getStoreId(): ?int
+    {
+        return $this->storeId;
+    }
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return Category
+     */
+    public function setStoreId(?int $storeId): self
+    {
+        $this->storeId = $storeId;
         return $this;
     }
 }

@@ -17,6 +17,10 @@ class ProductBuilder implements BuilderProductTypeInterface
      * @var ProductInterface|null
      */
     private ?ProductInterface $product = null;
+    /**
+     * @var int
+     */
+    private ?int $storeId;
 
     /**
      * @inheritdoc
@@ -60,6 +64,28 @@ class ProductBuilder implements BuilderProductTypeInterface
     public function setProduct(?ProductInterface $product): BuilderProductTypeInterface
     {
         $this->product = $product;
+        return $this;
+    }
+
+    /**
+     * Method get store ID
+     *
+     * @return int|null
+     */
+    public function getStoreId(): ?int
+    {
+        return $this->storeId;
+    }
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return BuilderProductTypeInterface
+     */
+    public function setStoreId(?int $storeId): BuilderProductTypeInterface
+    {
+        $this->storeId = $storeId;
         return $this;
     }
 }
