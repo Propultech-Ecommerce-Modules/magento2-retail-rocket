@@ -236,8 +236,10 @@ class RocketBulkReceiver
                 if (isset($parentProductId) && isset($parentProductId[0])) {
                     continue;
                 }
+                $customStoreId = $this->requestBody["store_id"] ?? Store::DEFAULT_STORE_ID;
                 $rocketData = $this->productRequestBuilder->setRequestId($timeStamp)
                     ->setProduct($product)
+                    ->setStoreId((int)$customStoreId)
                     ->build();
                 $this->integrationAPI->setProductId((int)$product->getEntityId());
                 $params = $rocketData[$jsonKey] ?? [];

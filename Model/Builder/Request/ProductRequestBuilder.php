@@ -31,6 +31,10 @@ class ProductRequestBuilder implements BuilderInterface
      * @var ProductTypePool
      */
     private $productBuilderTypePool;
+    /**
+     * @var int
+     */
+    private ?int $storeId;
 
     /**
      * ProductRequestBuilder constructor.
@@ -70,7 +74,11 @@ class ProductRequestBuilder implements BuilderInterface
         $builderClass = $this->productBuilderTypePool->getByProductType($currentProductType);
         /** @var BuilderProductTypeInterface $builder */
         $builder = $this->productBuilderTypePool->get($builderClass);
-        return $builder->setProduct($this->product)->build();
+        if (empty($this->storeId)) {
+            return $builder->setProduct($this->product)->build();
+        }
+
+        return $builder->setProduct($this->product)->setStoreId((int)$this->storeId)->build();
     }
 
     /**
@@ -106,6 +114,28 @@ class ProductRequestBuilder implements BuilderInterface
     public function setProduct(ProductInterface $product): self
     {
         $this->product = $product;
+        return $this;
+    }
+
+    /**
+     * Method get store ID
+     *
+     * @return int
+     */
+    public function getStoreId(): ?int
+    {
+        return $this->storeId;
+    }
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return ProductRequestBuilder
+     */
+    public function setStoreId(?int $storeId): self
+    {
+        $this->storeId = $storeId;
         return $this;
     }
 

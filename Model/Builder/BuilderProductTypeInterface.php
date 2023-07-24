@@ -31,4 +31,19 @@ interface BuilderProductTypeInterface extends BuilderInterface
      * @return BuilderProductTypeInterface
      */
     public function setProduct(?ProductInterface $product): BuilderProductTypeInterface;
+
+    /**
+     * Method get store ID
+     *
+     * @return int|null
+     */
+    public function getStoreId(): ?int;
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return BuilderProductTypeInterface
+     */
+    public function setStoreId(?int $storeId): BuilderProductTypeInterface;
 }
