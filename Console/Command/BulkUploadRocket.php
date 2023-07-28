@@ -89,7 +89,7 @@ class BulkUploadRocket extends Command
             new InputOption(
                 self::STORE_ID,
                 'sto',
-                InputOption::VALUE_OPTIONAL,
+                InputOption::VALUE_REQUIRED,
                 'Execute the process using only the selected store.'
             ),
             new InputOption(
