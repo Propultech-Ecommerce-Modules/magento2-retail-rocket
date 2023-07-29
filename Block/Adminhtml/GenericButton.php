@@ -34,6 +34,8 @@ abstract class GenericButton
     }
 
     /**
+     * Method get ID
+     *
      * @return string|null
      */
     public function getId(): ?string

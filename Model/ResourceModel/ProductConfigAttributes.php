@@ -5,9 +5,6 @@ namespace Linets\RetailRocket\Model\ResourceModel;
 
 use Magento\Framework\Model\ResourceModel\Db\AbstractDb;
 
-/**
- * Class ProductConfigAttributes
- */
 class ProductConfigAttributes extends AbstractDb
 {
 

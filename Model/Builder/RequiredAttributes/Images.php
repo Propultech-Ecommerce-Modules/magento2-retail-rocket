@@ -51,6 +51,8 @@ class Images
     }
 
     /**
+     * Method getImage
+     *
      * @return DataObject
      */
     public function getImage(): DataObject
@@ -60,6 +62,8 @@ class Images
     }
 
     /**
+     * Method getGalleryImages
+     *
      * @return mixed
      */
     public function getGalleryImages(): Collection
@@ -83,6 +87,8 @@ class Images
     }
 
     /**
+     * Method getGalleryImagesConfig
+     *
      * @return \Magento\Framework\Data\Collection
      */
     private function getGalleryImagesConfig(): Collection
@@ -91,6 +97,8 @@ class Images
     }
 
     /**
+     * Method getProduct
+     *
      * @return ProductInterface
      */
     public function getProduct(): ProductInterface
@@ -99,6 +107,8 @@ class Images
     }
 
     /**
+     * Method setProduct
+     *
      * @param ProductInterface $product
      * @return Images
      */

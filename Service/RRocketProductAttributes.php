@@ -9,6 +9,7 @@ use Linets\RetailRocket\Api\Enum\ProductTypeInterface as EnumProductType;
 use Linets\RetailRocket\Api\Enum\SimpleJsonBodyInterface;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
 use Magento\Catalog\Api\Data\ProductAttributeInterface;
+use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Eav\Api\AttributeRepositoryInterface;
 use Magento\Eav\Model\Config;
 use Magento\Eav\Model\Entity\Attribute\Source\SpecificSourceInterface;
@@ -73,6 +74,8 @@ class RRocketProductAttributes
     }
 
     /**
+     * Method get attribute by store
+     *
      * @param string $field
      * @param mixed $value
      * @param array $storeList
@@ -113,6 +116,8 @@ class RRocketProductAttributes
     }
 
     /**
+     * Method get all attributes by store
+     *
      * @param array $storeList
      * @return array|mixed
      */
@@ -148,15 +153,19 @@ class RRocketProductAttributes
     }
 
     /**
+     * Method get configurable attributes
      *
-     * @param $product
+     * @param ProductInterface $product
      * @param array $data
      * @param array $storeList
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function getConfigurableAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]): array
-    {
+    public function getConfigurableAttributes(
+        ProductInterface $product,
+        array $data,
+        array $storeList = [Store::DEFAULT_STORE_ID]
+    ): array {
         //TODO $storeList implementation
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
@@ -164,24 +173,32 @@ class RRocketProductAttributes
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::CONFIGURABLE && $item->getProductJsonBody() === ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL) {
+                if ($item->getProductType() === EnumProductType::CONFIGURABLE &&
+                    $item->getProductJsonBody() === ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
                     foreach ($attributeListData as $attribute) {
                         $searchCriteria = $this->searchCriteriaBuilder->addFilter('attribute_id', $attribute)
                             ->create();
-                        $attributeObjectList = $this->attributeRepository->getList(ProductAttributeInterface::ENTITY_TYPE_CODE, $searchCriteria)->getItems();
+                        $attributeObjectList = $this->attributeRepository->getList(
+                            ProductAttributeInterface::ENTITY_TYPE_CODE,
+                            $searchCriteria
+                        )->getItems();
                     }
                     foreach ($attributeObjectList as $attributeObject) {
-                        $attributeModel = $this->eavConfig->getAttribute($attributeObject->getEntityTypeId(), $attributeObject->getAttributeCode());
+                        $attributeModel = $this->eavConfig->getAttribute(
+                            $attributeObject->getEntityTypeId(),
+                            $attributeObject->getAttributeCode()
+                        );
                         /*$attributeOptions = $attributeModel->getSource()->getAllOptions();
                         $attributeCodes[$attributeObject->getId()] = [
                             $attributeObject->getAttributeCode() => $attributeOptions,
                         ];*/
                         $sourceAttribute = $attributeModel->getSource();
                         $attributeCode = $attributeObject->getAttributeCode() ?? "";
-                        $productAttributeValue = $product->getData($attributeCode) ? $product->getData($attributeCode) : "";
+                        $productAttributeValue = $product->getData($attributeCode) ?
+                            $product->getData($attributeCode) : "";
                         if ($sourceAttribute instanceof Table) {
                             $options = $sourceAttribute->getOptionText($productAttributeValue);
                         } elseif ($sourceAttribute instanceof SpecificSourceInterface) {
@@ -205,14 +222,19 @@ class RRocketProductAttributes
     }
 
     /**
+     * Method get configurable child attributes
+     *
      * @param \Magento\Catalog\Model\Product $child
      * @param array $data
      * @param array $storeList
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function getConfigurableChildAttributes($child, array $data, array $storeList = [Store::DEFAULT_STORE_ID]): array
-    {
+    public function getConfigurableChildAttributes(
+        $child,
+        array $data,
+        array $storeList = [Store::DEFAULT_STORE_ID]
+    ): array {
         if ($child->getId() && !empty($data)) {
             $attributeObjectList = [];
             $attributeCodes = [];
@@ -220,13 +242,20 @@ class RRocketProductAttributes
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::CONFIGURABLE && $item->getProductJsonBody() === ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT) {
+                if ($item->getProductType() === EnumProductType::CONFIGURABLE &&
+                    $item->getProductJsonBody() === ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
-                    $searchCriteria = $this->searchCriteriaBuilder->addFilter('attribute_id', $attributeListData, 'in')
-                        ->create();
-                    $attributeObjectList = $this->attributeRepository->getList(ProductAttributeInterface::ENTITY_TYPE_CODE, $searchCriteria)->getItems();
+                    $searchCriteria = $this->searchCriteriaBuilder->addFilter(
+                        'attribute_id',
+                        $attributeListData,
+                        'in'
+                    )->create();
+                    $attributeObjectList = $this->attributeRepository->getList(
+                        ProductAttributeInterface::ENTITY_TYPE_CODE,
+                        $searchCriteria
+                    )->getItems();
 
                     foreach ($attributeObjectList as $attributeObject) {
                         $attributeCode = $attributeObject->getAttributeCode() ?? "";
@@ -243,14 +272,19 @@ class RRocketProductAttributes
     }
 
     /**
-     * @param \Magento\Catalog\Model\Product $product
+     * Method get simple attributes
+     *
+     * @param ProductInterface $product
      * @param array $data
      * @param array $storeList
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function getSimpleAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]): array
-    {
+    public function getSimpleAttributes(
+        ProductInterface $product,
+        array $data,
+        array $storeList = [Store::DEFAULT_STORE_ID]
+    ): array {
         //TODO $storeList implementation
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
@@ -258,21 +292,30 @@ class RRocketProductAttributes
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::SIMPLE && $item->getProductJsonBody() === SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL) {
+                if ($item->getProductType() === EnumProductType::SIMPLE &&
+                    $item->getProductJsonBody() === SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
                     foreach ($attributeListData as $attribute) {
-                        $searchCriteria = $this->searchCriteriaBuilder->addFilter('attribute_id', $attribute)
-                            ->create();
-                        $attributeObjectList = $this->attributeRepository->getList(ProductAttributeInterface::ENTITY_TYPE_CODE, $searchCriteria)->getItems();
+                        $searchCriteria = $this->searchCriteriaBuilder->addFilter(
+                            'attribute_id',
+                            $attribute
+                        )->create();
+                        $attributeObjectList = $this->attributeRepository->getList(
+                            ProductAttributeInterface::ENTITY_TYPE_CODE,
+                            $searchCriteria
+                        )->getItems();
                     }
                     foreach ($attributeObjectList as $attributeObject) {
-                        $attributeModel = $this->eavConfig->getAttribute($attributeObject->getEntityTypeId(), $attributeObject->getAttributeCode());
-
+                        $attributeModel = $this->eavConfig->getAttribute(
+                            $attributeObject->getEntityTypeId(),
+                            $attributeObject->getAttributeCode()
+                        );
                         $sourceAttribute = $attributeModel->getSource();
                         $attributeCode = $attributeObject->getAttributeCode() ?? "";
-                        $productAttributeValue = $product->getData($attributeCode) ? $product->getData($attributeCode) : "";
+                        $productAttributeValue = $product->getData($attributeCode) ?
+                            $product->getData($attributeCode) : "";
                         if ($sourceAttribute instanceof Table) {
                             $options = $sourceAttribute->getOptionText($productAttributeValue);
                         } elseif ($sourceAttribute instanceof SpecificSourceInterface) {
@@ -295,14 +338,19 @@ class RRocketProductAttributes
     }
 
     /**
-     * @param \Magento\Catalog\Model\Product $product
+     * Method get simple params attributes
+     *
+     * @param ProductInterface $product
      * @param array $data
      * @param array $storeList
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function getSimpleParamsAttributes($product, array $data, array $storeList = [Store::DEFAULT_STORE_ID]): array
-    {
+    public function getSimpleParamsAttributes(
+        ProductInterface $product,
+        array $data,
+        array $storeList = [Store::DEFAULT_STORE_ID]
+    ): array {
         //TODO $storeList implementationgetSimpleParamsAttributes
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
@@ -310,21 +358,31 @@ class RRocketProductAttributes
             $options = [];
             /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
-                if ($item->getProductType() === EnumProductType::SIMPLE && $item->getProductJsonBody() === SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS) {
+                if ($item->getProductType() === EnumProductType::SIMPLE &&
+                    $item->getProductJsonBody() === SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS) {
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
                     foreach ($attributeListData as $attribute) {
-                        $searchCriteria = $this->searchCriteriaBuilder->addFilter('attribute_id', $attribute)
-                            ->create();
-                        $attributeObjectList = $this->attributeRepository->getList(ProductAttributeInterface::ENTITY_TYPE_CODE, $searchCriteria)->getItems();
+                        $searchCriteria = $this->searchCriteriaBuilder->addFilter(
+                            'attribute_id',
+                            $attribute
+                        )->create();
+                        $attributeObjectList = $this->attributeRepository->getList(
+                            ProductAttributeInterface::ENTITY_TYPE_CODE,
+                            $searchCriteria
+                        )->getItems();
                     }
                     foreach ($attributeObjectList as $attributeObject) {
-                        $attributeModel = $this->eavConfig->getAttribute($attributeObject->getEntityTypeId(), $attributeObject->getAttributeCode());
+                        $attributeModel = $this->eavConfig->getAttribute(
+                            $attributeObject->getEntityTypeId(),
+                            $attributeObject->getAttributeCode()
+                        );
 
                         $sourceAttribute = $attributeModel->getSource();
                         $attributeCode = $attributeObject->getAttributeCode() ?? "";
-                        $productAttributeValue = $product->getData($attributeCode) ? $product->getData($attributeCode) : "";
+                        $productAttributeValue = $product->getData($attributeCode) ?
+                            $product->getData($attributeCode) : "";
                         if ($sourceAttribute instanceof Table) {
                             $options = $sourceAttribute->getOptionText($productAttributeValue);
                         } elseif ($sourceAttribute instanceof SpecificSourceInterface) {

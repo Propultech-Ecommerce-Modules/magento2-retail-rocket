@@ -50,6 +50,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method build
+     *
      * @return array
      * @throws Exception
      */
@@ -66,6 +68,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method build by product type
+     *
      * @return array
      */
     private function buildByProductType(): array
@@ -82,6 +86,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method get request ID
+     *
      * @return int
      */
     public function getRequestId(): int
@@ -90,6 +96,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method set request ID
+     *
      * @param int $requestId
      * @return ProductRequestBuilder
      */
@@ -100,6 +108,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method get product
+     *
      * @return ProductInterface
      */
     public function getProduct(): ProductInterface
@@ -108,6 +118,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method set product
+     *
      * @param ProductInterface $product
      * @return ProductRequestBuilder
      */
@@ -140,6 +152,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method get product types
+     *
      * @return array
      */
     private function getProductTypes(): array

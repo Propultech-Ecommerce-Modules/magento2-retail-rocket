@@ -50,8 +50,8 @@ class RRocketProvider extends AbstractDataProvider
     }
 
     /**
-     * {@inheritdoc}
-     * @since 101.0.0
+     * @inheritdoc
+     * @since 1.0.0
      */
     public function getData(): array
     {

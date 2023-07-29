@@ -6,9 +6,6 @@ namespace Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes;
 use Linets\RetailRocket\Model\ResourceModel\ProductConfigAttributes;
 use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
 
-/**
- * Class Collection
- */
 class Collection extends AbstractCollection
 {
 

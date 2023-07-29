@@ -20,9 +20,6 @@ use Magento\Rule\Model\AbstractModel;
 use Magento\Rule\Model\Action\Collection as RuleCollection;
 use Magento\Rule\Model\Condition\Combine;
 
-/**
- * Class ProductConfigAttributes
- */
 class ProductConfigAttributes extends AbstractModel implements
     ProductConfigAttributesInterface,
     IdentityInterface
@@ -40,6 +37,21 @@ class ProductConfigAttributes extends AbstractModel implements
      */
     public CollectionFactory $condProdCombineF;
 
+    /**
+     * ProductConfigAttributes constructor.
+     * @param Context $context
+     * @param Registry $registry
+     * @param FormFactory $formFactory
+     * @param TimezoneInterface $localeDate
+     * @param CombineFactory $condCombineFactory
+     * @param CollectionFactory $condProdCombineF
+     * @param AbstractResource|null $resource
+     * @param AbstractDb|null $resourceCollection
+     * @param array $data
+     * @param ExtensionAttributesFactory|null $extensionFactory
+     * @param AttributeValueFactory|null $customAttributeFactory
+     * @param Json|null $serializer
+     */
     public function __construct(
         Context                    $context,
         Registry                   $registry,
@@ -56,10 +68,23 @@ class ProductConfigAttributes extends AbstractModel implements
     ) {
         $this->condCombineFactory = $condCombineFactory;
         $this->condProdCombineF = $condProdCombineF;
-        parent::__construct($context, $registry, $formFactory, $localeDate, $resource, $resourceCollection, $data, $extensionFactory, $customAttributeFactory, $serializer);
+        parent::__construct(
+            $context,
+            $registry,
+            $formFactory,
+            $localeDate,
+            $resource,
+            $resourceCollection,
+            $data,
+            $extensionFactory,
+            $customAttributeFactory,
+            $serializer
+        );
     }
 
     /**
+     * Method getConditionsFieldSetId
+     *
      * @param string $formName
      * @return string
      */
@@ -77,6 +102,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getRocketAttributeId
+     *
      * @return int|mixed|null
      */
     public function getRocketAttributeId(): ?string
@@ -85,6 +112,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setRocketAttributeId
+     *
      * @param int $rocketAttributeId
      * @return $this|ProductConfigAttributesInterface
      */
@@ -95,6 +124,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getStoreIdList
+     *
      * @return mixed|string
      */
     public function getStoreIdList(): ?string
@@ -103,6 +134,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setStoreIdList
+     *
      * @param string $storeIdList
      * @return $this|ProductConfigAttributesInterface
      */
@@ -113,6 +146,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getAttributeIdList
+     *
      * @return mixed|string
      */
     public function getAttributeIdList(): ?string
@@ -121,6 +156,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setAttributeIdList
+     *
      * @param string $attributeIdList
      * @return $this|ProductConfigAttributesInterface
      */
@@ -131,6 +168,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getCustomAttributeCode
+     *
      * @return mixed|string
      */
     public function getCustomAttributeCode(): ?string
@@ -139,6 +178,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setCustomAttributeCode
+     *
      * @param string $customAttributeCode
      * @return $this|ProductConfigAttributesInterface
      */
@@ -149,6 +190,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getProductType
+     *
      * @return mixed|string
      */
     public function getProductType(): ?string
@@ -157,6 +200,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setProductType
+     *
      * @param string $productType
      * @return $this|ProductConfigAttributesInterface
      */
@@ -167,6 +212,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getProductJsonBody
+     *
      * @return mixed|string
      */
     public function getProductJsonBody(): ?string
@@ -175,6 +222,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setProductJsonBody
+     *
      * @param string $productJsonBody
      * @return $this|ProductConfigAttributesInterface
      */
@@ -185,6 +234,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getConditionsSerialized
+     *
      * @return mixed|string
      */
     public function getConditionsSerialized(): ?string
@@ -193,6 +244,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setConditionsSerialized
+     *
      * @param string $conditionsSerialized
      * @return $this|ProductConfigAttributesInterface
      */
@@ -203,6 +256,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getCreatedAt
+     *
      * @return mixed|string
      */
     public function getCreatedAt(): ?string
@@ -211,6 +266,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setCreatedAt
+     *
      * @param string $createdAt
      * @return $this|ProductConfigAttributesInterface
      */
@@ -221,6 +278,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method getUpdatedAt
+     *
      * @return mixed|string
      */
     public function getUpdatedAt(): ?string
@@ -229,6 +288,8 @@ class ProductConfigAttributes extends AbstractModel implements
     }
 
     /**
+     * Method setUpdatedAt
+     *
      * @param string $updatedAt
      * @return $this|ProductConfigAttributesInterface
      */
