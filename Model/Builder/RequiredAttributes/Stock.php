@@ -50,12 +50,16 @@ class Stock
      */
     private function checkStockStatus(): void
     {
+        $qty = 0;
         $stock = $this->stockData->execute($this->product->getSku());
         /** @var \Magento\Inventory\Model\SourceItem $stockInformation */
-        $stockInformation = array_shift($stock);
+        $stockInformation = count($stock) ? reset($stock) : [];
         $stockStatus = !empty($stockInformation) && $stockInformation->getData("status") ?
             $stockInformation->getData("status") : 0;
-        $this->setStockStatus($stockStatus > 0);
+        if ((int)$stockStatus > 0) {
+            $qty = $stockInformation->getData("quantity") ?? 0;
+        }
+        $this->setStockStatus((int)$qty > 0);
     }
 
     /**
