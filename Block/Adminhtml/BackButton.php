@@ -9,6 +9,8 @@ class BackButton extends GenericButton implements ButtonProviderInterface
 {
 
     /**
+     * Method get button data
+     *
      * @return array
      */
     public function getButtonData(): array
@@ -22,6 +24,8 @@ class BackButton extends GenericButton implements ButtonProviderInterface
     }
 
     /**
+     * Method get back URL
+     *
      * @return string
      */
     public function getBackUrl(): string

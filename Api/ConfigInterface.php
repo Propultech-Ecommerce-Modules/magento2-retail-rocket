@@ -34,6 +34,7 @@ interface ConfigInterface
     public const XML_CONFIG_PATH_EMPTY_SEARCH = 'empty_search';
 
     /**
+     * Method get section
      *
      * @param string $group
      * @return array

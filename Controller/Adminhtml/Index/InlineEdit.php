@@ -40,6 +40,8 @@ class InlineEdit extends Action
     }
 
     /**
+     * Method execute
+     *
      * @return ResponseInterface|\Magento\Framework\Controller\Result\Json|\Magento\Framework\Controller\ResultInterface
      */
     public function execute(): ResultInterface
@@ -57,7 +59,7 @@ class InlineEdit extends Action
                     try {
                         /** @var \Linets\RetailRocket\Api\Data\ProductConfigAttributesInterface $model */
                         $model = $this->repository->getById($modelId);
-                        $model->setData(array_merge($model->getData(), $postItems[$modelId]));
+                        $model->setData(array_merge($model->getData(), $postItems[$modelId]));// @codingStandardsIgnoreLine
                         $this->repository->save($model);
                     } catch (Exception $e) {
                         $messages[] = "[Row Product Attributes ID: {$modelId}]  {$e->getMessage()}";

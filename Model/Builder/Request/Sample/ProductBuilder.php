@@ -33,7 +33,7 @@ class ProductBuilder implements BuilderProductTypeInterface
         $request = [];
 
         if (empty($this->product)) {
-            throw new Exception(
+            throw new Exception( // @codingStandardsIgnoreLine
                 __("The request does not have enough parameters. Please verify and try again.")
             );
         }

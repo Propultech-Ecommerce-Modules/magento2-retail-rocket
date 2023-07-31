@@ -50,6 +50,8 @@ class MassDelete extends Action
     }
 
     /**
+     * Method execute
+     *
      * @return ResponseInterface|\Magento\Framework\Controller\ResultInterface
      * @throws LocalizedException
      */
@@ -63,7 +65,10 @@ class MassDelete extends Action
             $item->setId($item->getRocketAttributeId());
             try {
                 $this->repository->delete($item);
-                $this->messageManager->addSuccessMessage(__('A total of %1 record(s) have been deleted.', $collectionSize));
+                $this->messageManager->addSuccessMessage(__(
+                    'A total of %1 record(s) have been deleted.',
+                    $collectionSize
+                ));
             } catch (NoSuchEntityException $e) {
                 $this->messageManager->addErrorMessage($e->getMessage());
             } catch (LocalizedException $e) {

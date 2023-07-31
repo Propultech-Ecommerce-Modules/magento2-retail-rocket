@@ -203,6 +203,7 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method gt product
      *
      * @return ProductInterface
      */
@@ -212,6 +213,7 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method set product
      *
      * @param ProductInterface $product
      * @return ProductConfigurableBuilder
@@ -223,6 +225,7 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method set children data
      *
      * @param array $rocketAttributes
      * @return array
@@ -304,11 +307,12 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method get media base URL
      *
-     * @param $product
+     * @param ProductInterface $product
      * @return string
      */
-    public function getMediaBaseUrl($product): string
+    public function getMediaBaseUrl(ProductInterface $product): string
     {
         $smallImageUrlNew = $this->getCatalogViewImages($product);
         if (!empty($smallImageUrlNew) && $smallImageUrlNew !== "") {
@@ -338,22 +342,24 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method get catalog view images
      *
-     * @param $product
+     * @param ProductInterface $product
      * @return string
      */
-    private function getCatalogViewImages($product): string
+    private function getCatalogViewImages(ProductInterface $product): string
     {
         $image = $this->images->setProduct($product)->getImage();
         return $image->getData('url') ?? "";
     }
 
     /**
+     * Method get configurable attribute swatch data
      *
-     * @param $allProducts
+     * @param array $allProducts
      * @return array
      */
-    private function getConfigurableAttributeSwatchData($allProducts): array
+    private function getConfigurableAttributeSwatchData(array $allProducts): array
     {
         if ($this->product && $allProducts) {
             $options = $this->getCustomOptions($allProducts);
@@ -382,11 +388,12 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method get custom options
      *
-     * @param $allowedProducts
+     * @param array $allowedProducts
      * @return array
      */
-    private function getCustomOptions($allowedProducts): array
+    private function getCustomOptions(array $allowedProducts): array
     {
         $options = [];
         $allowAttributes = $this->configurableHelper->getAllowAttributes($this->product);
@@ -405,6 +412,7 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method filter custom rocket attributes
      *
      * @param array $customRocketAttributes
      * @param string $childConfigAttributeOption
@@ -424,7 +432,6 @@ class ProductConfigurableBuilder implements BuilderInterface
 
         return $childConfigOptionData;
     }
-
 
     /**
      * Method get store ID

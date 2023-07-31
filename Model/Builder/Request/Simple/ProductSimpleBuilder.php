@@ -110,6 +110,8 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
+     * Method build
+     *
      * @return array
      * @throws Exception
      * @throws NoSuchEntityException
@@ -162,7 +164,8 @@ class ProductSimpleBuilder implements BuilderInterface
                 array_merge($firstPart, $arrayCustomAttributes, $secondPart);
             $arrayParamsAttributes = $this->setSimpleParamsAttributes($rocketAttributes);
             if (!empty($arrayParamsAttributes)) {
-                $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL][SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS] =
+                $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL]
+                [SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS] =
                     $this->setSimpleParamsAttributes($rocketAttributes);
             }
         }
@@ -173,6 +176,8 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
+     * Method getProduct
+     *
      * @return \Magento\Catalog\Model\Product
      */
     public function getProduct(): ProductInterface
@@ -181,6 +186,8 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
+     * Method setProduct
+     *
      * @param \Magento\Catalog\Model\Product $product
      * @return ProductSimpleBuilder
      */
@@ -191,31 +198,37 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
-     * @param $product
+     * Method getMediaBaseUrl
+     *
+     * @param ProductInterface $product
      * @return string
      */
-    private function getMediaBaseUrl($product): string
+    private function getMediaBaseUrl(ProductInterface $product): string
     {
         $smallImageUrlNew = $this->getCatalogViewImages($product);
         return $smallImageUrlNew;
     }
 
     /**
-     * @param $product
+     * Method getCatalogViewImages
+     *
+     * @param ProductInterface $product
      * @return string
      */
-    private function getCatalogViewImages($product): string
+    private function getCatalogViewImages(ProductInterface $product): string
     {
         $image = $this->images->setProduct($product)->getImage();
         return $image->getData('url') ?? "";
     }
 
     /**
-     * @param $rocketAttributes
+     * Method setCustomSimpleAttributes
+     *
+     * @param array $rocketAttributes
      * @return array
      * @throws Exception
      */
-    private function setCustomSimpleAttributes($rocketAttributes): array
+    private function setCustomSimpleAttributes(?array $rocketAttributes): array
     {
         $rocketCustomAttributes = [];
         $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleAttributes($this->product, $rocketAttributes);
@@ -230,11 +243,13 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
-     * @param $rocketAttributes
+     * Method setSimpleParamsAttributes
+     *
+     * @param array $rocketAttributes
      * @return array
      * @throws Exception
      */
-    private function setSimpleParamsAttributes($rocketAttributes): array
+    private function setSimpleParamsAttributes(?array $rocketAttributes): array
     {
         $rocketCustomAttributes = [];
         $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleParamsAttributes(

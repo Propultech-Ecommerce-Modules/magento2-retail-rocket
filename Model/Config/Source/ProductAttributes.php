@@ -15,7 +15,6 @@ class ProductAttributes implements OptionSourceInterface
      */
     private CollectionFactory $collectionFactory;
 
-
     /**
      * ProductAttributes constructor.
      * @param CollectionFactory $collectionFactory
@@ -27,6 +26,8 @@ class ProductAttributes implements OptionSourceInterface
     }
 
     /**
+     * Returns option array
+     *
      * @return array
      */
     public function toOptionArray(): array

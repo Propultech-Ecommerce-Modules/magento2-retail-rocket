@@ -130,7 +130,7 @@ interface ProductConfigAttributesInterface
     public function setConditionsSerialized($conditionsSerialized);
 
     /**
-     * get created date
+     * Get created date
      *
      * @return string
      */

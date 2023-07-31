@@ -29,6 +29,7 @@ class Price
     private bool $withDiscount = false;
 
     /**
+     * Method getData
      *
      * @return array
      */
@@ -62,6 +63,7 @@ class Price
     }
 
     /**
+     * Method getPrice
      *
      * @return string
      */
@@ -71,6 +73,7 @@ class Price
     }
 
     /**
+     * Method setPrice
      *
      * @param string $price
      * @return Price
@@ -82,6 +85,7 @@ class Price
     }
 
     /**
+     * Method isWithDiscount
      *
      * @return bool
      */
@@ -91,6 +95,7 @@ class Price
     }
 
     /**
+     * Method setWithDiscount
      *
      * @param bool $withDiscount
      * @return Price
@@ -102,6 +107,7 @@ class Price
     }
 
     /**
+     * Method getProduct
      *
      * @return \Magento\Catalog\Model\Product
      */
@@ -111,6 +117,7 @@ class Price
     }
 
     /**
+     * Method setProduct
      *
      * @param ProductInterface $product
      * @return Price
@@ -122,6 +129,7 @@ class Price
     }
 
     /**
+     * Method getFinalPrice
      *
      * @return string
      */
@@ -131,6 +139,7 @@ class Price
     }
 
     /**
+     * Method setFinalPrice
      *
      * @param string $finalPrice
      * @return Price

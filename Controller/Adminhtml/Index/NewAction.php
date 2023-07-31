@@ -31,6 +31,8 @@ class NewAction extends Action
     }
 
     /**
+     * Method execute
+     *
      * @return ResponseInterface|\Magento\Framework\Controller\ResultInterface
      */
     public function execute(): ResultInterface

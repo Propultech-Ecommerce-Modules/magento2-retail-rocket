@@ -14,7 +14,6 @@ class ProductTypes extends AbstractSource
      */
     private TypeFactory $productTypeFactory;
 
-
     /**
      * ProductTypes constructor.
      * @param TypeFactory $productTypeFactory
@@ -26,17 +25,21 @@ class ProductTypes extends AbstractSource
     }
 
     /**
+     * Returns all options array
+     *
      * @return array
      */
     public function getAllOptions(): array
     {
-        return $this->_options = $this->ProductTypesToOptions();
+        return $this->_options = $this->productTypesToOptions();
     }
 
     /**
+     * Returns product type options
+     *
      * @return array
      */
-    private function ProductTypesToOptions(): array
+    private function productTypesToOptions(): array
     {
         $productTypeCollection = $this->productTypeFactory->create();
         $values = $productTypeCollection->getOptionArray();

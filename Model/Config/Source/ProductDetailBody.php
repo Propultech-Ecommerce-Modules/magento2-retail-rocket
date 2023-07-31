@@ -11,6 +11,8 @@ class ProductDetailBody extends AbstractSource
 {
 
     /**
+     * Returns all options array
+     *
      * @return array
      */
     public function getAllOptions(): array
@@ -19,15 +21,21 @@ class ProductDetailBody extends AbstractSource
     }
 
     /**
+     * Method set options in array
+     *
      * @return array
      */
     private function setOptionBody(): array
     {
         $values = [
-            ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL => ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL,
-            ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT => ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT,
-            SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS => SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS,
-            ConfigurableJsonBodyInterface::CONFIGURABLE_OTHER => ConfigurableJsonBodyInterface::CONFIGURABLE_OTHER
+            ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL =>
+                ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL,
+            ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT =>
+                ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT,
+            SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS =>
+                SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS,
+            ConfigurableJsonBodyInterface::CONFIGURABLE_OTHER =>
+                ConfigurableJsonBodyInterface::CONFIGURABLE_OTHER
         ];
 
         $options = [];
