@@ -1,5 +1,8 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.1.3
+    - A new method of validation for product availability based on quantity has been added.
+    - A fallback has been implemented for configurable products to set the price when products are out of stock.
 ## 1.1.2
     - The CLI store ID parameter is now required.
     - The version in the module and composer files has been corrected and set accurately.
