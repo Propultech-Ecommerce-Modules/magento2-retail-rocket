@@ -135,7 +135,7 @@ class ProductSimpleBuilder implements BuilderInterface
             $this->escaper->escapeHtml($this->product->getName()) : "";
         $productDescriptionCustom = $arrayCustomAttributes["description"] ?? $productDescription;
         $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL] = [
-            "id" => $this->product->getEntityId(),
+            "id" => (int)$this->product->getEntityId(),
             "name" => $this->escaper->escapeHtml($this->product->getName()),
             "price" => $simplePrices["withDiscount"] ? $simplePrices["finalPrice"] : $simplePrices["price"],
             "pictureUrl" => $this->getMediaBaseUrl($this->product),

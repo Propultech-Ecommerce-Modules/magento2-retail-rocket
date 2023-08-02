@@ -1,5 +1,7 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.1.4
+    - Product ID has been fixed from string to int.
 ## 1.1.3
     - A new method of validation for product availability based on quantity has been added.
     - A fallback has been implemented for configurable products to set the price when products are out of stock.

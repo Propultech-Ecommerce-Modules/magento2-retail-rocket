@@ -164,7 +164,7 @@ class ProductConfigurableBuilder implements BuilderInterface
         $productDescriptionCustom = $arrayCustomAttributes["description"] ?? $productDescription;
         $configurablePrice = $this->configurablePrice($childrenProducts["price_child"], $configurablePrices);
         $request[ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL] = [
-            "groupId" => $this->product->getEntityId(),
+            "groupId" => (int)$this->product->getEntityId(),
             "name" => $this->escaper->escapeHtml($this->product->getName()),
             "price" => $configurablePrice["price"],
             "pictureUrl" => $this->getMediaBaseUrl($this->product),
