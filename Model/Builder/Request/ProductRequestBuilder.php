@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace Linets\RetailRocket\Model\Builder\Request;
 
-use Linets\RetailRocket\Api\Enum\ProductTypeInterface as EnumProductType;
 use Linets\RetailRocket\Model\Builder\BuilderInterface;
-use Linets\RetailRocket\Model\Builder\Request\Configurable\ProductConfigurableBuilder;
-use Linets\RetailRocket\Model\Builder\Request\Simple\ProductSimpleBuilder;
 use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Catalog\Model\Product\TypeFactory;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\LocalizedException as Exception;
+use Linets\RetailRocket\Helper\Product\ProductTypePool;
+use Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface;
 
 class ProductRequestBuilder implements BuilderInterface
 {
@@ -29,31 +28,30 @@ class ProductRequestBuilder implements BuilderInterface
      */
     private TypeFactory $productTypeFactory;
     /**
-     * @var ProductConfigurableBuilder
+     * @var ProductTypePool
      */
-    private ProductConfigurableBuilder $productConfigurableBuilder;
+    private $productBuilderTypePool;
     /**
-     * @var ProductSimpleBuilder
+     * @var int
      */
-    private ProductSimpleBuilder $productSimpleBuilder;
+    private ?int $storeId;
 
     /**
      * ProductRequestBuilder constructor.
      * @param TypeFactory $productType
-     * @param ProductConfigurableBuilder $productConfigurableBuilder
-     * @param ProductSimpleBuilder $productSimpleBuilder
+     * @param ProductTypePool $productBuilderTypePool
      */
     public function __construct(
         TypeFactory                $productType,
-        ProductConfigurableBuilder $productConfigurableBuilder,
-        ProductSimpleBuilder       $productSimpleBuilder
+        ProductTypePool            $productBuilderTypePool
     ) {
         $this->productTypeFactory = $productType;
-        $this->productConfigurableBuilder = $productConfigurableBuilder;
-        $this->productSimpleBuilder = $productSimpleBuilder;
+        $this->productBuilderTypePool = $productBuilderTypePool;
     }
 
     /**
+     * Method build
+     *
      * @return array
      * @throws Exception
      */
@@ -70,38 +68,26 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method build by product type
+     *
      * @return array
-     * @throws Exception
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     private function buildByProductType(): array
     {
         $currentProductType = $this->product->getTypeId();
-        $result = [];
-        switch ($currentProductType) {
-            case EnumProductType::CONFIGURABLE === $currentProductType:
-                $result = $this->productConfigurableBuilder->setProduct($this->product)->build();
-                break;
-            case EnumProductType::SIMPLE === $currentProductType:
-                $result = $this->productSimpleBuilder->setProduct($this->product)->build();
-                break;
-            case EnumProductType::GROUPED === $currentProductType:
-                // TODO: implement grouped product builder.
-            case EnumProductType::BUNDLE === $currentProductType:
-                // TODO: implement bundle product builder.
-            case EnumProductType::DOWNLOADABLE === $currentProductType:
-                // TODO: implement downloadable product builder.
-            case EnumProductType::GIFTCARD === $currentProductType:
-                // TODO: implement gift-card product builder.
-            case EnumProductType::VIRTUAL === $currentProductType:
-                // TODO: implement virtual product builder.
-                break;
+        $builderClass = $this->productBuilderTypePool->getByProductType($currentProductType);
+        /** @var BuilderProductTypeInterface $builder */
+        $builder = $this->productBuilderTypePool->get($builderClass);
+        if (empty($this->storeId)) {
+            return $builder->setProduct($this->product)->build();
         }
 
-        return $result;
+        return $builder->setProduct($this->product)->setStoreId((int)$this->storeId)->build();
     }
 
     /**
+     * Method get request ID
+     *
      * @return int
      */
     public function getRequestId(): int
@@ -110,6 +96,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method set request ID
+     *
      * @param int $requestId
      * @return ProductRequestBuilder
      */
@@ -120,6 +108,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method get product
+     *
      * @return ProductInterface
      */
     public function getProduct(): ProductInterface
@@ -128,6 +118,8 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method set product
+     *
      * @param ProductInterface $product
      * @return ProductRequestBuilder
      */
@@ -138,6 +130,30 @@ class ProductRequestBuilder implements BuilderInterface
     }
 
     /**
+     * Method get store ID
+     *
+     * @return int
+     */
+    public function getStoreId(): ?int
+    {
+        return $this->storeId;
+    }
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return ProductRequestBuilder
+     */
+    public function setStoreId(?int $storeId): self
+    {
+        $this->storeId = $storeId;
+        return $this;
+    }
+
+    /**
+     * Method get product types
+     *
      * @return array
      */
     private function getProductTypes(): array

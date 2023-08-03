@@ -80,5 +80,43 @@
    - \Linets\RetailRocket\Model\Builder\Request\Simple\ProductSimpleBuilder
 
 
+    To create and assign a new "Product Builder" class for building
+    the Retail Rocket request JSON, the new class needs to implement the related interface:
+    
+    Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface
+    
+    It should also be set to a product type, which is specified by a string. 
+    These values can be specified in the etc/di.xml file as shown below:
+    
+    <type name="Linets\RetailRocket\Helper\Product\ProductTypePool">
+        <arguments>
+            <argument name="instancesByProductBuilderType" xsi:type="array">
+                <item name="simple" xsi:type="string">
+                    Linets\RetailRocket\Model\Builder\Request\Simple\ProductSimpleBuilder
+                </item>
+                <item name="configurable" xsi:type="string">
+                    Linets\RetailRocket\Model\Builder\Request\Configurable\ProductConfigurableBuilder
+                </item>
+                <item name="virtual" xsi:type="string">
+                    Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface
+                </item>
+                <item name="bundle" xsi:type="string">
+                    Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface
+                </item>
+                <item name="downloadable" xsi:type="string">
+                    Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface
+                </item>
+                <item name="giftcard" xsi:type="string">
+                    Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface
+                </item>
+                <item name="grouped" xsi:type="string">
+                    Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface
+                </item>
+                <item name="default" xsi:type="string">
+                    Linets\RetailRocket\Model\Builder\BuilderProductTypeInterface
+                </item>
+            </argument>
+        </arguments>
+    </type>
 
 

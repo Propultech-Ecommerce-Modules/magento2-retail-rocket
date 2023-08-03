@@ -39,6 +39,8 @@ class DataProvider extends AbstractDataProvider
     }
 
     /**
+     * Method get data
+     *
      * @return array
      */
     public function getData(): array

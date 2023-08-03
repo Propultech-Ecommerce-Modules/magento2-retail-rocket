@@ -27,7 +27,8 @@ interface ProductConfigAttributesRepositoryInterface
      *
      * @param int $id
      * @return ProductConfigAttributesInterface
-     * @throws \Magento\Framework\Exception\NoSuchEntityException If ProductConfigAttributes with the specified ID does not exist.
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * If ProductConfigAttributes with the specified ID does not exist.
      * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function getById($id);
@@ -45,7 +46,8 @@ interface ProductConfigAttributesRepositoryInterface
      *
      * @param ProductConfigAttributesInterface $object
      * @return bool True if the entity was deleted
-     * @throws \Magento\Framework\Exception\NoSuchEntityException If ProductConfigAttributes with the specified ID does not exist.
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * If ProductConfigAttributes with the specified ID does not exist.
      * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function delete(ProductConfigAttributesInterface $object);
@@ -55,7 +57,8 @@ interface ProductConfigAttributesRepositoryInterface
      *
      * @param int $id
      * @return bool True if the entity was deleted
-     * @throws \Magento\Framework\Exception\NoSuchEntityException If ProductConfigAttributes with the specified ID does not exist.
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * If ProductConfigAttributes with the specified ID does not exist.
      * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function deleteById($id);

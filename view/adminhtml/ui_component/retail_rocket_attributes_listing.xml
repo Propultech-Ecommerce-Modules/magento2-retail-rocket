@@ -53,11 +53,13 @@
                 </storageConfig>
                 <childDefaults>
                     <param name="provider" xsi:type="string">
-                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.listing_filters
+                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.
+                        listing_filters
                     </param>
                     <param name="imports" xsi:type="array">
                         <item name="visible" xsi:type="string">
-                            retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.bookmarks:current.columns.${ $.index }.visible
+                            retail_rocket_attributes_listing.retail_rocket_attributes_listing.listing_top.
+                            bookmarks:current.columns.${ $.index }.visible
                         </item>
                     </param>
                 </childDefaults>
@@ -93,13 +95,15 @@
                 <param name="indexField" xsi:type="string">rocket_attribute_id</param>
                 <param name="enabled" xsi:type="boolean">true</param>
                 <param name="selectProvider" xsi:type="string">
-                    retail_rocket_attributes_listing.retail_rocket_attributes_listing.retail_rocket_attributes_columns.ids
+                    retail_rocket_attributes_listing.retail_rocket_attributes_listing.
+                    retail_rocket_attributes_columns.ids
                 </param>
             </editorConfig>
             <childDefaults>
                 <param name="fieldAction" xsi:type="array">
                     <item name="provider" xsi:type="string">
-                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.retail_rocket_attributes_columns_editor
+                        retail_rocket_attributes_listing.retail_rocket_attributes_listing.
+                        retail_rocket_attributes_columns_editor
                     </item>
                     <item name="target" xsi:type="string">startEdit</item>
                     <item name="params" xsi:type="array">

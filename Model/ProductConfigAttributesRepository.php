@@ -16,9 +16,6 @@ use Magento\Framework\Exception\CouldNotDeleteException;
 use Magento\Framework\Exception\CouldNotSaveException;
 use Magento\Framework\Exception\NoSuchEntityException;
 
-/**
- * Class ProductConfigAttributesRepository
- */
 class ProductConfigAttributesRepository implements ProductConfigAttributesRepositoryInterface
 {
 
@@ -38,7 +35,6 @@ class ProductConfigAttributesRepository implements ProductConfigAttributesReposi
      * @var SearchResultsInterfaceFactory
      */
     private SearchResultsInterfaceFactory $searchResultsFactory;
-
 
     /**
      * ProductConfigAttributesRepository constructor.

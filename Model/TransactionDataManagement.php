@@ -61,7 +61,7 @@ class TransactionDataManagement implements TransactionDataManagementInterface
     public function getTransactionData(int $orderId, $quoteId): TransactionResultInterface
     {
         $order = $this->orderRepository->get($orderId);
-        if(!is_numeric($quoteId)) {
+        if (!is_numeric($quoteId)) {
             $quoteId = $this->maskedQuoteIdToQuoteId->execute($quoteId);
         }
         $this->validate($order, (int)$quoteId);
@@ -78,7 +78,7 @@ class TransactionDataManagement implements TransactionDataManagementInterface
 
             $qty = (int)$item->getQtyOrdered();
             $price = round((float)$item->getPrice());
-            if($item->getParentItemId()) {
+            if ($item->getParentItemId()) {
                 $price = round((float)$item->getParentItem()->getPrice());
             }
 

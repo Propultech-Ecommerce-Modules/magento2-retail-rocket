@@ -51,6 +51,8 @@ class Save extends Action
     }
 
     /**
+     * Method execute
+     *
      * @return ResponseInterface|\Magento\Framework\Controller\Result\Redirect|\Magento\Framework\Controller\ResultInterface
      */
     public function execute(): ResultInterface
@@ -86,7 +88,8 @@ class Save extends Action
                 $model->loadPost($data);
 
                 $attributeData = $data['attribute_id_list'] ?? [];
-                $attributeList = is_array($attributeData) && !empty($attributeData) ? implode(',', $attributeData) : "";
+                $attributeList = is_array($attributeData) && !empty($attributeData) ?
+                    implode(',', $attributeData) : "";
                 $storeData = $data['store_id_list'] ?? [];
                 $storeList = is_array($storeData) && !empty($storeData) ? implode(',', $storeData) : "";
                 $model->setAttributeId($data['attribute_id'] ?? '');
@@ -94,7 +97,9 @@ class Save extends Action
                 $model->setStoreIdList($storeList);
                 $model->setConditionsSerialized($data['condition'] ?? '');
                 $this->repository->save($model);
-                $this->messageManager->addSuccessMessage(__('Product attributes for Retail Rocket validation were saved successfully.'));
+                $this->messageManager->addSuccessMessage(
+                    __('Product attributes for Retail Rocket validation were saved successfully.')
+                );
                 if ($this->getRequest()->getParam('back')) {
                     return $resultRedirect->setPath(
                         '*/*/edit',
@@ -110,7 +115,10 @@ class Save extends Action
                     ['id' => $model->getRocketAttributeId()]
                 );
             } catch (Exception $e) {
-                $this->messageManager->addExceptionMessage($e, __('Something went wrong while saving the Product attributes for Retail Rocket.'));
+                $this->messageManager->addExceptionMessage(
+                    $e,
+                    __('Something went wrong while saving the Product attributes for Retail Rocket.')
+                );
             }
         }
 
@@ -118,6 +126,8 @@ class Save extends Action
     }
 
     /**
+     * Method prepare data
+     *
      * @param array $data
      * @return array
      */

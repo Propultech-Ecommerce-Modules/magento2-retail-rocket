@@ -33,6 +33,8 @@ class Stock
     }
 
     /**
+     * Method getData
+     *
      * @return bool
      */
     public function getData(): bool
@@ -42,18 +44,27 @@ class Stock
     }
 
     /**
+     * Method checkStockStatus
+     *
      * @return void
      */
     private function checkStockStatus(): void
     {
+        $qty = 0;
         $stock = $this->stockData->execute($this->product->getSku());
         /** @var \Magento\Inventory\Model\SourceItem $stockInformation */
-        $stockInformation = array_shift($stock);
-        $stockStatus = !empty($stockInformation) && $stockInformation->getData("status") ? $stockInformation->getData("status") : 0;
-        $this->setStockStatus($stockStatus > 0);
+        $stockInformation = count($stock) ? reset($stock) : [];
+        $stockStatus = !empty($stockInformation) && $stockInformation->getData("status") ?
+            $stockInformation->getData("status") : 0;
+        if ((int)$stockStatus > 0) {
+            $qty = $stockInformation->getData("quantity") ?? 0;
+        }
+        $this->setStockStatus((int)$qty > 0);
     }
 
     /**
+     * Method isStockStatus
+     *
      * @return bool
      */
     public function isStockStatus(): bool
@@ -62,6 +73,8 @@ class Stock
     }
 
     /**
+     * Method setStockStatus
+     *
      * @param bool $stockStatus
      * @return Stock
      */
@@ -72,6 +85,8 @@ class Stock
     }
 
     /**
+     * Method getProduct
+     *
      * @return \Magento\Catalog\Model\Product
      */
     public function getProduct(): ProductInterface
@@ -80,6 +95,8 @@ class Stock
     }
 
     /**
+     * Method setProduct
+     *
      * @param \Magento\Catalog\Model\Product $product
      * @return Stock
      */

@@ -35,6 +35,10 @@ class Category
      * @var CategoryCollectionFactory
      */
     private CategoryCollectionFactory $categoryCollectionFactory;
+    /**
+     * @var int
+     */
+    private ?int $storeId;
 
     /**
      * Category constructor.
@@ -57,6 +61,7 @@ class Category
     }
 
     /**
+     * Method getData
      *
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -72,6 +77,7 @@ class Category
     }
 
     /**
+     * Method getCategoryMainPath
      *
      * @return array
      * @throws NoSuchEntityException|\Magento\Framework\Exception\LocalizedException
@@ -89,13 +95,15 @@ class Category
     }
 
     /**
+     * Method getCategoriesFullPathName
      *
      * @return mixed
      * @throws NoSuchEntityException|\Magento\Framework\Exception\LocalizedException
      */
     private function getCategoriesFullPathName(): array
     {
-        $storeId = $this->storeManager->getStore()->getStoreId();
+        $storeId = empty($this->storeId) ?
+            $this->storeManager->getStore()->getStoreId() : $this->storeId;
         $rootCategoryId = $this->storeManager->getStore($storeId)->getRootCategoryId();
         $fullPathCategories = [];
         $categoryIds = $this->removeBlackListedCategories();
@@ -109,7 +117,7 @@ class Category
                 ->addAttributeToSort('level', 'desc');
 
             // Retrieve full path Id of each product category
-            $fullPathCategories = $this->retrieveFullPathId($collection, $storeId, $rootCategoryId);
+            $fullPathCategories = $this->retrieveFullPathId($collection, (int)$storeId, (int)$rootCategoryId);
         } else {
             return [];
         }
@@ -118,6 +126,7 @@ class Category
     }
 
     /**
+     * Method removeBlackListedCategories
      *
      * @return array
      * @throws NoSuchEntityException
@@ -129,7 +138,7 @@ class Category
         $categoryIds = [];
         foreach ($productCategoryIds as $categoryId) {
             if (!in_array($categoryId, $blackList)) {
-                $category = $this->getCategoryById($categoryId);
+                $category = $this->getCategoryById((int)$categoryId);
                 $categoryPath = !empty($category) ? $category->getPath() : null;
 
                 if (empty($categoryPath) || !$this->hasForbiddenCategory($categoryPath, $blackList)) {
@@ -142,11 +151,12 @@ class Category
     }
 
     /**
+     * Method getCategoryById
      *
-     * @param $categoryId
+     * @param int $categoryId
      * @return \Magento\Catalog\Api\Data\CategoryInterface|null
      */
-    private function getCategoryById($categoryId): ?CategoryInterface
+    private function getCategoryById(int $categoryId): ?CategoryInterface
     {
         try {
             $category = $this->categoryRepository->get($categoryId);
@@ -158,12 +168,13 @@ class Category
     }
 
     /**
+     * Method hasForbiddenCategory
      *
-     * @param $categoryPath
-     * @param $blackList
+     * @param string $categoryPath
+     * @param array $blackList
      * @return bool
      */
-    private function hasForbiddenCategory($categoryPath, $blackList): bool
+    private function hasForbiddenCategory(?string $categoryPath, array $blackList): bool
     {
         $arrayCategoryPathId = explode('/', $categoryPath);
         foreach ($arrayCategoryPathId as $categoryFromPathId) {
@@ -176,14 +187,15 @@ class Category
     }
 
     /**
+     * Method retrieveFullPathId
      *
      * @param \Magento\Catalog\Model\ResourceModel\Category\Collection $collection
-     * @param $storeId
-     * @param $rootCategoryId
+     * @param int $storeId
+     * @param int $rootCategoryId
      * @return array
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    private function retrieveFullPathId(Collection $collection, $storeId, $rootCategoryId): array
+    private function retrieveFullPathId(Collection $collection, int $storeId, int $rootCategoryId): array
     {
         $categories = [];
         foreach ($collection ?? [] as $productCategory) {
@@ -236,6 +248,7 @@ class Category
     }
 
     /**
+     * Method removeToExchangeCategories
      *
      * @param array $categories
      * @return array
@@ -260,6 +273,7 @@ class Category
     }
 
     /**
+     * Method canExchange
      *
      * @param string $category1
      * @param string $category2
@@ -286,6 +300,7 @@ class Category
     }
 
     /**
+     * Method getProduct
      *
      * @return \Magento\Catalog\Model\Product
      */
@@ -295,6 +310,7 @@ class Category
     }
 
     /**
+     * Method setProduct
      *
      * @param ProductInterface $product
      * @return Category
@@ -302,6 +318,28 @@ class Category
     public function setProduct(ProductInterface $product): self
     {
         $this->product = $product;
+        return $this;
+    }
+
+    /**
+     * Method get store ID
+     *
+     * @return int|null
+     */
+    public function getStoreId(): ?int
+    {
+        return $this->storeId;
+    }
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return Category
+     */
+    public function setStoreId(?int $storeId): self
+    {
+        $this->storeId = $storeId;
         return $this;
     }
 }

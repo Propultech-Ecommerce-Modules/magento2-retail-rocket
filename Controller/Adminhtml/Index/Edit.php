@@ -124,10 +124,12 @@ class Edit extends Action
     }
 
     /**
-     * @param $resultPage
+     * Method init page
+     *
+     * @param Page $resultPage
      * @return mixed
      */
-    protected function initPage($resultPage): Page
+    protected function initPage(Page $resultPage): Page
     {
         $resultPage->setActiveMenu('Linets_RetailRocket::linets_rrocket')
             ->addBreadcrumb(__('Retail Rocket'), __('Attribute'));

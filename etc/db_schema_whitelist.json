@@ -17,5 +17,25 @@
         "constraint": {
             "PRIMARY": true
         }
+    },
+    "linets_retail_rocket_change_log": {
+        "column": {
+            "product_change_id": true,
+            "product_entity_id": true,
+            "sku": true,
+            "product_status": true,
+            "type_id": true,
+            "qty": true,
+            "ready_for_bulk": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "IDX_6EF1F2A27045ECDF671DA82D9565491C": true,
+            "LINETS_RETAIL_ROCKET_CHANGE_LOG_SKU_TYPE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
     }
 }

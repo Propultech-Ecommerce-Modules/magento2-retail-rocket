@@ -33,5 +33,13 @@ script; ?>
 script; ?>
 <?php endif; ?>
 
-<?= /** @noEscape */
-$secureRenderer->renderTag('script', ['type' => 'text/javascript'], $scriptString, false); ?>
+<?php if (isset($scriptString)): ?>
+    <?= /** @noEscape */
+        $secureRenderer->renderTag(
+            'script',
+            ['type' => 'text/javascript'],
+            $scriptString,
+            false
+        );
+    ?>
+<?php endif; ?>

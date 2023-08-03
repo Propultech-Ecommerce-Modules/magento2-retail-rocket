@@ -49,8 +49,7 @@ class Product extends Configuration
         SerializerInterface   $serializer,
         ProductRequestBuilder $builder,
         Registry              $registry
-    )
-    {
+    ) {
         $this->builder = $builder;
         $this->registry = $registry;
         $this->serializer = $serializer;
@@ -144,11 +143,12 @@ class Product extends Configuration
      *
      * @return string
      */
-    private function getProductIds():string{
+    private function getProductIds(): string
+    {
         /** @var ProductInterface $product */
         $product = $this->registry->registry('product');
         $children = $product->getTypeInstance()->getChildrenIds($product->getEntityId());
-        if(is_array($children) && count($children)>0) {
+        if (is_array($children) && count($children)>0) {
             $ids = $this->serializer->serialize($children);
         } else {
             $ids = (string)$product->getId();

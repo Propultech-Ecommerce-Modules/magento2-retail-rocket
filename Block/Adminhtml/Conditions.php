@@ -126,8 +126,11 @@ class Conditions extends Generic implements TabInterface
      * @return \Magento\Framework\Data\Form
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    protected function addTabToForm($model, $fieldsetId = 'conditions_fieldset', $formName = 'retail_rocket_attributes_form'): Form
-    {
+    protected function addTabToForm(
+        $model,
+        $fieldsetId = 'conditions_fieldset',
+        $formName = 'retail_rocket_attributes_form'
+    ): Form {
         /** @var \Magento\Framework\Data\Form $form */
         $form = $this->_formFactory->create();
         $form->setHtmlIdPrefix('rule_');

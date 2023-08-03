@@ -1,9 +1,30 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.1.4
+    - Product ID has been fixed from string to int.
+## 1.1.3
+    - A new method of validation for product availability based on quantity has been added.
+    - A fallback has been implemented for configurable products to set the price when products are out of stock.
+## 1.1.2
+    - The CLI store ID parameter is now required.
+    - The version in the module and composer files has been corrected and set accurately.
+## 1.1.1
+    - Extensibility has been improved regarding product builder creation by product type.
+    This means you can now set a custom class for a specific product type.
+## 1.1.0
+    - Added new functionality through a CLI command to send product details
+      to the Retail Rocket API based on the Store ID.
+    - Created a change log table to store and update products on the 
+      Retail Rocket API.
+    - Implemented a capture event for changes or creations of products.
+    - Scheduled a cron job task to update products with new modifications for 
+      updating on the Retail Rocket API.
+    - Added a logger to record request and response details from products sent 
+      to the Retail Rocket API.
 ## 1.0.2
-    Fix similar products and related products ids
+    - Fix similar products and related products ids
     Added CHANGELOG.md
 ## 1.0.1
-    update Readme.md with most recent functionalities
+    - Update Readme.md with most recent functionalities
 ## 1.0.0
-    Module creation, visit README.md to review full functionalities list
+    - Module creation, visit README.md to review full functionalities list

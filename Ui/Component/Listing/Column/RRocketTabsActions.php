@@ -38,6 +38,8 @@ class RRocketTabsActions extends Column
     }
 
     /**
+     * Method prepare data source
+     *
      * @param array $dataSource
      * @return array
      */

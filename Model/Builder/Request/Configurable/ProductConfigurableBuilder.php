@@ -85,6 +85,10 @@ class ProductConfigurableBuilder implements BuilderInterface
      * @var \Magento\Framework\Escaper
      */
     private Escaper $escaper;
+    /**
+     * @var int
+     */
+    private ?int $storeId;
 
     /**
      * ConfigurableRequestBuilder constructor.
@@ -148,7 +152,8 @@ class ProductConfigurableBuilder implements BuilderInterface
             );
         }
 
-        $storeId = $this->storeManager->getStore()->getId() ?? [0];
+        $storeIdByManager = $this->storeManager->getStore()->getId() ?? 0;
+        $storeId = !empty($this->storeId) ? $this->storeId : $storeIdByManager;
         $rocketAttributes = $this->rocketProductAttributes->getAllAttributesByStore([$storeId]);
         $configurablePrices = $this->priceInformation->setProduct($this->getProduct())->getData();
         $childrenProducts = $this->setChildren($rocketAttributes);
@@ -157,18 +162,20 @@ class ProductConfigurableBuilder implements BuilderInterface
         $productDescription = !empty($this->product->getName()) ?
             $this->escaper->escapeHtml($this->product->getName()) : "";
         $productDescriptionCustom = $arrayCustomAttributes["description"] ?? $productDescription;
+        $configurablePrice = $this->configurablePrice($childrenProducts["price_child"], $configurablePrices);
         $request[ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL] = [
-            "groupId" => $this->product->getEntityId(),
+            "groupId" => (int)$this->product->getEntityId(),
             "name" => $this->escaper->escapeHtml($this->product->getName()),
-            "price" => $configurablePrices["withDiscount"] ?
-                $configurablePrices["finalPrice"] : $configurablePrices["price"],
+            "price" => $configurablePrice["price"],
             "pictureUrl" => $this->getMediaBaseUrl($this->product),
             "url" => $this->product->isVisibleInSiteVisibility() ? $this->product->getProductUrl() : null,
-            "isAvailable" => $this->stockData->setProduct($this->product)->getData(),
-            "categoryPaths" => $this->categoryPaths->setProduct($this->product)->getData(),
+            "isAvailable" => $this->isAvailable($childrenProducts["stock_values"] ?? []),
+            "categoryPaths" => $this->categoryPaths->setProduct($this->product)
+                ->setStoreId((int)$storeId)
+                ->getData(),
             "description" => $productDescriptionCustom,
             ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT => $childrenProducts["values"] ?? [],
-            "oldPrice" => $configurablePrices["price"],
+            "oldPrice" => $configurablePrice["oldPrice"],
         ];
 
         if (!empty($arrayCustomAttributes)) {
@@ -196,6 +203,7 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method gt product
      *
      * @return ProductInterface
      */
@@ -205,6 +213,7 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method set product
      *
      * @param ProductInterface $product
      * @return ProductConfigurableBuilder
@@ -216,6 +225,56 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method configurable is available
+     *
+     * @param array $availabilityProducts
+     * @return bool
+     */
+    private function isAvailable(array $availabilityProducts): bool
+    {
+        return array_key_exists('stock_ok', $availabilityProducts);
+    }
+
+    /**
+     * Retrieve prices for configurable.
+     *
+     * It will pick the first price from the product children that it finds.
+     *
+     * @param array $childPrices
+     * @param array $configurablePrices
+     * @return array
+     */
+    private function configurablePrice(array $childPrices, array $configurablePrices): array
+    {
+        $price = 0;
+        $oldPrice = 0;
+        $configurablePrice = $configurablePrices["withDiscount"] ?
+            $configurablePrices["finalPrice"] : $configurablePrices["price"];
+        $configurableOldPrice = $configurablePrices["price"];
+        if (!$configurablePrice > 0) {
+            foreach ($childPrices ?? [] as $productId => $priceData) {
+                if (!$price > 0) {
+                    $price = $priceData["price"] ?? 0;
+                }
+                if (!$oldPrice > 0) {
+                    $oldPrice = $priceData["oldPrice"] ?? 0;
+                }
+            }
+        } else {
+            return [
+                "price" => $configurablePrice,
+                "oldPrice" => $configurableOldPrice
+            ];
+        }
+
+        return [
+            "price" => $price,
+            "oldPrice" => $oldPrice
+        ];
+    }
+
+    /**
+     * Method set children data
      *
      * @param array $rocketAttributes
      * @return array
@@ -225,6 +284,8 @@ class ProductConfigurableBuilder implements BuilderInterface
         $keys = [];
         $childrenProducts = [];
         $childrenConfigurableAttributes = [];
+        $availabilityProduct = [];
+        $priceList = [];
         $configurableImageUrl = $this->getMediaBaseUrl($this->product);
 
         if (!method_exists($this->product->getTypeInstance(), 'getChildrenIds')) {
@@ -277,6 +338,11 @@ class ProductConfigurableBuilder implements BuilderInterface
                         }
                     }
                 }
+                if (!$isAvailable) {
+                    $availabilityProduct["stock_fail"][$sku] = true;
+                } else {
+                    $availabilityProduct["stock_ok"][$sku] = true;
+                }
                 $childrenProducts[$sku]['isAvailable'] = $isAvailable;
                 $childrenProducts[$sku]['name'] = $child->getName() ?? '';
                 foreach ($childrenConfigurableAttributes as $rocketKey => $customAttributeToJson) {
@@ -287,21 +353,26 @@ class ProductConfigurableBuilder implements BuilderInterface
                 $childrenProducts[$sku]['price'] = $childPrices["withDiscount"] ?
                     $childPrices["finalPrice"] : $childPrices["price"];
                 $childrenProducts[$sku]['oldPrice'] = $childPrices["price"];
+                $priceList[$sku]['price'] = $childrenProducts[$sku]['price'];
+                $priceList[$sku]['oldPrice'] = $childrenProducts[$sku]['oldPrice'];
             }
         }
 
         return [
             'keys' => $keys,
             'values' => $childrenProducts,
+            'stock_values' => $availabilityProduct,
+            'price_child' => $priceList
         ];
     }
 
     /**
+     * Method get media base URL
      *
-     * @param $product
+     * @param ProductInterface $product
      * @return string
      */
-    public function getMediaBaseUrl($product): string
+    public function getMediaBaseUrl(ProductInterface $product): string
     {
         $smallImageUrlNew = $this->getCatalogViewImages($product);
         if (!empty($smallImageUrlNew) && $smallImageUrlNew !== "") {
@@ -331,22 +402,24 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method get catalog view images
      *
-     * @param $product
+     * @param ProductInterface $product
      * @return string
      */
-    private function getCatalogViewImages($product): string
+    private function getCatalogViewImages(ProductInterface $product): string
     {
         $image = $this->images->setProduct($product)->getImage();
         return $image->getData('url') ?? "";
     }
 
     /**
+     * Method get configurable attribute swatch data
      *
-     * @param $allProducts
+     * @param array $allProducts
      * @return array
      */
-    private function getConfigurableAttributeSwatchData($allProducts): array
+    private function getConfigurableAttributeSwatchData(array $allProducts): array
     {
         if ($this->product && $allProducts) {
             $options = $this->getCustomOptions($allProducts);
@@ -375,11 +448,12 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method get custom options
      *
-     * @param $allowedProducts
+     * @param array $allowedProducts
      * @return array
      */
-    private function getCustomOptions($allowedProducts): array
+    private function getCustomOptions(array $allowedProducts): array
     {
         $options = [];
         $allowAttributes = $this->configurableHelper->getAllowAttributes($this->product);
@@ -398,6 +472,7 @@ class ProductConfigurableBuilder implements BuilderInterface
     }
 
     /**
+     * Method filter custom rocket attributes
      *
      * @param array $customRocketAttributes
      * @param string $childConfigAttributeOption
@@ -416,5 +491,27 @@ class ProductConfigurableBuilder implements BuilderInterface
         }
 
         return $childConfigOptionData;
+    }
+
+    /**
+     * Method get store ID
+     *
+     * @return int|null
+     */
+    public function getStoreId(): ?int
+    {
+        return $this->storeId;
+    }
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return ProductConfigurableBuilder
+     */
+    public function setStoreId(?int $storeId): self
+    {
+        $this->storeId = $storeId;
+        return $this;
     }
 }

@@ -31,6 +31,8 @@ class Index extends Action
     }
 
     /**
+     * Method execute
+     *
      * @return ResponseInterface|\Magento\Framework\Controller\ResultInterface|\Magento\Framework\View\Result\Page
      */
     public function execute(): ResultInterface

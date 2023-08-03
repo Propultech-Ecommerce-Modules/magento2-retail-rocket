@@ -66,6 +66,10 @@ class ProductSimpleBuilder implements BuilderInterface
      * @var \Magento\Framework\Escaper
      */
     private Escaper $escaper;
+    /**
+     * @var int
+     */
+    private ?int $storeId;
 
     /**
      * SimpleRequestBuilder constructor.
@@ -106,6 +110,8 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
+     * Method build
+     *
      * @return array
      * @throws Exception
      * @throws NoSuchEntityException
@@ -120,7 +126,8 @@ class ProductSimpleBuilder implements BuilderInterface
             );
         }
 
-        $storeId = $this->storeManager->getStore()->getId() ?? [0];
+        $storeIdByManager = $this->storeManager->getStore()->getId() ?? 0;
+        $storeId = !empty($this->storeId) ? $this->storeId : $storeIdByManager;
         $rocketAttributes = $this->rocketProductAttributes->getAllAttributesByStore([$storeId]);
         $simplePrices = $this->priceInformation->setProduct($this->getProduct())->getData();
         $arrayCustomAttributes = $this->setCustomSimpleAttributes($rocketAttributes);
@@ -128,13 +135,15 @@ class ProductSimpleBuilder implements BuilderInterface
             $this->escaper->escapeHtml($this->product->getName()) : "";
         $productDescriptionCustom = $arrayCustomAttributes["description"] ?? $productDescription;
         $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL] = [
-            "id" => $this->product->getEntityId(),
+            "id" => (int)$this->product->getEntityId(),
             "name" => $this->escaper->escapeHtml($this->product->getName()),
             "price" => $simplePrices["withDiscount"] ? $simplePrices["finalPrice"] : $simplePrices["price"],
             "pictureUrl" => $this->getMediaBaseUrl($this->product),
             "url" => $this->product->isVisibleInSiteVisibility() ? $this->product->getProductUrl() : null,
             "isAvailable" => $this->stockData->setProduct($this->product)->getData(),
-            "categoryPaths" => $this->categoryPaths->setProduct($this->product)->getData(),
+            "categoryPaths" => $this->categoryPaths->setProduct($this->product)
+                ->setStoreId((int)$storeId)
+                ->getData(),
             "description" => $productDescriptionCustom,
             "oldPrice" => $simplePrices["price"],
         ];
@@ -155,7 +164,8 @@ class ProductSimpleBuilder implements BuilderInterface
                 array_merge($firstPart, $arrayCustomAttributes, $secondPart);
             $arrayParamsAttributes = $this->setSimpleParamsAttributes($rocketAttributes);
             if (!empty($arrayParamsAttributes)) {
-                $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL][SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS] =
+                $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL]
+                [SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS] =
                     $this->setSimpleParamsAttributes($rocketAttributes);
             }
         }
@@ -166,6 +176,8 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
+     * Method getProduct
+     *
      * @return \Magento\Catalog\Model\Product
      */
     public function getProduct(): ProductInterface
@@ -174,6 +186,8 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
+     * Method setProduct
+     *
      * @param \Magento\Catalog\Model\Product $product
      * @return ProductSimpleBuilder
      */
@@ -184,31 +198,37 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
-     * @param $product
+     * Method getMediaBaseUrl
+     *
+     * @param ProductInterface $product
      * @return string
      */
-    private function getMediaBaseUrl($product): string
+    private function getMediaBaseUrl(ProductInterface $product): string
     {
         $smallImageUrlNew = $this->getCatalogViewImages($product);
         return $smallImageUrlNew;
     }
 
     /**
-     * @param $product
+     * Method getCatalogViewImages
+     *
+     * @param ProductInterface $product
      * @return string
      */
-    private function getCatalogViewImages($product): string
+    private function getCatalogViewImages(ProductInterface $product): string
     {
         $image = $this->images->setProduct($product)->getImage();
         return $image->getData('url') ?? "";
     }
 
     /**
-     * @param $rocketAttributes
+     * Method setCustomSimpleAttributes
+     *
+     * @param array $rocketAttributes
      * @return array
      * @throws Exception
      */
-    private function setCustomSimpleAttributes($rocketAttributes): array
+    private function setCustomSimpleAttributes(?array $rocketAttributes): array
     {
         $rocketCustomAttributes = [];
         $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleAttributes($this->product, $rocketAttributes);
@@ -223,11 +243,13 @@ class ProductSimpleBuilder implements BuilderInterface
     }
 
     /**
-     * @param $rocketAttributes
+     * Method setSimpleParamsAttributes
+     *
+     * @param array $rocketAttributes
      * @return array
      * @throws Exception
      */
-    private function setSimpleParamsAttributes($rocketAttributes): array
+    private function setSimpleParamsAttributes(?array $rocketAttributes): array
     {
         $rocketCustomAttributes = [];
         $arrayCustomAttributes = $this->rocketProductAttributes->getSimpleParamsAttributes(
@@ -242,5 +264,27 @@ class ProductSimpleBuilder implements BuilderInterface
         }
 
         return $rocketCustomAttributes;
+    }
+
+    /**
+     * Method get store ID
+     *
+     * @return int|null
+     */
+    public function getStoreId(): ?int
+    {
+        return $this->storeId;
+    }
+
+    /**
+     * Method set store ID
+     *
+     * @param int $storeId
+     * @return ProductSimpleBuilder
+     */
+    public function setStoreId(?int $storeId): self
+    {
+        $this->storeId = $storeId;
+        return $this;
     }
 }
