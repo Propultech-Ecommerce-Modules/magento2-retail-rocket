@@ -33,7 +33,8 @@ class Config implements ConfigInterface
     public function __construct(
         ScopeConfigInterface  $scopeConfig,
         StoreManagerInterface $storeManager
-    ) {
+    )
+    {
         $this->scopeConfig = $scopeConfig;
         $this->storeManager = $storeManager;
     }
@@ -54,7 +55,8 @@ class Config implements ConfigInterface
     {
         return $this->getConfig(
             ConfigInterface::XML_CONFIG_PATH_GROUP_GENERAL
-            . ConfigInterface::XML_CONFIG_PATH_MODULE_ENABLED
+            . ConfigInterface::XML_CONFIG_PATH_MODULE_ENABLED,
+            true
         );
     }
 
@@ -241,5 +243,18 @@ class Config implements ConfigInterface
             ConfigInterface::XML_CONFIG_PATH_GROUP_BLOCKS
             . ConfigInterface::XML_CONFIG_PATH_EMPTY_SEARCH
         ) ?? '';
+    }
+
+    /**
+     * @return bool
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     */
+    public function isAutoPushEnabled(): bool
+    {
+        return $this->getConfig(
+            ConfigInterface::XML_CONFIG_PATH_GROUP_AUTOPUSH
+            . ConfigInterface::XML_CONFIG_PATH_MODULE_ENABLED,
+            true
+        );
     }
 }
