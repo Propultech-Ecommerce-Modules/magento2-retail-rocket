@@ -17,6 +17,7 @@ interface ConfigInterface
     public const XML_CONFIG_PATH_GROUP_GENERAL = 'general/';
     public const XML_CONFIG_PATH_GROUP_CONFIG = 'general/configuration/';
     public const XML_CONFIG_PATH_GROUP_BLOCKS = 'general/blocks/';
+    public const XML_CONFIG_PATH_GROUP_AUTOPUSH = 'general/auto_push/';
     public const XML_CONFIG_PATH_MODULE_ENABLED = 'enabled';
     public const XML_CONFIG_PATH_PARTNER_ID = 'partner_id';
     public const XML_CONFIG_PATH_CATEGORIES_BLACKLIST = 'categories_black_list';

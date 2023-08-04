@@ -7,6 +7,7 @@ namespace Linets\RetailRocket\Plugin\PushEvents\Catalog\Product;
 use Magento\Inventory\Model\ResourceModel\SourceItem\SaveMultiple;
 use Magento\InventoryApi\Api\Data\SourceItemInterface;
 use Magento\InventoryIndexer\Indexer\SourceItem\GetSourceItemIds;
+use Linets\RetailRocket\Model\Config;
 use Linets\RetailRocket\Service\DeferredProducts;
 
 class SaveMultipleEvent
@@ -19,18 +20,26 @@ class SaveMultipleEvent
      * @var DeferredProducts
      */
     private DeferredProducts $deferredProducts;
+    /**
+     * @var Config
+     */
+    private Config $config;
 
     /**
      * SaveMultipleEvent constructor.
+     *
      * @param GetSourceItemIds $getSourceItemIds
      * @param DeferredProducts $deferredProducts
+     * @param Config $config
      */
     public function __construct(
         GetSourceItemIds $getSourceItemIds,
-        DeferredProducts $deferredProducts
+        DeferredProducts $deferredProducts,
+        Config $config
     ) {
         $this->getSourceItemIds = $getSourceItemIds;
         $this->deferredProducts = $deferredProducts;
+        $this->config = $config;
     }
 
     /**
@@ -47,6 +56,10 @@ class SaveMultipleEvent
         $result,
         array $sourceItems
     ): void {
+        if(!$this->config->isModuleEnabled() || !$this->config->isAutoPushEnabled()) {
+            return;
+        }
+
         $total = count($sourceItems);
         if ($total) {
             $this->deferredProducts->saveSourceItemsToChangeLog($sourceItems, (int)$total);
