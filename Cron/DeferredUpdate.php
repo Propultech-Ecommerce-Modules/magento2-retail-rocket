@@ -8,6 +8,7 @@ use Exception;
 use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
 use Linets\RetailRocket\Helper\CustomLogger;
+use Linets\RetailRocket\Model\Config;
 use Linets\RetailRocket\Model\Command\RocketBulkReceiver;
 use Linets\RetailRocket\Model\Command\Invoker;
 use Linets\RetailRocket\Model\Command\RocketBulkCommand;
@@ -43,15 +44,21 @@ class DeferredUpdate
      * @var StoreManagerInterface
      */
     private StoreManagerInterface $storeManager;
+    /**
+     * @var Config
+     */
+    private Config $config;
 
     /**
      * DeferredUpdate constructor.
+     *
      * @param CustomLogger $logger
      * @param RocketBulkReceiver $rocketBulkReceiver
      * @param Invoker $invoker
      * @param RocketBulkCommand $rocketBulkCommand
      * @param DeferredProducts $deferredProducts
      * @param StoreManagerInterface $storeManager
+     * @param Config $config
      */
     public function __construct(
         CustomLogger $logger,
@@ -59,7 +66,8 @@ class DeferredUpdate
         Invoker $invoker,
         RocketBulkCommand $rocketBulkCommand,
         DeferredProducts $deferredProducts,
-        StoreManagerInterface $storeManager
+        StoreManagerInterface $storeManager,
+        Config $config
     ) {
         $this->logger = $logger;
         $this->rocketBulkReceiver = $rocketBulkReceiver;
@@ -67,6 +75,7 @@ class DeferredUpdate
         $this->rocketBulkCommand = $rocketBulkCommand;
         $this->deferredProducts = $deferredProducts;
         $this->storeManager = $storeManager;
+        $this->config = $config;
     }
 
     /**
@@ -76,6 +85,9 @@ class DeferredUpdate
      */
     public function execute(): void
     {
+        if(!$this->config->isModuleEnabled() || !$this->config->isAutoPushEnabled()) {
+            return;
+        }
         try {
             $beginTime = microtime(true);
             $requestId = random_int(1, 100000000);

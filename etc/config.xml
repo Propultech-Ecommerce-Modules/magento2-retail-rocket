@@ -28,6 +28,9 @@
                     <search/>
                     <empty_search/>
                 </blocks>
+                <autopush>
+                    <enabled>0</enabled>
+                </autopush>
             </general>
         </linets_retailrocket>
     </default>

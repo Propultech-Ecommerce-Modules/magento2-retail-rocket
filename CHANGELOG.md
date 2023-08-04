@@ -1,5 +1,8 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.1.5
+    - Autopush products to retail rocket now depends on config
+
 ## 1.1.4
     - Product ID has been fixed from string to int.
 ## 1.1.3

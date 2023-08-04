@@ -14,6 +14,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Magento\Framework\Console\Cli;
 use Linets\RetailRocket\Helper\CustomLogger;
+use Linets\RetailRocket\Model\Config;
 use Linets\RetailRocket\Model\Command\RocketBulkReceiver;
 use Linets\RetailRocket\Model\Command\Invoker;
 use Linets\RetailRocket\Model\Command\RocketBulkCommand;
@@ -44,24 +45,33 @@ class BulkUploadRocket extends Command
      * @var RocketBulkCommand
      */
     private RocketBulkCommand $rocketBulkCommand;
+    /**
+     * @var Config
+     */
+    private Config $config;
 
     /**
      * BulkUploadRocket constructor.
+     *
      * @param CustomLogger $logger
      * @param RocketBulkReceiver $rocketBulkReceiver
      * @param Invoker $invoker
      * @param RocketBulkCommand $rocketBulkCommand
+     * @param Config $config
      */
     public function __construct(
         CustomLogger $logger,
         RocketBulkReceiver $rocketBulkReceiver,
         Invoker $invoker,
-        RocketBulkCommand $rocketBulkCommand
+        RocketBulkCommand $rocketBulkCommand,
+        Config $config
     ) {
         $this->logger = $logger;
         $this->rocketBulkReceiver = $rocketBulkReceiver;
         $this->invoker = $invoker;
         $this->rocketBulkCommand = $rocketBulkCommand;
+        $this->config = $config;
+
         parent::__construct();
     }
 
@@ -110,6 +120,9 @@ class BulkUploadRocket extends Command
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        if(!$this->config->isModuleEnabled() || !$this->config->isAutoPushEnabled()) {
+            return Cli::RETURN_FAILURE;
+        }
         try {
             $beginTime = microtime(true);
             $requestId = random_int(1, 100000000);
