@@ -1,5 +1,8 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.1.6
+    - Fix price attributes display
+
 ## 1.1.5
     - Autopush products to retail rocket now depends on config
 
