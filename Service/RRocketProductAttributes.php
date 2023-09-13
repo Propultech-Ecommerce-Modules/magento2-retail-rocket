@@ -64,7 +64,8 @@ class RRocketProductAttributes
         SortOrderBuilder                           $sortOrderBuilder,
         AttributeRepositoryInterface               $attributeRepository,
         Config                                     $eavConfig
-    ) {
+    )
+    {
         $this->repository = $repository;
         $this->filterBuilder = $filterBuilder;
         $this->searchCriteriaBuilder = $searchCriteriaBuilder;
@@ -163,9 +164,10 @@ class RRocketProductAttributes
      */
     public function getConfigurableAttributes(
         ProductInterface $product,
-        array $data,
-        array $storeList = [Store::DEFAULT_STORE_ID]
-    ): array {
+        array            $data,
+        array            $storeList = [Store::DEFAULT_STORE_ID]
+    ): array
+    {
         //TODO $storeList implementation
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
@@ -234,7 +236,8 @@ class RRocketProductAttributes
         $child,
         array $data,
         array $storeList = [Store::DEFAULT_STORE_ID]
-    ): array {
+    ): array
+    {
         if ($child->getId() && !empty($data)) {
             $attributeObjectList = [];
             $attributeCodes = [];
@@ -282,10 +285,11 @@ class RRocketProductAttributes
      */
     public function getSimpleAttributes(
         ProductInterface $product,
-        array $data,
-        array $storeList = [Store::DEFAULT_STORE_ID]
-    ): array {
-        //TODO $storeList implementation
+        array            $data,
+        array            $storeList = [Store::DEFAULT_STORE_ID]
+    ): array
+    {
+        // TODO: $storeList implementation
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
             $attributeCodes = [];
@@ -297,6 +301,7 @@ class RRocketProductAttributes
                     $mainProductAttributeCode = $item->getCustomAttributeCode() ?? '';
                     $attributeList = $item->getAttributeIdList();
                     $attributeListData = explode(',', $attributeList);
+
                     foreach ($attributeListData as $attribute) {
                         $searchCriteria = $this->searchCriteriaBuilder->addFilter(
                             'attribute_id',
@@ -307,6 +312,7 @@ class RRocketProductAttributes
                             $searchCriteria
                         )->getItems();
                     }
+
                     foreach ($attributeObjectList as $attributeObject) {
                         $attributeModel = $this->eavConfig->getAttribute(
                             $attributeObject->getEntityTypeId(),
@@ -316,7 +322,11 @@ class RRocketProductAttributes
                         $attributeCode = $attributeObject->getAttributeCode() ?? "";
                         $productAttributeValue = $product->getData($attributeCode) ?
                             $product->getData($attributeCode) : "";
-                        if ($sourceAttribute instanceof Table) {
+                        if($attributeModel->getFrontendInput() == 'price') {
+                            $options = is_numeric($productAttributeValue) &&
+                            floor($productAttributeValue) != $productAttributeValue ?
+                                (float)$productAttributeValue : (int)$productAttributeValue;
+                        } elseif ($sourceAttribute instanceof Table) {
                             $options = $sourceAttribute->getOptionText($productAttributeValue);
                         } elseif ($sourceAttribute instanceof SpecificSourceInterface) {
                             $options = $sourceAttribute->getOptionsFor($product);
@@ -348,9 +358,10 @@ class RRocketProductAttributes
      */
     public function getSimpleParamsAttributes(
         ProductInterface $product,
-        array $data,
-        array $storeList = [Store::DEFAULT_STORE_ID]
-    ): array {
+        array            $data,
+        array            $storeList = [Store::DEFAULT_STORE_ID]
+    ): array
+    {
         //TODO $storeList implementationgetSimpleParamsAttributes
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
