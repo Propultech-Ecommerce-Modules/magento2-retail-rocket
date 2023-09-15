@@ -17,19 +17,23 @@ $product = $block->getProductData();
     <?php $scriptString = <<<script
     (window["rrApiOnReady"] = window["rrApiOnReady"] || []).push(function() {
         retailrocket.products.post({$product->getProductDetail()});
+        try{
+            rrApi.view({$product->getProductId()});
+           } catch(e){
+            console.log('RR: Product View Error',{$product->getProductId()}, e.message);
+        }
     });
-    try{
-        rrApi.view({$product->getProductId()});
-    } catch(e){}
 script; ?>
 <?php elseif ($product->getProductType() == 'configurable'): ?>
     <?php $scriptString = <<<script
     (window["rrApiOnReady"] = window["rrApiOnReady"] || []).push(function() {
         retailrocket.productsGroup.post({$product->getProductDetail()});
+        try{
+            rrApi.groupView({$product->getProductChildren()});
+        } catch(e){
+            console.log('RR: Product View Error',{$product->getProductChildren()}, e.message);
+        }
     });
-    try{
-        rrApi.groupView({$product->getProductChildren()});
-    } catch(e){}
 script; ?>
 <?php endif; ?>
 

@@ -1,5 +1,8 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.1.7
+    - Fix product view was not being registered because method call was made outside the definition
+
 ## 1.1.6
     - Fix price attributes display
 
