@@ -1,5 +1,8 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.1.8
+    - Fix attribute (type=price) value parsing
+
 ## 1.1.7
     - Fix product view was not being registered because method call was made outside the definition
 
