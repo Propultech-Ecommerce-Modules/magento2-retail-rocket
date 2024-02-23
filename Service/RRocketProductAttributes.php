@@ -324,7 +324,7 @@ class RRocketProductAttributes
                             $product->getData($attributeCode) : "";
                         if($attributeModel->getFrontendInput() == 'price') {
                             $options = is_numeric($productAttributeValue) &&
-                            floor($productAttributeValue) != $productAttributeValue ?
+                            floor((float)$productAttributeValue) != $productAttributeValue ?
                                 (float)$productAttributeValue : (int)$productAttributeValue;
                         } elseif ($sourceAttribute instanceof Table) {
                             $options = $sourceAttribute->getOptionText($productAttributeValue);
