@@ -5,33 +5,54 @@
  */
 
 /**
- * @var \Magento\Framework\Escaper $escaper
- * @var \Magento\Framework\View\Element\Template $block
- * @var \Linets\RetailRocket\ViewModel\Configuration $config
- * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ * @var Escaper $escaper
+ * @var Template $block
+ * @var Configuration $config
+ * @var SecureHtmlRenderer $secureRenderer
  */
+
+use Linets\RetailRocket\ViewModel\Configuration;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
 
 $config = $block->getConfiguration();
 ?>
 
 <?php $scriptString = <<<script
     var rrPartnerId = "{$escaper->escapeJs($config->getPartnerId())}";
-    var rrApi = {};
+    var rrApi = {};|
     var rrApiOnReady = rrApiOnReady || [];
-
+    var rrDisabledCookies = false;
     rrApi.addToBasket = rrApi.order = rrApi.categoryView = rrApi.view =
         rrApi.recomMouseDown = rrApi.recomAddToCart = () => {};
-    (function(d) {
-        let ref = d.getElementsByTagName('script')[0];
-        let apiJs, apiJsId = 'rrApi-jssdk';
+    (function (d) {
+        var ref = d.getElementsByTagName('script')[0];
+        var apiJs, apiJsId = 'rrApi-jssdk';
         if (d.getElementById(apiJsId)) return;
         apiJs = d.createElement('script');
         apiJs.id = apiJsId;
         apiJs.async = true;
-        apiJs.src = "//mcdn.retailrocket.net/content/javascript/trackingm.js";
+        apiJs.src = "//cdn.retailrocket.net/content/javascript/tracking.js";
         ref.parentNode.insertBefore(apiJs, ref);
     }(document));
 script; ?>
 
 <?= /** @noEscape */
 $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $scriptString, false); ?>
+<script type="text/javascript">
+    var rrPartnerId = "6805a9cf2743d18c341a0881";
+    var rrApi = rrApi || {};
+    var rrApiOnReady = rrApiOnReady || [];
+    var rrDisabledCookies = false;
+    (function (d) {
+        var ref = d.getElementsByTagName('script')[0];
+        var apiJs, apiJsId = 'rrApi-jssdk';
+        if (d.getElementById(apiJsId)) return;
+        apiJs = d.createElement('script');
+        apiJs.id = apiJsId;
+        apiJs.async = true;
+        apiJs.src = "//cdn.retailrocket.net/content/javascript/tracking.js";
+        ref.parentNode.insertBefore(apiJs, ref);
+    }(document));
+</script>
