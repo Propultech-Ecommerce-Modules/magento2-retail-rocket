@@ -1,5 +1,5 @@
 {
-    "name": "linets/module-retail-rocket",
+    "name": "propultech/module-retail-rocket",
     "description": "RetailRocket addon for magento2",
     "type": "magento2-module",
     "license": "GPL-3.0",
@@ -7,7 +7,7 @@
     "authors": [
         {
             "name": "Jhonny Negrin",
-            "email": "jnegrin@linets.cl"
+            "email": "jhonny.negrin@propul.tech"
         },
         {
             "name": "Roberto Ballesteros",
@@ -16,7 +16,7 @@
     ],
     "minimum-stability": "stable",
     "require": {
-        "linets/module-core": "*"
+        "propultech/module-core": "*"
     },
     "autoload": {
         "files": [

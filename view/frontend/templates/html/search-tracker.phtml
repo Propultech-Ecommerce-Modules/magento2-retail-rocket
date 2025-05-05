@@ -16,10 +16,7 @@ $search = $block->getSearch();
 <?php $scriptString = <<<script
     rrApiOnReady.push(
         function() {
-        try {
-        rrApi.search("{$search->getPhrase()}");
-        }
-        catch(e) {}
+            try { rrApi.search("{$search->getPhrase()}"); } catch(e) {}
         }
     );
 script; ?>
