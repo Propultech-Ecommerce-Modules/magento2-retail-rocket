@@ -17,7 +17,7 @@ $category = $block->getCategory();
 <?php if (!$category->isBlackListed()): ?>
     <?php $scriptString = <<<script
     (window["rrApiOnReady"] = window["rrApiOnReady"] || []).push(function() {
-        rrApi.categoryView("{$category->getCategoryPath()}");
+        try{ rrApi.categoryView("{$category->getCategoryPath()}"); } catch(e) {}
     });
 script; ?>
 
