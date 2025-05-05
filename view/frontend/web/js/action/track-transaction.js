@@ -17,7 +17,10 @@ define(
             ).done((order) => {
                 (window["rrApiOnReady"] = window["rrApiOnReady"] || []).push(function () {
                     try {
-                        rrApi.setEmail(order.email);
+                        rrApi.setCustomer({
+                            "customerId": order.email,
+                            "email": order.email
+                        });
                         rrApi.order({
                             'transaction': order.increment_id,
                             'items': order.items
