@@ -28,11 +28,13 @@ define([
             }
             productId = product.value;
             swatches = $('.swatch-opt-' + productId + ',#product_addtocart_form .swatch-opt');
-
-            if (swatches.length === 0) {
-                rrApi.addToBasket(productId);
-            } else {
-                rrApi.addToBasket(swatches.data('mage-SwatchRenderer').getProduct());
+            try {
+                if (swatches.length === 0) {
+                    rrApi.addToBasket(productId);
+                } else {
+                    rrApi.addToBasket(swatches.data('mage-SwatchRenderer').getProduct());
+                }
+            } catch (e) {
             }
         }
     };
