@@ -17,7 +17,10 @@ define(
 
             try {
                 (window["rrApiOnReady"] = window["rrApiOnReady"] || []).push(function () {
-                    rrApi.setEmail(email);
+                    rrApi.setCustomer({
+                        "customerId": email,
+                        "email": email
+                    });
                 });
             } catch (e) {}
         };
