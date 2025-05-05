@@ -1,5 +1,5 @@
 {
-    "name": "propultech/module-retail-rocket",
+    "name": "propultech/magento2-retail-rocket",
     "description": "RetailRocket addon for magento2",
     "type": "magento2-module",
     "license": "GPL-3.0",
@@ -16,7 +16,7 @@
     ],
     "minimum-stability": "stable",
     "require": {
-        "propultech/module-core": "*"
+        "propultech/magento2-core": "*"
     },
     "autoload": {
         "files": [
