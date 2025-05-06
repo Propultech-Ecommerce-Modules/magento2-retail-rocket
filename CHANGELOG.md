@@ -1,5 +1,8 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.2.0
+    - Update module to comply with new retail rocket markup code 
+
 ## 1.1.8
     - Fix attribute (type=price) value parsing
 
