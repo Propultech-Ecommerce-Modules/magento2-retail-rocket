@@ -40,19 +40,3 @@ script; ?>
 
 <?= /** @noEscape */
 $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $scriptString, false); ?>
-<script type="text/javascript">
-    var rrPartnerId = "6805a9cf2743d18c341a0881";
-    var rrApi = rrApi || {};
-    var rrApiOnReady = rrApiOnReady || [];
-    var rrDisabledCookies = false;
-    (function (d) {
-        var ref = d.getElementsByTagName('script')[0];
-        var apiJs, apiJsId = 'rrApi-jssdk';
-        if (d.getElementById(apiJsId)) return;
-        apiJs = d.createElement('script');
-        apiJs.id = apiJsId;
-        apiJs.async = true;
-        apiJs.src = "//cdn.retailrocket.net/content/javascript/tracking.js";
-        ref.parentNode.insertBefore(apiJs, ref);
-    }(document));
-</script>

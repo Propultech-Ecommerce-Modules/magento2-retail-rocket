@@ -1,5 +1,9 @@
 # CHANGELOG Module Linets RetailRocket
 
+## 1.2.1
+    - refactor(retailrocket): remove inline tracking script
+    - Removed the embedded Retail Rocket tracking script from the `head.phtml` template to streamline the codebase.
+
 ## 1.2.0
     - Update module to comply with new retail rocket markup code 
 
