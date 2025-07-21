@@ -151,7 +151,7 @@
                 </group>
                 <group id="auto_push" sortOrder="40" showInWebsite="1" showInStore="0" showInDefault="1" translate="label">
                     <label>Blocks Configuration</label>
-                    <field id="enabled" translate="label" type="text" sortOrder="10"
+                    <field id="enabled" translate="label" type="select" sortOrder="10"
                            showInDefault="1" showInWebsite="1" showInStore="1">
                         <label>Enable AutoPush</label>
                         <comment>If enabled, products will be pushed to Retail Rocket in the background.</comment>
