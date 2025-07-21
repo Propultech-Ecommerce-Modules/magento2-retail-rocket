@@ -21,7 +21,7 @@ $config = $block->getConfiguration();
 
 <?php $scriptString = <<<script
     var rrPartnerId = "{$escaper->escapeJs($config->getPartnerId())}";
-    var rrApi = {};|
+    var rrApi = {};
     var rrApiOnReady = rrApiOnReady || [];
     var rrDisabledCookies = false;
     rrApi.addToBasket = rrApi.order = rrApi.categoryView = rrApi.view =
