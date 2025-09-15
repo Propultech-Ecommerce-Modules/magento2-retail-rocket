@@ -4,16 +4,18 @@
  * @author Jhonny Negrin <jnegrin@linets.cl>
  */
 
+use Linets\RetailRocket\ViewModel\DataLayer\Search;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
 /**
- * @var \Magento\Framework\Escaper $escaper
- * @var \Magento\Framework\View\Element\Template $block
- * @var \Linets\RetailRocket\ViewModel\DataLayer\Search $search
+ * @var Escaper $escaper
+ * @var Template $block
+ * @var Search $search
  */
-
 $search = $block->getSearch();
 ?>
 <div class="rr-wrapper">
-    <?php if ($search->hasResults()): ?>
+    <?php if (!$block->getIsEmpty() && $search->hasResults()): ?>
         <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithResults()) ?>"
              data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
     <?php else: ?>

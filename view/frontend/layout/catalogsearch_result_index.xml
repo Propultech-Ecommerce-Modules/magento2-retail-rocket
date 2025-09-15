@@ -8,10 +8,18 @@
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceContainer name="content">
-            <block ifconfig="linets_retailrocket/general/enabled" name="search.retail.rocket" after="-"
+            <block ifconfig="linets_retailrocket/general/enabled" name="search.retail.rocket.with-results" before="-"
                    template="Linets_RetailRocket::block/search.phtml">
                 <arguments>
                     <argument name="search" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Search</argument>
+                    <argument name="is_empty" xsi:type="boolean">false</argument>
+                </arguments>
+            </block>
+            <block ifconfig="linets_retailrocket/general/enabled" name="search.retail.rocket.empty" after="-"
+                   template="Linets_RetailRocket::block/search.phtml">
+                <arguments>
+                    <argument name="search" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Search</argument>
+                    <argument name="is_empty" xsi:type="boolean">true</argument>
                 </arguments>
             </block>
         </referenceContainer>
