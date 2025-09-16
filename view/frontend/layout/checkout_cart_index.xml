@@ -18,8 +18,8 @@
             </block>
         </referenceContainer>
 
-        <referenceContainer name="main">
-            <block ifconfig="linets_retailrocket/general/enabled" name="cart.retail.rocket" after="-"
+        <referenceContainer name="checkout.cart.container">
+            <block ifconfig="linets_retailrocket/general/enabled" name="cart.retail.rocket" after="checkout.cart.form"
                    template="Linets_RetailRocket::block/cart.phtml">
                 <arguments>
                     <argument name="cart" xsi:type="object">Linets\RetailRocket\ViewModel\DataLayer\Cart</argument>
