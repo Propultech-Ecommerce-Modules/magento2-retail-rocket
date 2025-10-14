@@ -7,6 +7,7 @@
 use Linets\RetailRocket\ViewModel\DataLayer\Search;
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
+
 /**
  * @var Escaper $escaper
  * @var Template $block
@@ -18,7 +19,7 @@ $search = $block->getSearch();
     <?php if (!$block->getIsEmpty() && $search->hasResults()): ?>
         <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithResults()) ?>"
              data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
-    <?php else: ?>
+    <?php elseif ($block->getIsEmpty()): ?>
         <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithNoResults()) ?>"
              data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
     <?php endif; ?>
