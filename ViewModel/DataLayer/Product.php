@@ -150,8 +150,8 @@ class Product extends Configuration
         /** @var ProductInterface $product */
         $product = $this->registry->registry('product');
         $children = $product->getTypeInstance()->getChildrenIds($product->getEntityId());
-        if (is_array($children) && count($children) > 0) {
-            $ids = implode(',',$children);
+        if (isset($children[0]) && is_array($children[0]) && count($children[0]) > 0) {
+            $ids = implode(',', $children[0]);
         } else {
             $ids = (string)$product->getId();
         }
