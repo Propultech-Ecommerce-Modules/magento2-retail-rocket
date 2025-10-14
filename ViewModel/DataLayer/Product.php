@@ -151,7 +151,7 @@ class Product extends Configuration
         $product = $this->registry->registry('product');
         $children = $product->getTypeInstance()->getChildrenIds($product->getEntityId());
         if (is_array($children) && count($children) > 0) {
-            $ids = $this->serializer->serialize($children);
+            $ids = implode(',',$children);
         } else {
             $ids = (string)$product->getId();
         }
