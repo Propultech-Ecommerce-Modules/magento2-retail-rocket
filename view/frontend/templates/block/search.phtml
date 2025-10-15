@@ -19,7 +19,7 @@ $search = $block->getSearch();
     <?php if (!$block->getIsEmpty() && $search->hasResults()): ?>
         <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithResults()) ?>"
              data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
-    <?php elseif ($block->getIsEmpty()): ?>
+    <?php elseif ($block->getIsEmpty() && !$search->hasResults()): ?>
         <div data-retailrocket-markup-block="<?= $escaper->escapeHtmlAttr($search->getSearchWithNoResults()) ?>"
              data-search-phrase="<?= $escaper->escapeHtmlAttr($search->getPhrase()) ?>"></div>
     <?php endif; ?>
