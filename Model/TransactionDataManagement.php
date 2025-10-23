@@ -14,6 +14,7 @@ use Linets\RetailRocket\Api\TransactionDataManagementInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Quote\Model\MaskedQuoteIdToQuoteIdInterface;
 use Magento\Sales\Api\Data\OrderInterface;
+use Magento\Sales\Api\Data\OrderItemInterface;
 use Magento\Sales\Api\OrderRepositoryInterface;
 
 class TransactionDataManagement implements TransactionDataManagementInterface
@@ -70,16 +71,16 @@ class TransactionDataManagement implements TransactionDataManagementInterface
         $this->transactionResult->setEmail($order->getCustomerEmail());
 
         $items = [];
-        /** @var \Magento\Sales\Api\Data\OrderItemInterface $item */
+        /** @var OrderItemInterface $item */
         foreach ($order->getAllItems() as $item) {
             if ($item->getProductType() == 'configurable') {
                 continue;
             }
 
             $qty = (int)$item->getQtyOrdered();
-            $price = round((float)$item->getPrice());
+            $price = round((float)$item->getPriceInclTax());
             if ($item->getParentItemId()) {
-                $price = round((float)$item->getParentItem()->getPrice());
+                $price = round((float)$item->getParentItem()->getPriceInclTax());
             }
 
             $itemInterface = $this->itemInterfaceFactory->create();
