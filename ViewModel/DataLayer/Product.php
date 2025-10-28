@@ -12,6 +12,7 @@ use Linets\RetailRocket\Api\ConfigInterface;
 use Linets\RetailRocket\Model\Builder\Request\ProductRequestBuilder;
 use Linets\RetailRocket\ViewModel\Configuration;
 use Magento\Catalog\Api\Data\ProductInterface;
+use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Registry;
 use Magento\Framework\Serialize\SerializerInterface;
 
@@ -19,17 +20,17 @@ class Product extends Configuration
 {
 
     /**
-     * @var \Linets\RetailRocket\Model\Builder\Request\ProductRequestBuilder
+     * @var ProductRequestBuilder
      */
     private ProductRequestBuilder $builder;
 
     /**
-     * @var \Magento\Framework\Registry
+     * @var Registry
      */
     private Registry $registry;
 
     /**
-     * @var \Magento\Framework\Serialize\SerializerInterface
+     * @var SerializerInterface
      */
     private SerializerInterface $serializer;
 
@@ -39,17 +40,18 @@ class Product extends Configuration
     private array $product = [];
 
     /**
-     * @param \Linets\RetailRocket\Api\ConfigInterface $config
-     * @param \Magento\Framework\Serialize\SerializerInterface $serializer
-     * @param \Linets\RetailRocket\Model\Builder\Request\ProductRequestBuilder $builder
-     * @param \Magento\Framework\Registry $registry
+     * @param ConfigInterface $config
+     * @param SerializerInterface $serializer
+     * @param ProductRequestBuilder $builder
+     * @param Registry $registry
      */
     public function __construct(
         ConfigInterface       $config,
         SerializerInterface   $serializer,
         ProductRequestBuilder $builder,
         Registry              $registry
-    ) {
+    )
+    {
         $this->builder = $builder;
         $this->registry = $registry;
         $this->serializer = $serializer;
@@ -60,7 +62,7 @@ class Product extends Configuration
      * Retrieves json for product detail
      *
      * @return string
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws LocalizedException
      */
     public function getProductDetail(): string
     {
@@ -72,7 +74,7 @@ class Product extends Configuration
      * Retrieves built product array
      *
      * @return array
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws LocalizedException
      */
     public function getProduct(): array
     {
@@ -98,7 +100,7 @@ class Product extends Configuration
     /**
      * Retrieves json for configurable product children
      *
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws LocalizedException
      */
     public function getProductChildren()
     {
@@ -148,8 +150,8 @@ class Product extends Configuration
         /** @var ProductInterface $product */
         $product = $this->registry->registry('product');
         $children = $product->getTypeInstance()->getChildrenIds($product->getEntityId());
-        if (is_array($children) && count($children)>0) {
-            $ids = $this->serializer->serialize($children);
+        if (isset($children[0]) && is_array($children[0]) && count($children[0]) > 0) {
+            $ids = implode(',', $children[0]);
         } else {
             $ids = (string)$product->getId();
         }

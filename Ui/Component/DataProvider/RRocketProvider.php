@@ -19,6 +19,8 @@ class RRocketProvider extends AbstractDataProvider
      */
     private StoreManagerInterface $storeManager;
 
+    private $loadedData;
+
     /**
      * RRocketProvider constructor.
      * @param string $name

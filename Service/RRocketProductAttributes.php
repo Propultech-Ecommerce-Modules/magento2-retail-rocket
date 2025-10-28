@@ -8,6 +8,7 @@ use Linets\RetailRocket\Api\Enum\ConfigurableJsonBodyInterface;
 use Linets\RetailRocket\Api\Enum\ProductTypeInterface as EnumProductType;
 use Linets\RetailRocket\Api\Enum\SimpleJsonBodyInterface;
 use Linets\RetailRocket\Api\ProductConfigAttributesRepositoryInterface;
+use Linets\RetailRocket\Model\ProductConfigAttributes;
 use Magento\Catalog\Api\Data\ProductAttributeInterface;
 use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Eav\Api\AttributeRepositoryInterface;
@@ -18,6 +19,7 @@ use Magento\Framework\Api\FilterBuilder;
 use Magento\Framework\Api\SearchCriteriaBuilder;
 use Magento\Framework\Api\SortOrder;
 use Magento\Framework\Api\SortOrderBuilder;
+use Magento\Framework\Exception\LocalizedException;
 use Magento\Store\Model\Store;
 
 class RRocketProductAttributes
@@ -160,7 +162,7 @@ class RRocketProductAttributes
      * @param array $data
      * @param array $storeList
      * @return array
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws LocalizedException
      */
     public function getConfigurableAttributes(
         ProductInterface $product,
@@ -173,7 +175,7 @@ class RRocketProductAttributes
             $attributeObjectList = [];
             $attributeCodes = [];
             $options = [];
-            /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
+            /** @var ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
                 if ($item->getProductType() === EnumProductType::CONFIGURABLE &&
                     $item->getProductJsonBody() === ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT_DETAIL) {
@@ -230,7 +232,7 @@ class RRocketProductAttributes
      * @param array $data
      * @param array $storeList
      * @return array
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws LocalizedException
      */
     public function getConfigurableChildAttributes(
         $child,
@@ -243,7 +245,7 @@ class RRocketProductAttributes
             $attributeCodes = [];
             $selectedAttributeCodes = [];
             $options = [];
-            /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
+            /** @var ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
                 if ($item->getProductType() === EnumProductType::CONFIGURABLE &&
                     $item->getProductJsonBody() === ConfigurableJsonBodyInterface::CONFIGURABLE_PRODUCT) {
@@ -281,7 +283,7 @@ class RRocketProductAttributes
      * @param array $data
      * @param array $storeList
      * @return array
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws LocalizedException
      */
     public function getSimpleAttributes(
         ProductInterface $product,
@@ -294,7 +296,7 @@ class RRocketProductAttributes
             $attributeObjectList = [];
             $attributeCodes = [];
             $options = [];
-            /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
+            /** @var ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
                 if ($item->getProductType() === EnumProductType::SIMPLE &&
                     $item->getProductJsonBody() === SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL) {
@@ -354,7 +356,7 @@ class RRocketProductAttributes
      * @param array $data
      * @param array $storeList
      * @return array
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws LocalizedException
      */
     public function getSimpleParamsAttributes(
         ProductInterface $product,
@@ -362,12 +364,12 @@ class RRocketProductAttributes
         array            $storeList = [Store::DEFAULT_STORE_ID]
     ): array
     {
-        //TODO $storeList implementationgetSimpleParamsAttributes
+        //TODO $storeList implementation getSimpleParamsAttributes
         if ($product->getId() && !empty($data)) {
             $attributeObjectList = [];
             $attributeCodes = [];
             $options = [];
-            /** @var \Linets\RetailRocket\Model\ProductConfigAttributes $item */
+            /** @var ProductConfigAttributes $item */
             foreach ($data as $key => $item) {
                 if ($item->getProductType() === EnumProductType::SIMPLE &&
                     $item->getProductJsonBody() === SimpleJsonBodyInterface::SIMPLE_PRODUCT_PARAMS) {

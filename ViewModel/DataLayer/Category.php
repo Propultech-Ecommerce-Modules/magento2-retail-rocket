@@ -13,24 +13,25 @@ use Linets\RetailRocket\ViewModel\Configuration;
 use Magento\Catalog\Api\CategoryRepositoryInterface;
 use Magento\Catalog\Model\Category as CategoryModel;
 use Magento\Catalog\Model\Layer\Resolver;
+use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Serialize\SerializerInterface;
 
 class Category extends Configuration
 {
     /**
-     * @var \Magento\Catalog\Model\Layer\Resolver
+     * @var Resolver
      */
     private Resolver $layerResolver;
     /**
-     * @var \Magento\Catalog\Api\CategoryRepositoryInterface
+     * @var CategoryRepositoryInterface
      */
     private CategoryRepositoryInterface $categoryRepository;
 
     /**
-     * @param \Linets\RetailRocket\Api\ConfigInterface $config
-     * @param \Magento\Framework\Serialize\SerializerInterface $serializer
-     * @param \Magento\Catalog\Api\CategoryRepositoryInterface $categoryRepository
-     * @param \Magento\Catalog\Model\Layer\Resolver $layerResolver
+     * @param ConfigInterface $config
+     * @param SerializerInterface $serializer
+     * @param CategoryRepositoryInterface $categoryRepository
+     * @param Resolver $layerResolver
      */
     public function __construct(
         ConfigInterface             $config,
@@ -47,7 +48,7 @@ class Category extends Configuration
      * Get string path for current category if not blacklisted
      *
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getCategoryPath(): string
     {
@@ -65,6 +66,7 @@ class Category extends Configuration
      * Retrieves if current category is blacklisted
      *
      * @return bool
+     * @throws NoSuchEntityException
      */
     public function isBlackListed(): bool
     {
@@ -79,7 +81,7 @@ class Category extends Configuration
      *
      * @param array $pathIds
      * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     protected function getPath(array $pathIds): string
     {

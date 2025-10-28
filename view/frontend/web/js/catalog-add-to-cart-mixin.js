@@ -20,20 +20,31 @@ define([
             this.addToBasket($form);
         },
         addToBasket: ($form) => {
-            let productId, swatches, product = _.findWhere($form.serializeArray(), {
-                name: 'product'
-            });
-            if (_.isUndefined(product)) {
-                return;
-            }
-            productId = product.value;
-            swatches = $('.swatch-opt-' + productId + ',#product_addtocart_form .swatch-opt');
             try {
-                if (swatches.length === 0) {
-                    rrApi.addToBasket(productId);
-                } else {
-                    rrApi.addToBasket(swatches.data('mage-SwatchRenderer').getProduct());
+                const serialized = $form.serializeArray();
+                let product = _.findWhere(serialized, { name: 'product' });
+                if (_.isUndefined(product)) {
+                    return;
                 }
+                let productId = product.value;
+
+                // Prefer selected simple ID for configurable products, even without swatches (dropdowns, etc.)
+                let selectedField = _.findWhere(serialized, { name: 'selected_configurable_option' });
+                let selectedId = selectedField && selectedField.value ? selectedField.value : null;
+
+                if (!selectedId) {
+                    // Fallback to swatch renderer if present
+                    let swatches = $('.swatch-opt-' + productId + ',#product_addtocart_form .swatch-opt');
+                    if (swatches.length > 0) {
+                        let renderer = swatches.data('mage-SwatchRenderer');
+                        if (renderer && typeof renderer.getProduct === 'function') {
+                            selectedId = renderer.getProduct() || null;
+                        }
+                    }
+                }
+
+                // Never send null/undefined
+                rrApi.addToBasket(selectedId || productId);
             } catch (e) {
             }
         }
