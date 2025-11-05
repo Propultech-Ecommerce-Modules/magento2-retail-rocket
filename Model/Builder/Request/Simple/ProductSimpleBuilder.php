@@ -63,11 +63,11 @@ class ProductSimpleBuilder implements BuilderInterface
      */
     private Price $priceInformation;
     /**
-     * @var \Magento\Framework\Escaper
+     * @var Escaper
      */
     private Escaper $escaper;
     /**
-     * @var int
+     * @var int|null
      */
     private ?int $storeId;
 
@@ -83,7 +83,7 @@ class ProductSimpleBuilder implements BuilderInterface
      * @param Category $categoryPaths
      * @param Price $priceInformation
      * @param Stock $stockData
-     * @param \Magento\Framework\Escaper $escaper
+     * @param Escaper $escaper
      */
     public function __construct(
         ProductRepositoryInterface $productRepository,
@@ -148,12 +148,12 @@ class ProductSimpleBuilder implements BuilderInterface
             "oldPrice" => $simplePrices["price"],
         ];
 
-        if (!empty($arrayCustomAttributes)) {
+        if (!empty($rocketAttributes)) {
             $insertAfterKey = "description";
             $insertAfterPosition = array_search(
-                $insertAfterKey,
-                array_keys($request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL])
-            ) + 1;
+                    $insertAfterKey,
+                    array_keys($request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL])
+                ) + 1;
             $firstPart = array_slice(
                 $request[SimpleJsonBodyInterface::SIMPLE_PRODUCT_DETAIL],
                 0,
