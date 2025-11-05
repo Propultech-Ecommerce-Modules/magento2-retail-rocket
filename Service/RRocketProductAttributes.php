@@ -324,7 +324,7 @@ class RRocketProductAttributes
                         $attributeCode = $attributeObject->getAttributeCode() ?? "";
                         $productAttributeValue = $product->getData($attributeCode) ?
                             $product->getData($attributeCode) : "";
-                        if($attributeModel->getFrontendInput() == 'price') {
+                        if ($attributeModel->getFrontendInput() == 'price') {
                             $options = is_numeric($productAttributeValue) &&
                             floor((float)$productAttributeValue) != $productAttributeValue ?
                                 (float)$productAttributeValue : (int)$productAttributeValue;
@@ -405,7 +405,7 @@ class RRocketProductAttributes
                         }
 
                         if (!empty($productAttributeValue) && !empty($mainProductAttributeCode)) {
-                            $attributeCodes[$mainProductAttributeCode][$attributeCode][] = $options;
+                            $attributeCodes[$mainProductAttributeCode][$attributeCode][] = $options ?: $productAttributeValue;
                         }
                     }
                 }
