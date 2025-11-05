@@ -34,8 +34,8 @@ class ProductAttributes implements OptionSourceInterface
     {
         $options = [];
         $attributes = $this->collectionFactory->create()
-            ->addVisibleFilter()
-            ->addFieldToFilter('is_user_defined', 1)
+            ->addFieldToFilter(['is_visible', 'attribute_code'], [['eq' => 1], ['eq' => 'sku']])
+            ->addFieldToFilter(['is_user_defined', 'attribute_code'], [['eq' => 1], ['eq' => 'sku']])
             ->setOrder('frontend_label', CollectionAlias::SORT_ORDER_ASC);
         foreach ($attributes ?? [] as $attribute) {
             $options[] = [
