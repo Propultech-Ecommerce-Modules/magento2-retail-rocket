@@ -57,7 +57,7 @@ class TransactionDataManagement implements TransactionDataManagementInterface
 
     /**
      * @inheritdoc
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     public function getTransactionData(int $orderId, $quoteId): TransactionResultInterface
     {
@@ -102,7 +102,7 @@ class TransactionDataManagement implements TransactionDataManagementInterface
      * @param \Magento\Sales\Api\Data\OrderInterface $order
      * @param int $quoteId
      * @return void
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     * @throws NoSuchEntityException
      */
     protected function validate(OrderInterface $order, int $quoteId)
     {
