@@ -44,11 +44,12 @@ class TransactionDataManagement implements TransactionDataManagementInterface
      * @param \Magento\Quote\Model\MaskedQuoteIdToQuoteIdInterface $maskedQuoteIdToQuoteId
      */
     public function __construct(
-        TransactionResultInterface $transactionResult,
-        OrderRepositoryInterface   $orderRepository,
-        ItemInterfaceFactory       $itemInterfaceFactory,
+        TransactionResultInterface      $transactionResult,
+        OrderRepositoryInterface        $orderRepository,
+        ItemInterfaceFactory            $itemInterfaceFactory,
         MaskedQuoteIdToQuoteIdInterface $maskedQuoteIdToQuoteId
-    ) {
+    )
+    {
         $this->transactionResult = $transactionResult;
         $this->orderRepository = $orderRepository;
         $this->itemInterfaceFactory = $itemInterfaceFactory;
@@ -78,9 +79,9 @@ class TransactionDataManagement implements TransactionDataManagementInterface
             }
 
             $qty = (int)$item->getQtyOrdered();
-            $price = round((float)$item->getPriceInclTax());
+            $price = round((float)$item->getRowTotalInclTax() / $qty);
             if ($item->getParentItemId()) {
-                $price = round((float)$item->getParentItem()->getPriceInclTax());
+                $price = round((float)$item->getParentItem()->getRowTotalInclTax() / $qty);
             }
 
             $itemInterface = $this->itemInterfaceFactory->create();
